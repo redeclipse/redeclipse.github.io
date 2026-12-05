@@ -105,6 +105,7 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>spread[1\|2]` | determines the amount a projectile from each firing action skews off-center | `value` |
 | `<weapon>spreadz[1\|2]` | when zero, keeps spread projectiles aligned horizontally, else divide the z axis this much | `value` |
 | `<weapon>znudge[1\|2]` | determines the multiplier of targeted distance to nudge the z-axis up by | `value` |
+| `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter aidist, and only the secondary is used when only it reaches | `value` |
 | `<weapon>aiskew[1\|2]` | determines 'added stupidity' for each weapon for AI counterparts | `value` |
 | `<weapon>aidist[1\|2]` | determines the 'maximum distance' a weapon should be shot at, used by AI to determine weapon effectiveness ranges | `distance` |
 | `<weapon>fragweap[1\|2]` | when projectiles from this firing action are destroyed, create projectiles from this kind of weapon (+12 = alt fire for the weapon); disable flak by setting to -1 | `value` |

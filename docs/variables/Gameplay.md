@@ -307,6 +307,24 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `itemdropspreadxy` | horizontal angle between items dropped at the same time | `degrees` |
 | `itemdropspreadz` | vertical angle between items dropped at the same time | `degrees` |
 | `aihunttime` | how long bots chase or escort in objective modes before re-evaluating | `milliseconds` |
+| `aigoalweapon` | how far away bots without a loadout weapon with ammo treat one they want, as a multiplier of its distance | `value` |
+| `aigoalrestock` | how far away armed bots treat a loadout weapon they want back, as a multiplier of its distance | `value` |
+| `aigoaltrident` | multiplier of how far away bots treat the trident they threw, against other weapons they want | `value` |
+| `aigoalitem` | how far away bots treat a weapon outside their loadout, as a multiplier of its distance | `value` |
+| `aigoalobjective` | how far away bots treat an objective, as a multiplier of its distance | `value` |
+| `aigoalheal` | multiplier of aigoalobjective for hurt bots guarding where they regenerate | `value` |
+| `aigoalassist` | how far away bots treat a team-mate to escort, as a multiplier of their distance | `value` |
+| `aiconewide` | how far off a skill 0 bot's aim may be when it fires, as a fraction of its view | `value` |
+| `aiconenarrow` | how far off a skill 100 bot's aim may be when it fires, as a fraction of its view | `value` |
+| `aiconesettle` | how much of that a bot no longer allows itself once it has tracked its target for aiconetime | `value` |
+| `aiconetime` | how long a bot tracks its target before its aim is as settled as it gets | `milliseconds` |
+| `aitargetvisible` | multiplier of how far away bots treat an enemy they can see | `value` |
+| `aitargetrevenge` | multiplier of how far away bots treat an enemy dominating them | `value` |
+| `aitargethurt` | multiplier of how far away bots treat the enemy that last hurt them within aitargethurttime | `value` |
+| `aitargethurttime` | how long bots remember who last hurt them when choosing whom to fight | `milliseconds` |
+| `aitargetcarrier` | multiplier of how far away bots treat an enemy carrying an objective | `value` |
+| `aitargetweak` | multiplier of how far away bots treat an enemy at half health or less | `value` |
+| `aistrafetime` | how long bots fighting at range step one way before they think about stepping the other, 0 = never | `milliseconds` |
 | `aiweightpull` | multiplier of waypoint pull when bots weigh routes | `value` |
 | `aiweightdrag` | divisor of waypoint drag when bots weigh routes, 0 = ignore drag | `value` |
 | `botbalancescale` | multiply the bot balance by this much | `value` |
