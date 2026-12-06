@@ -17,7 +17,8 @@ redirect_from:
 
 ### Tips & strategy
 
--   Being close to a captured base provides a powerful buff that enhances attack, defense, health regeneration and max health.
+-   Being close to a captured base provides a powerful [buff](Status-Effects) that enhances attack, defense, health regeneration and max health.
+-   A ring in each control point's colour shows where you stand to secure it, and a wider ring around a point your team holds, while no enemies are on it, shows where you're buffed.
 -   Try not to over reach your teams bounds, capture the opposite sides base may seem tempting but will usually end with a few bases be over taken as your forces will be spread to thin.
 
 ### Mode-specific mutators

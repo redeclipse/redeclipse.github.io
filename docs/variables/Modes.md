@@ -27,6 +27,7 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `capturethreshold` | automatically drop the flag if the flag-carrier "warps" more than this distance | `distance` |
 | `capturebuffing` | buff circumstances | `[near own flag at its base] [near own loose flag] [holding own flag] [near teammate holding own flag] [holding enemy flag] [near teammate holding enemy flag] [near own flag base]` |
 | `capturebuffdelay` | buffed when guarding, and for this long after | `milliseconds` |
+| `capturearea` | how near the feet must be to a flag to take, return or capture it | `distance` |
 | `capturebuffarea` | radius around a flag or carrier in which buffing occurs | `distance` |
 | `capturebuffdamage` | multiply outgoing damage by this much when buffed | `value` |
 | `capturebuffshield` | divide incoming damage by this much when buffed | `value` |
@@ -43,6 +44,7 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `defendbuffing` | buff circumstances | `[when guarding] [when securing] [even when enemies are present]` |
 | `defendbuffoccupy` | for defendbuffing&4, an area must be occupied this much (0-1) before buffing | `value` |
 | `defendbuffdelay` | buffed for this long after leaving | `milliseconds` |
+| `defendarea` | how near the feet must be to a control area, across and up or down, to secure it | `distance` |
 | `defendbuffarea` | radius around a control area in which buffing occurs, 0 = anywhere | `distance` |
 | `defendbuffdamage` | multiply outgoing damage by this much when buffed | `value` |
 | `defendbuffshield` | divide incoming damage by this much when buffed | `value` |
@@ -61,6 +63,7 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `bomberthreshold` | automatically drop the bomb if the bomb-carrier "warps" more than this distance | `distance` |
 | `bomberbuffing` | buff circumstances | `[when near own base] [when holding bomb] [when holding bomb as the defenders (attack only)]` |
 | `bomberbuffdelay` | buffed for this long after leaving | `milliseconds` |
+| `bomberarea` | how near the feet must be to the bomb to take it, or to a goal to score | `distance` |
 | `bomberbuffarea` | radius around the home base in which buffing occurs, 0 = anywhere | `distance` |
 | `bomberbuffdamage` | multiply outgoing damage by this much when buffed | `value` |
 | `bomberbuffshield` | divide incoming damage by this much when buffed | `value` |

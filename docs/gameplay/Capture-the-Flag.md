@@ -19,6 +19,8 @@ redirect_from:
 
 -   Being close to your team's flag (at base or dropped) provides a powerful [buff](Status-Effects) that enhances attack, defense, health regeneration and max health.
 -   This buff is also applied when carrying your own team's flag (and to teammates near you), though not when carrying the enemy flag.
+-   A ring in the flag's team colour on the floor around each flag shows where you take, return or capture it, and a wider ring around your own flag, or a teammate carrying it, shows where you're buffed (see [buffs](Status-Effects)).
+-   Anyone carrying a flag has a ring at their feet in its colour, shifting between colours when they carry more than one, so you can spot carriers at a glance.
 -   When your own flag is at its base, you can pick it up to relocate or safeguard it by pressing **F** next to it (unless Quick or Defend is active).
 -   Press **F** to throw away any flags in your possession, or to pass a flag to teammates.
 -   You cannot capture the opposing team's flag unless your team's flag is at its base (or you carry both your own flag and the enemy flag back to base).

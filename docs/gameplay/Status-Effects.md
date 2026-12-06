@@ -28,6 +28,8 @@ Players get buffed when **defending**
 - or while carrying their own team's flag (and teammates nearby)
 - Note: Carrying the enemy flag does not grant a buff by default.
 
+Where you can be buffed is painted on the world as a ring at the edge of the buff area, 72 units from the flag, base, control point or carrier by default. It follows the floors, ramps, glass and water you can stand on wherever the edge meets them, fading out on walls, with a faint fill just inside, so you can tell when you're standing in it. A buff ring glows faintly while nobody is in it, and shifts through the buff colours, pulsing brighter, while it's buffing one of your team. You only see the buff rings that can buff you, never the other teams'. Visibility settings has an Objective rings section to change or turn them off.
+
 ## Ailments
 Some weapons induce status ailments that inflict damage over time for 5.5 seconds. Useful to delay enemy health recovery. Multiple effects can be stacked.
 

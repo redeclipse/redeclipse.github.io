@@ -51,6 +51,24 @@ Menus, the HUD and the field of view.
 | `showconsole` | display console messages in the hud without opening the console, will prevent lines from fading;<br>0 = off, 1 = only while editing, 2 = always | `value` |
 | `clearconsole` | clears the selected console output;<br>-1: all<br>0: debug<br>1: event<br>2: frag<br>3: chat | `console-index` |
 | `showminimap` | toggle minimap visibility | `boolean` |
+| `radarblipsize` | size of player blips on the radar, in terms of screen size | `value` |
+| `radarblipsizelarge` | size of objective blips on the radar, in terms of screen size | `value` |
+| `radaroutline` | width of the dark outline around blips on the radar, which a player's burning, bleeding or other status effect tints, 0 = no outline | `value` |
+| `radarallyblend` | opacity of teammates on the radar, which are drawn beneath enemies | `value` |
+| `radarfalloff` | how much smaller and fainter blips get towards the edge of the radar's range | `value` |
+| `radarelevation` | how far above or below you a player must be for their blip on the radar to get a tick pointing up or down, 0 = never | `distance` |
+| `minimapblipsize` | size of player blips on the minimap, in terms of screen size | `value` |
+| `minimapblipsizelarge` | size of objective blips on the minimap, in terms of screen size | `value` |
+| `minimapoutline` | width of the dark outline around blips on the minimap, which a player's burning, bleeding or other status effect tints, 0 = no outline | `value` |
+| `minimapallyblend` | opacity of teammates on the minimap, which are drawn beneath enemies | `value` |
+| `minimapfalloff` | how much smaller and fainter blips get towards the edge of the minimap's range | `value` |
+| `minimapelevation` | how far above or below you a player must be for their blip on the minimap to get a tick pointing up or down, 0 = never | `distance` |
+| `bearingblipsize` | size of player blips on the bearing bar, in terms of screen size | `value` |
+| `bearingblipsizelarge` | size of objective blips on the bearing bar, in terms of screen size | `value` |
+| `bearingoutline` | width of the dark outline around blips on the bearing bar, which a player's burning, bleeding or other status effect tints, 0 = no outline | `value` |
+| `bearingallyblend` | opacity of teammates on the bearing bar, which are drawn beneath enemies | `value` |
+| `bearingfalloff` | how much smaller and fainter blips get towards the edge of the bearing bar's range | `value` |
+| `bearingelevation` | how far above or below you a player must be for their blip on the bearing bar to get a tick pointing up or down, 0 = never | `distance` |
 | `showhud` | toggle heads up display visibility | `boolean` |
 | `autoscores` | 1 = when dead, 2 = also in spectv, 3 = and in waittv too | `value` |
 | `scoresdelay` | otherwise use respawn delay | `milliseconds` |
