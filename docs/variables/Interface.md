@@ -53,7 +53,8 @@ Menus, the HUD and the field of view.
 | `showminimap` | toggle minimap visibility | `boolean` |
 | `hudblend` | how solid the hud's information is: text, icons and bars, multiplied into their pulses and fades | `value` |
 | `hudbackblend` | how solid the dark backings behind the hud's information are | `value` |
-| `hudoutline` | width of the dark edge around icons on the hud that have outline copies, 0 = none, drawn as they are | `value` |
+| `worlduibackblend` | how solid the dark backings behind the labels over players, items and objectives are | `value` |
+| `hudoutline` | width of the dark edge around icons that have outline copies, on the hud and over players, items and objectives, in the pie menu and on the scoreboard, 0 = none, drawn as they are | `value` |
 | `hudstreak` | sweep a line of light across your icon, objective icons and a weapon you pick up, as it sweeps across what they stand for | `boolean` |
 | `radarblipsize` | size player blips are drawn on the radar, in terms of screen size, their shapes about two thirds of it, leaving room for the outline | `value` |
 | `radarblipsizelarge` | size objective and weapon blips are drawn on the radar, in terms of screen size, their shapes about two thirds of it, leaving room for the outline | `value` |

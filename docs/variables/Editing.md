@@ -26,6 +26,7 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `entselradius` | determines size of selection cube for point entities<br>(e.g. lights, sounds) | `radius` |
 | `entseldecalbox` | toggles between decal bounding box being the entire decal or<br>just the entity point | `boolean` |
 | `entselmapmodelbox` | toggles between mapmodel bounding box being the entire model<br>or just the entity point | `boolean` |
+| `enticonoutline` | width of the dark edge around entity icons while editing, 0 = none | `value` |
 | `envmapradius` | sets the default radius of environment map entities with<br>unspecified radii | `radius` |
 | `envmapbb` | toggles interpretation of environment map entities as spherical<br>(envmapbb = 0) or cubical (envmapbb = 1) | `toggle` |
 | `gettex` | picks up the texture from the face currently selected,<br>note that allfaces must be turned off | - |
