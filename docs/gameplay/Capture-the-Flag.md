@@ -23,6 +23,7 @@ redirect_from:
 -   Anyone carrying a flag has a ring at their feet in its colour, shifting between colours when they carry more than one, so you can spot carriers at a glance.
 -   When your own flag is at its base, you can pick it up to relocate or safeguard it by pressing **F** next to it (unless Quick or Defend is active).
 -   Press **F** to throw away any flags in your possession, or to pass a flag to teammates.
+-   A bar over a dropped flag empties as it gets closer to returning to base, and a second bar under it shows how long the player who dropped it must wait to pick it up again. With Protect, a bar over a carried enemy flag shows how long it must still be held to score. The carrier and the player who dropped it also see their bar on screen.
 -   You cannot capture the opposing team's flag unless your team's flag is at its base (or you carry both your own flag and the enemy flag back to base).
 
 ### Mode-specific mutators
