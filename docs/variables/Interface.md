@@ -109,6 +109,45 @@ Menus, the HUD and the field of view.
 | `bearingplayerdot` | size of the dot in each player's blip on the bearing bar, in their body colour, as a share of the blip, 0 = none | `value` |
 | `bearingplayerdotoutline` | width of the ring around the dot in each player's blip on the bearing bar, in their accent colour | `value` |
 | `showhud` | toggle heads up display visibility | `boolean` |
+| `spectvpace` | how quickly SpecTV cuts between shots and changes who it watches;<br>1 = calm, 2 = normal, 3 = busy | `value` |
+| `spectvhud` | what SpecTV shows over the view;<br>0 = the followed player's own HUD, 1 = a broadcast HUD of a score bug, name straps and a ticker of frags and events | `value` |
+| `spectvsmooth` | how gently SpecTV turns, moves and zooms, as a multiple of its usual settling times; higher is gentler but slower to keep up | `value` |
+| `spectvfollowself` | while you wait to respawn, SpecTV shows your killer, then your team;<br>0 = off, 1 = not in duel or survivor, 2 = always | `value` |
+| `spectvfollow` | keeps this player as the one SpecTV watches, or lets SpecTV choose again when given none | `cn` |
+| `spectvfollowing` | the player SpecTV keeps watching, -1 when SpecTV chooses | `cn` |
+| `spectvaimpointtime` | seconds the point SpecTV aims at takes to settle on a Subject that moved, before spectvsmooth | `seconds` |
+| `spectvaimturntime` | seconds SpecTV's view takes to settle on the point it aims at, before spectvsmooth | `seconds` |
+| `spectvaimturnmax` | fastest SpecTV's view turns, in degrees a second | `value` |
+| `spectvaimdeadzone` | how many degrees the point SpecTV aims at can drift from the middle of the view before the view turns | `degrees` |
+| `spectvaimopponent` | how far towards the opponent SpecTV aims, so the Subject and opponent are both framed; 0 = at the Subject, 1 = at the opponent | `value` |
+| `spectvaimlead` | seconds of movement SpecTV aims ahead of a Subject with no opponent | `seconds` |
+| `spectvshotmin` | shortest SpecTV holds a Shot whose Subject is in frame but hidden, at normal spectvpace | `milliseconds` |
+| `spectvshotmax` | longest SpecTV holds one Shot before cutting, at normal spectvpace | `milliseconds` |
+| `spectvhold` | shortest SpecTV keeps watching one Subject before changing to a more interesting one, at normal spectvpace | `milliseconds` |
+| `spectvsubjectaftermath` | how long SpecTV holds on a Subject's death, framing the killer | `milliseconds` |
+| `spectvintermwinner` | how long SpecTV shows the winner at intermission, each time it returns to them | `milliseconds` |
+| `spectvintermrunnerup` | how long SpecTV shows each runner-up at intermission, between returns to the winner | `milliseconds` |
+| `spectvintermpodium` | how many players from the top SpecTV shows at intermission, winner included | `value` |
+| `spectvfadetime` | how long SpecTV fades in from black on a change of context, such as starting to watch or the match ending | `milliseconds` |
+| `spectvgentime` | seconds a Generated shot's camera takes to catch up with the action, before spectvsmooth | `seconds` |
+| `spectvshotchaseturn` | seconds a chase takes to swing round behind the Subject's change of direction, before spectvsmooth | `seconds` |
+| `spectvshotchasedist` | how far a chase trails behind the Subject | `distance` |
+| `spectvshotchasepitch` | how many degrees above the Subject a chase looks down from | `degrees` |
+| `spectvgenshoulderrange` | an opponent nearer than this can be shown over the Subject's shoulder, 0 = never | `distance` |
+| `spectvgenshoulderback` | how far behind the Subject a shoulder shot sits | `distance` |
+| `spectvgenshoulderside` | how far to the side of the Subject a shoulder shot sits | `distance` |
+| `spectvgenshoulderup` | how far above the Subject a shoulder shot sits | `distance` |
+| `spectvgenwidedist` | how far from the action a wide shot is placed | `distance` |
+| `spectvgenorbitmin` | an orbit nearer the action than this has no room | `distance` |
+| `spectvgenorbitspeed` | how fast an orbit circles the action, in degrees a second | `value` |
+| `spectvshotidealdist` | the distance that frames a player best | `distance` |
+| `spectvzoommin` | how many degrees a Map camera can narrow its view to, to frame a distant Subject | `degrees` |
+| `spectvzoomtime` | seconds a Map camera's zoom takes to settle, before spectvsmooth | `seconds` |
+| `spectvzoomopponent` | how many times wider than the gap between the Subject and opponent a Map camera keeps its view, 0 = frame the Subject alone | `value` |
+| `spectvshotmapcambias` | a Generated shot's score is multiplied by this when weighed against Map cameras; below 1 favours Map cameras | `value` |
+| `spectvshotfloor` | no Shot is cut sooner than this, and only then when the Subject is out of frame | `milliseconds` |
+| `spectvshotlost` | SpecTV cuts once the Subject has been out of frame this long, longer when spectvsmooth is above 1 | `milliseconds` |
+| `spectvshothidden` | SpecTV cuts once the Subject has been in frame but behind something this long, once the Shot is past spectvshotmin | `milliseconds` |
 | `autoscores` | 1 = when dead, 2 = also in spectv, 3 = and in waittv too | `value` |
 | `scoresdelay` | otherwise use respawn delay | `milliseconds` |
 | `showlaptimes` | 0 = off, 1 = only player, 2 = +humans, 3 = +bots | `value` |
@@ -120,9 +159,7 @@ Menus, the HUD and the field of view.
 | `clearpostfx` | clears all post-processing effects | - |
 | `followdead` | 0 = never, 1 = in all but duel/survivor, 2 = always | `value` |
 | `specmode` | 0 = float, 1 = tv | `value` |
-| `waitmode` | 0 = float, 1 = tv in duel/survivor, 2 = tv always | `value` |
-| `spectvrotate` | rotate style,  0 = absolute angle, 0 = scaled, gt 0 = scaled with max angle | `value` |
-| `spectvdead` | 0 = never, 1 = in all but duel/survivor, 2 = always | `value` |
+| `waitmode` | camera while waiting to respawn;<br>0 = float, 1 = tv | `value` |
 | `deathcamstyle` | 0 = no follow, 1 = follow attacker, 2 = follow self | `value` |
 | `zoomdefault` | -1 = last used, else defines default level | `value` |
 | `zoomscroll` | 0 = stop at min/max, 1 = go to opposite end | `value` |
@@ -170,6 +207,42 @@ Menus, the HUD and the field of view.
 | `<hud>uidetentyaw` | yaw angle the `<hud>` world interface snaps to | `degrees` |
 | `<hud>uidetentpitch` | pitch angle the `<hud>` world interface snaps to | `degrees` |
 | `entityedituiselmaxdist` | maximum distance at which the entityedit world interface is drawn for selected entities, 0 = no limit | `distance` |
+
+SpecTV's director weighs who to watch and which Shot to cut to with these. They work together, so changing one shifts the balance against the rest.
+
+| Variable / Command | Description | Arguments / Fields |
+| :--- | :--- | :--- |
+| `spectvinterestdecay` | seconds for a player's heat, built from the damage and kills below, to fall to about a third | `seconds` |
+| `spectvinterestdealt` | heat a player gains for each 100 damage they deal | `value` |
+| `spectvinteresttaken` | heat a player gains for each 100 damage they take | `value` |
+| `spectvinterestkill` | heat a player gains for a kill | `value` |
+| `spectvinterestmultikill` | more heat for each further kill soon after the last | `value` |
+| `spectvinterestspree` | interest for each kill in a player's current spree | `value` |
+| `spectvinterestengaged` | interest for a player with an enemy close and in sight | `value` |
+| `spectvinterestcarrier` | interest for a player carrying an Objective | `value` |
+| `spectvinterestcontest` | interest for a player on a point being fought over | `value` |
+| `spectvinterestspeed` | interest for a player moving fast, in full at a fast run | `value` |
+| `spectvinterestloose` | interest for an Objective nobody carries, once dropped or thrown | `value` |
+| `spectvinterestloosemoving` | more interest for a loose Objective in flight | `value` |
+| `spectvinterestconverge` | more interest for a loose Objective for each player near it, up to four | `value` |
+| `spectvsubjectmargin` | a player or Objective must be this many times as interesting as the Subject, plus spectvsubjectlead, to take over | `value` |
+| `spectvsubjectlead` | how much more interesting than spectvsubjectmargin times the Subject a challenger must be to take over | `value` |
+| `spectvsubjectsustain` | how long a challenger must stay more interesting than the Subject to take over | `milliseconds` |
+| `spectvsubjectkillerbonus` | interest added to the killer of the Subject when choosing the next one | `value` |
+| `spectvshotsize` | score for a Shot framing the Subject at spectvshotidealdist | `value` |
+| `spectvshotopponent` | score for a Shot framing the opponent too | `value` |
+| `spectvshotahead` | score for each of the Subject's next positions a Shot can see, taken off for each it can't | `value` |
+| `spectvshotcover` | score for a Shot seeing all of the open ground around the Subject, where they're likely to go next | `value` |
+| `spectvshotcoverdist` | how far around the Subject spectvshotcover looks for open ground | `distance` |
+| `spectvshotclutter` | geometry this close across a Shot's view, and well nearer than the Subject, is in the way | `distance` |
+| `spectvshotcluttercost` | score taken off a Shot for each of the eight parts of its view that geometry fills | `value` |
+| `spectvshotcluttermax` | a Shot with geometry filling this many of the eight parts of its view is ruled out, and cut soon after, 9 = never | `value` |
+| `spectvshotjumpangle` | the next Shot must look from at least this many degrees away, or from at least spectvshotjumpdist away | `degrees` |
+| `spectvshotjumpdist` | the next Shot must look from at least this far away, or from at least spectvshotjumpangle degrees away | `distance` |
+| `spectvshotsides` | score taken off a Shot that crosses the line between the Subject and their opponent | `value` |
+| `spectvshotrecent` | score taken off a camera used in the last two Shots | `value` |
+| `spectvshotrailsee` | score for each point along its rail a moving Map camera will see the Subject from | `value` |
+| `spectvshotrailhide` | score taken off for each point along its rail a moving Map camera won't see the Subject from | `value` |
 
 ## Field of view
 

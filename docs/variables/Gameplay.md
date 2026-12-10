@@ -73,8 +73,6 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `duelmaxqueued` | number of players that can be queued for duel. 0 = any number of players | - |
 | `survivormaxqueued` | number of players that can be queued for survivor. 0 = any number of players | - |
 | `followaiming` | determines aim direction when following a player | `[aim in thirdperson] [aim in first person]` |
-| `spectvfirstperson` | determines aim direction of spectv;<br>0 = aim in direction followed player is facing, 1 = aim in direction determined by spectv when dead, 2 = always aim in direction | `value` |
-| `spectvthirdperson` | determines aim direction of spectv;<br>0 = aim in direction followed player is facing, 1 = aim in direction determined by spectv when dead, 2 = always aim in direction | `value` |
 | `previousmaps` | list of previously played maps | - |
 | `maphistory` | remember this many maps that can't be voted again if votelock is set | `value` |
 | `intermmode` | determines camera style in intermission;<br>0 = float, 1 = tv | `value` |
@@ -160,7 +158,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aidodgeangle` | how close to an AI a visible enemy must aim while firing for the AI to count as shot at | `degrees` |
 | `<ai>aidodgefast` | the shortest time between a skill 100 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
 | `<ai>aidodgeslow` | the shortest time between a skill 0 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
-| `<ai>aifidgettime` | how often, on average, an AI waiting with nothing to do hops, crouches or looks at a team mate, more often for an agile one, 0 = never | `milliseconds` |
+| `<ai>aifidgettime` | how often, on average, an AI waiting with nothing to do hops (but not while taking or guarding an objective), crouches or looks at a team mate, more often for an agile one, 0 = never | `milliseconds` |
 | `<ai>aiflickmax` | the most an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
 | `<ai>aiflickmin` | the least an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
 | `<ai>aifloatduck` | distance a floating AI drops to get past an obstruction | `distance` |

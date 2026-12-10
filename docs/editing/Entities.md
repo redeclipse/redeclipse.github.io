@@ -37,7 +37,16 @@ These are usually placed with `modes` and `muts` set to the corresponding bitwis
 
 `/newent camera`
 
-These entities are used when spectating with SpecTV. They can be linked to [rails](#rail) to allow them to move around.
+Cameras are the views SpecTV, the broadcast view for spectators and players waiting to respawn, cuts between. A `normal` camera is one SpecTV can use; a `mapshot` camera only sets the view for the map's preview shot.
+
+SpecTV follows one player at a time and uses whichever camera best frames them and the player they are fighting, so place cameras with a clear, fairly distant view over the places fights happen. A map's own cameras are preferred when they frame the action nearly as well as the shots SpecTV places itself, which it relies on in maps without cameras.
+
+- **yaw** and **pitch**: the way a camera with the `static-view` flag looks; it never turns from it. Without the flag, the camera turns to follow the action and these are ignored.
+- **maxdist** and **mindist**: the furthest and nearest a player can be for SpecTV to use the camera; by default 1024 and 16, and never further than two thirds of the fog distance.
+- **fov**: the camera's widest field of view, or the viewer's `specfov` when 0. SpecTV narrows it smoothly, down to 35 degrees, to frame a distant player.
+- **delay**: unused.
+
+A camera linked to a [rail](#rail) moves along it. Rails run on the match clock, so SpecTV knows where each camera will be and prefers the ones that will keep the player in view. A `static-view` camera on a rail turns as the rail turns it.
 
 ## Checkpoint
 
@@ -130,7 +139,7 @@ A pusher entity gives you a push in the direction specified. These can be used f
 
 `/newent rail`
 
-Entities can be linked to a rail, enabling them to move around the map along connected nodes. These are used for moving SpecTV cameras, mapmodels, lights, particles, sounds, triggers, and other dynamic objects.
+Entities can be linked to a rail, enabling them to move around the map along connected nodes. These are used for moving SpecTV [cameras](#camera), mapmodels, lights, particles, sounds, triggers, and other dynamic objects.
 
 ## Route
 

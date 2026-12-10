@@ -46,30 +46,30 @@ How players move: speeds, jumping and the other impulse moves, gravity, and movi
 | `aircoast` | how long players and projectiles keep their speed in the air, higher is less drag | `value` |
 | `slidecoast` | how long players keep their speed while sliding, higher is slipperier | `value` |
 
-`<liquid>` is one of: `water`, `water2`, `water3`, `water4`, `lava`, `lava2`, `lava3` or `lava4`, and optionally append `alt` for the alternate map variant.
+`<liquid>` is one of: `water`, `water2`, `water3`, `water4`, `lava`, `lava2`, `lava3` or `lava4`, and optionally append `alt` for the alternate map variant. The `scale` settings are the server's, and apply to both map variants.
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `<liquid>buoyancy[alt]` | buoyancy of `<liquid>` material | `value` |
-| `<liquid>buoyancyscale[alt]` | multiply `<liquid>buoyancy` by this much | `value` |
+| `<liquid>buoyancyscale` | multiply `<liquid>buoyancy` by this much | `value` |
 | `<liquid>falldist[alt]` | distance from a `<liquid>fall` within which players are pushed by it | `distance` |
 | `<liquid>fallspeed[alt]` | speed at which a `<liquid>fall` pushes players | `value` |
 | `<liquid>fallpush[alt]` | amount a `<liquid>fall` pushes players away from it | `value` |
 | `<liquid>speed[alt]` | multiplier of movement speed in `<liquid>` | `value` |
-| `<liquid>speedscale[alt]` | multiply `<liquid>speed` by this much | `value` |
+| `<liquid>speedscale` | multiply `<liquid>speed` by this much | `value` |
 | `<liquid>coast[alt]` | how long players and projectiles keep their speed in `<liquid>`, higher is less drag | `value` |
-| `<liquid>coastscale[alt]` | multiply `<liquid>coast` by this much | `value` |
+| `<liquid>coastscale` | multiply `<liquid>coast` by this much | `value` |
 | `<liquid>boost[alt]` | fraction submerged in `<liquid>` at which players get boosted out | `value` |
-| `<liquid>boostscale[alt]` | multiply `<liquid>boost` by this much | `value` |
+| `<liquid>boostscale` | multiply `<liquid>boost` by this much | `value` |
 | `<liquid>submerge[alt]` | fraction submerged in `<liquid>` at which players are considered in it | `value` |
-| `<liquid>submergescale[alt]` | multiply `<liquid>submerge` by this much | `value` |
+| `<liquid>submergescale` | multiply `<liquid>submerge` by this much | `value` |
 
-Add `alt` to the end of these for the alternate map variant (`mapvariant 2`).
+Add `alt` to the end of `extinguish` for the alternate map variant (`mapvariant 2`).
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `<water\|water2\|water3\|water4>extinguish[alt]` | fraction submerged in `<water\|water2\|water3\|water4>` at which burning players are extinguished | `value` |
-| `<water\|water2\|water3\|water4>extinguishscale[alt]` | multiply `<water\|water2\|water3\|water4>extinguish` by this much | `value` |
+| `<water\|water2\|water3\|water4>extinguishscale` | multiply `<water\|water2\|water3\|water4>extinguish` by this much | `value` |
 
 Add `alt` to the end of these for the alternate map variant (`mapvariant 2`).
 

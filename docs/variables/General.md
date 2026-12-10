@@ -132,6 +132,7 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `getclientloadweap` | returns the weaponid of slot in the loadout of a player | `name/cn slot` |
 | `getclientteam` | returns the team number of a player (0 = neutral, 1 = alpha, 2 = omega, 3 = enemy) | `name/cn` |
 | `getclientfrags` | returns number of frags (kills) in the current match for a specified player | `name/cn` |
+| `getclientspree` | returns number of frags a specified player has made since they last died | `name/cn` |
 | `getclientdeaths` | returns number of deaths in the current match for a specified player | `name/cn` |
 | `getscoretotal` | returns total score for a specified scoregroup | `scoregroup` |
 | `getscoreteam` | returns team number of the specified scoregroup | `scoregroup` |

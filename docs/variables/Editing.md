@@ -155,7 +155,7 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 
 ## World settings
 
-Add `alt` to the end of these for the alternate map variant (`mapvariant 2`).
+Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An `alt` value a map doesn't store starts as the map's own value for the default variant. `copyvariantvars` copies every default value to the alternate variant (`copyvariantvars 1` the other way), and `copyvariantvars 0 1` copies only into the values you haven't changed yet.
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
