@@ -143,6 +143,7 @@ Menus, the HUD and the field of view.
 | `spectvshotidealdist` | the distance that frames a player best | `distance` |
 | `spectvzoommin` | how many degrees a Map camera can narrow its view to, to frame a distant Subject | `degrees` |
 | `spectvzoomtime` | seconds a Map camera's zoom takes to settle, before spectvsmooth | `seconds` |
+| `spectvzoomlost` | seconds a Map camera's zoom takes to widen back out from a Subject hidden behind something, before spectvsmooth | `seconds` |
 | `spectvzoomopponent` | how many times wider than the gap between the Subject and opponent a Map camera keeps its view, 0 = frame the Subject alone | `value` |
 | `spectvshotmapcambias` | a Generated shot's score is multiplied by this when weighed against Map cameras; below 1 favours Map cameras | `value` |
 | `spectvshotfloor` | no Shot is cut sooner than this, and only then when the Subject is out of frame | `milliseconds` |
