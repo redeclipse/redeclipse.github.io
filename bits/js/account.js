@@ -1402,8 +1402,8 @@
                     el("code", { text: "shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]" }), " fills the modulator's own bucket for that address and gives 1 when it overflows, emptying it, ",
                     "a distinct value counting once; ", el("code", { text: "shieldbucketlevel <name>" }), " reads one, ", el("code", { text: "flood" }), " being the events past the rate limit. ",
                     "It may also give ", el("code", { text: "block [duration] <reason>" }), ", which shuts the address out of the master. Each earlier offence of the address multiplies the length, unless it ends in ", el("code", { text: "!" }), ", as in ", el("code", { text: "block 2h! reason" }), ". ",
-                    el("code", { text: "shieldpeer offences" }), " and ", el("code", { text: "lastaction" }), " say what it did before, and ", el("code", { text: "net24offences" }),
-                    " how many addresses in its /24 have offences. After the duration, ", el("code", { text: "/24" }), " or ", el("code", { text: "/16" }),
+                    el("code", { text: "shieldpeer offences" }), " and ", el("code", { text: "lastaction" }), " say what it did before, and ", el("code", { text: "net24offences" }), " and ", el("code", { text: "net16offences" }),
+                    " how many addresses in its /24 or /16 have offences. After the duration, ", el("code", { text: "/24" }), " or ", el("code", { text: "/16" }),
                     " acts on the address's range instead, as in ", el("code", { text: "block 2h /24 reason" }), ", which counts offences of its own and never covers an excepted, trusted or server account's address, a moderator's sign-in or the master."]),
                 el("div", {}, [el("strong", { text: "Matching helpers:" }), " ",
                     el("code", { text: "ipmatch strregex strcaseregex strprefix strcaseprefix strsuffix strcasesuffix strmatch strcasematch strstr strcasestr stripcolors" }), "."])
