@@ -1442,7 +1442,47 @@
             }).catch(function(err) { peerpanel.say(err.message, true); });
         }
         loadpeers();
-        return el("div", { class: "account-panels" }, [status, mods, editor, peerpanel]);
+
+        // decoys: paths only a peer looking for something to exploit asks for, answering as any missing path does
+        var decoypanel = panel("Decoys", { full: true, intro: "Paths only a peer looking for something to exploit would ask for, such as /.env. Each answers every method exactly as a missing path does, " +
+            "and notes a decoy Peer event for the modulators that run on them. Like the modulators, keep them to administrators." });
+        var decoylist = el("div"), dpath = el("input", { type: "text", id: "shield-decoypath", spellcheck: "false", required: true, maxlength: "120", placeholder: "/.env" });
+        var ddetail = el("input", { type: "text", id: "shield-decoydetail", maxlength: "64", placeholder: "env file" });
+        function loaddecoys()
+        {
+            account.call("GET", "/admin/shield").then(function(r)
+            {
+                if(r.status !== 200) throw failed(r, "The decoys couldn't be read.");
+                var list = r.json.decoys || [];
+                clear(decoylist).appendChild(list.length ? admintable(["Path", "What it is", ""], list.map(function(d)
+                {
+                    return el("tr", {}, [el("td", {}, el("code", { text: d.path })), el("td", { text: d.detail }), el("td", {}, removebutton("Remove", function()
+                    {
+                        account.call("DELETE", "/admin/shield/decoys?path=" + encodeURIComponent(d.path)).then(function(r)
+                        {
+                            if(r.status !== 204) throw failed(r, "It couldn't be removed.");
+                            decoypanel.say(d.path + " is no longer a decoy.");
+                            loaddecoys();
+                        }).catch(function(err) { decoypanel.say(err.message, true); });
+                    }))]);
+                })) : el("p", { class: "account-help", text: "There are no decoys yet." }));
+            }).catch(function(err) { decoypanel.say(err.message, true); });
+        }
+        decoypanel.appendChild(decoylist);
+        decoypanel.appendChild(el("form", { class: "account-stack", onsubmit: function(e)
+        {
+            e.preventDefault();
+            account.call("POST", "/admin/shield/decoys", { path: dpath.value.trim(), detail: ddetail.value.trim() }).then(function(r)
+            {
+                if(r.status !== 201) throw failed(r, "It couldn't be added.");
+                decoypanel.say(dpath.value.trim() + " is a decoy.");
+                dpath.value = ddetail.value = "";
+                loaddecoys();
+            }).catch(function(err) { decoypanel.say(err.message, true); });
+        } }, [el("div", { class: "account-shieldnames" }, [formfield("Path", dpath, "A path starting with /, outside /api and /relay, without : * ? # or spaces."),
+            formfield("What it is", ddetail, "Shown with each decoy Peer event, such as env file.")]), actions(el("button", { type: "submit", text: "Add a decoy" }))]));
+        loaddecoys();
+        return el("div", { class: "account-panels" }, [status, mods, editor, peerpanel, decoypanel]);
     }
 
     // the overview: what each page is for, and the mail test
