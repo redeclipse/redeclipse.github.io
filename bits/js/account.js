@@ -1167,7 +1167,9 @@
         ["shieldblocklimit", "Blocks an hour", "Blocks in any hour by all modulators together"],
         ["shieldbangrow", "Each offence, times", "What each earlier offence of an address multiplies its next ban or block by", 1],
         ["shieldbanjitter", "Added at random, %", "Up to this share of a length added at random, so its end can't be worked out", -1],
-        ["shieldrecall", "Offences count, days", "How long an address's offences count towards the next", 1]];
+        ["shieldrecall", "Offences count, days", "How long an address's offences count towards the next", 1],
+        ["shieldrangeauto", "Carry out /24s", "1 to carry out a modulator's /24 actions, 0 to only suggest them; /16 ones are always only suggested", -1],
+        ["shieldrangelimit", "Ranges a day", "Range actions in any day by all modulators together"]];
     var PEERKINDS = ["httpmissing", "httpmethod", "httpdenied", "tokenfail", "relaymiss", "relayrefused", "tcphttp", "tcpunknown", "claimmismatch", "pingfailed", "register",
         "oldversion", "linkrefused", "signinfail", "websigninfail"];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
@@ -1383,10 +1385,12 @@
                 el("div", {}, [el("strong", { text: "On Peer events:" }), " ",
                     el("code", { text: "shieldevent <field>" }), " gives ", el("code", { text: "kind ip port time status what path name detail target listed" }), "; ",
                     el("code", { text: "shieldpeer <field>" }), " gives ", el("code", { text: "servers listed account signin" }), " for its address; ",
-                    el("code", { text: "shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]" }), " fills that address's bucket and gives 1 when it overflows, emptying it, ",
+                    el("code", { text: "shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]" }), " fills the modulator's own bucket for that address and gives 1 when it overflows, emptying it, ",
                     "a distinct value counting once; ", el("code", { text: "shieldbucketlevel <name>" }), " reads one, ", el("code", { text: "flood" }), " being the events past the rate limit. ",
                     "It may also give ", el("code", { text: "block [duration] <reason>" }), ", which shuts the address out of the master. Each earlier offence of the address multiplies the length, unless it ends in ", el("code", { text: "!" }), ", as in ", el("code", { text: "block 2h! reason" }), ". ",
-                    el("code", { text: "shieldpeer offences" }), " and ", el("code", { text: "lastaction" }), " say what it did before."]),
+                    el("code", { text: "shieldpeer offences" }), " and ", el("code", { text: "lastaction" }), " say what it did before, and ", el("code", { text: "net24offences" }),
+                    " how many addresses in its /24 have offences. After the duration, ", el("code", { text: "/24" }), " or ", el("code", { text: "/16" }),
+                    " acts on the address's range instead, as in ", el("code", { text: "block 2h /24 reason" }), ", which counts offences of its own and never covers an excepted, trusted or server account's address, a moderator's sign-in or the master."]),
                 el("div", {}, [el("strong", { text: "Matching helpers:" }), " ",
                     el("code", { text: "ipmatch strregex strcaseregex strprefix strcaseprefix strsuffix strcasesuffix strmatch strcasematch strstr strcasestr stripcolors" }), "."])
             ]),
@@ -1395,10 +1399,11 @@
             results]));
         load();
         // the addresses Master shield knows: their offences, buckets and live entries
-        var peerpanel = panel("Peers", { full: true, intro: "The addresses Peer event modulators are counting, and those with offences that still count. Forgetting one clears both, though not its entries, which go from the Global lists." });
-        var peerlist = el("div"), peeropened = {}, byoffences = 1;
+        var peerpanel = panel("Peers", { full: true, intro: "The addresses Peer event modulators are counting, and those and the ranges with offences that still count. Forgetting one clears both, though not its entries, which go from the Global lists." });
+        var peerlist = el("div"), rangelist = el("div"), peeropened = {}, byoffences = 1;
         peerpanel.appendChild(el("div", { class: "account-inline" }, [wordpicker("Order", ["Latest", "Most offences"], byoffences, function(i, done) { byoffences = i; done(); loadpeers(); })]));
         peerpanel.appendChild(peerlist);
+        peerpanel.appendChild(rangelist);
         function loadpeers()
         {
             account.call("GET", "/admin/shield/peers?sort=" + (byoffences ? "offences" : "recent")).then(function(r)
@@ -1420,6 +1425,20 @@
                             }).catch(function(err) { peerpanel.say(err.message, true); });
                         })]) };
                 }), peeropened) : el("p", { class: "account-help", text: "Master shield isn't counting any addresses." }));
+                clear(rangelist);
+                if((r.json.ranges || []).length) rangelist.appendChild(admintable(["Range", "Offences", "Last action", ""], r.json.ranges.map(function(x)
+                {
+                    return el("tr", {}, [el("td", {}, el("span", { class: "account-ip", text: x.address + (x.bits === 24 ? ".*" : ".*.*") })), el("td", { text: String(x.offences) }),
+                        el("td", { text: date(x.lastaction) }), el("td", {}, removebutton("Forget", function()
+                        {
+                            account.call("DELETE", "/admin/shield/peers/" + x.address).then(function(r)
+                            {
+                                if(r.status !== 204) throw failed(r, "It couldn't be forgotten.");
+                                peerpanel.say(x.address + (x.bits === 24 ? ".*" : ".*.*") + " was forgotten.");
+                                loadpeers();
+                            }).catch(function(err) { peerpanel.say(err.message, true); });
+                        }))]);
+                })));
             }).catch(function(err) { peerpanel.say(err.message, true); });
         }
         loadpeers();
