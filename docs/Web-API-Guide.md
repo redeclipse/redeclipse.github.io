@@ -19,7 +19,7 @@ This guide covers what you can call and what comes back. How it is built inside 
 - **The master server** is `play.redeclipse.net`, port **28888**, for HTTP and HTTPS alike. It lists every public server, pushes changes to that list live, and relays requests to game servers.
 - **Game servers** each run their own copy of the API on a port of their own. The master's list tells you which port (`webport`).
 - **Every route is below `/api/v1`.** The rest of each server's address space is left for web pages, such as the master's [bounce links](#join-links-and-bounce-links).
-- **Most sites only need the master.** A browser page on https can't reach a game server that has no CA-signed certificate, and most don't have one. The master's relay reaches every server holding a link to it, over https, with one code path.
+- **Most sites only need the master.** A browser page on https can't reach a game server that has no CA-signed certificate, and most don't have one. The master's relay reaches every listed server holding a link to it, over https, with one code path.
 - **Reading is open to everyone.** Anything above that, such as moderation, needs a token and an encrypted connection.
 - **The master holds the Matchmaking queue,** where people with an account wait for enough others to play with, and sends them to a server together. See [The Matchmaking queue](#the-matchmaking-queue).
 - **People can stay signed in for weeks** through a remembered sign-in on the master, which gets them a session on any server that takes one, without your site keeping their private key. See [Remembered sign-ins](#remembered-sign-ins).
@@ -82,7 +82,7 @@ live.onmessage = (e) =>
 | Way | URL | When to use it |
 |---|---|---|
 | Master | `https://play.redeclipse.net:28888/api/v1/...` | The server list and its live updates |
-| Relay | `https://play.redeclipse.net:28888/relay/<host>/<port>/api/v1/...` | Any game server, from a browser |
+| Relay | `https://play.redeclipse.net:28888/relay/<host>/<port>/api/v1/...` | Any listed game server, from a browser |
 | Direct | `https://<host>:<webport>/api/v1/...` | Tools, bots and servers with a CA-signed certificate |
 
 ### Direct connections
@@ -95,14 +95,17 @@ A game server's entry in the master's list has a `webport` when its API is on, a
 
 ### The relay
 
-`/relay/<host>/<port>/<path>` asks that server for `/<path>` exactly as given, query string included. `<host>` is the `host` from the list and `<port>` is its game `port`. They are separate path segments because an IPv6 address has colons of its own. Requests and the Event feed both work.
+`/relay/<host>/<port>/api/v1/<path>` asks that server for `/api/v1/<path>` exactly as given, query string included. `<host>` is the `host` from the list and `<port>` is its game `port`. They are separate path segments because an IPv6 address has colons of its own. Requests and the Event feed both work.
+
+The relay carries only the Web API. A server's own pages, such as `/` or the pages its operator adds, are reached at the server's own address, never through the master.
 
 What the relay passes on:
 
 - **Request headers:** only `Content-Type`, `Accept`, `Origin` and `If-None-Match`. `Authorization` is passed on only when the server's relay level is 2, you reached the master over https and the server's link to the master is encrypted. Otherwise it's dropped, and the server sees an anonymous request. The same goes for `?token=` on a relayed Event feed.
 - **The master's own tokens** are never passed on. A session on the master or a remembered sign-in is for the master, so a request carrying one reaches the server as anonymous. Use a session [from the master for that server](#sessions-from-an-account) instead.
 - **Request bodies:** text only, such as JSON or a form.
-- **Response headers:** only `Content-Type`, `ETag`, `Cache-Control`, `Allow`, `WWW-Authenticate` and `Retry-After`. The master adds `X-Content-Type-Options: nosniff` and `Content-Security-Policy: sandbox allow-scripts allow-forms allow-popups`, so anything a server returns is sandboxed away from the master's origin.
+- **Response headers:** only `Content-Type`, `ETag`, `Cache-Control`, `Allow`, `WWW-Authenticate` and `Retry-After`, and `WWW-Authenticate` only when it asks for a `Bearer` token, so a browser never shows a password prompt on the master's name. The master adds `X-Content-Type-Options: nosniff` and `Content-Security-Policy: sandbox allow-scripts allow-forms allow-popups`, so anything a server returns is sandboxed away from the master's origin.
+- **Response types:** only `application/json`, `text/plain` and `image/png`, or an answer with no body, such as a `304`. Anything else, HTML or a script among them, is replaced with the relay's own `502`, so nothing a server sends can show as a page on the master's address.
 - **Caching:** anonymous `GET`s that succeed are cached for 2 seconds per server, path and query string. Polling more often than that gets the same answer back.
 
 Errors that come from the relay itself rather than from the server:
@@ -110,9 +113,10 @@ Errors that come from the relay itself rather than from the server:
 | Status | Meaning |
 |---|---|
 | 403 | The server's relay level is 0 |
-| 404 | No server with that host and port holds a link to the master |
+| 404 | No listed server with that host and port holds a link to the master. A server is listed once it answers the master's ping, so a new one isn't reachable until then |
+| 404 | The path isn't below `/api/v1`. The request never reaches the server |
 | 414 | The path is over 511 characters |
-| 502 | The master lost its link to the server |
+| 502 | The master lost its link to the server, or the server answered with a type the relay doesn't carry |
 | 503 | The server's relay bandwidth is used up for now; retry after `Retry-After` (1 second) |
 | 504 | The server didn't answer within 30 seconds |
 
@@ -123,6 +127,7 @@ Errors that come from the relay itself rather than from the server:
 - Request and response bodies are UTF-8 JSON. `POST` routes also accept `application/x-www-form-urlencoded`, and a few fields can go in the query string.
 - Numbers that are counts, ids and scores are integers. `time`, `ends` and `stateends` are unix times in seconds.
 - Names of things (privileges, teams, states, weapons) are plain strings, listed under [Reference](#reference).
+- Every answer carries `X-Content-Type-Options: nosniff` and a `Content-Security-Policy` that runs nothing, so read answers with `fetch` and never load one as a page or a `<script>`.
 
 ### Text markup
 
@@ -298,7 +303,7 @@ Errors:
 |---|---|
 | 401 | `unknown or expired token`: the sign-in ended, so sign in again. A cookie that ended is cleared |
 | 403 | The server's link to the master isn't encrypted, or the server has no certificate and its relay level is under 2, so the session couldn't be used anywhere |
-| 404 | No such server holds a link to the master |
+| 404 | No such listed server holds a link to the master |
 | 429 | Too many failed attempts, or more than 8 sessions waiting on servers for one sign-in |
 | 501 | `this server doesn't support sessions from the master`: an older server, which can't be signed in on |
 
@@ -863,7 +868,7 @@ A socket whose token is at the master's `masternoticelock` (administrator by def
 
 `level` is `info`, `warning` for something to look into, or `error` for something wrong with the master itself. A master older than the field sends none, which is `info`. `text` is the line the master puts in its own log, never with an email address and at most 1500 characters, cut short with `...`.
 
-What can happen over and over, such as failed sign-ins and servers that keep failing to be listed, is folded: the first for each account or server is sent at once, and the rest within `masternoticefold` seconds (an hour by default) come as one notice when that time is up, saying how many there were and the last of them. The master's log folds them the same way, apart from mail failures, which it logs every time.
+What can happen over and over, such as failed sign-ins and servers that keep failing to be listed, is folded: the first for each account or address is sent at once, and the rest within `masternoticefold` seconds (an hour by default) come as one notice when that time is up, saying how many there were and the last of them. The master's log folds them the same way, apart from mail failures and failed sign-ins, which it logs every time.
 
 Ids only go up, across restarts too. The master keeps its last 100, and `?since=<id>` with the token sends every kept one after that id as the socket opens, so a bot that was away can catch up on what it missed.
 
@@ -1066,18 +1071,46 @@ The master has no console, so its administrators manage it here, signed in with 
 | `PATCH /api/v1/signin/admin/servers/<handle>` | `{"flags": "<level>"}` changes its level, which servers signed in with it get straight away. `{"owner": "<handle>"}` gives it to another account without sending a new key when one is already active; one still waiting has its link sent to the new owner instead, the old one no longer working, and a new key's link already sent to the old owner stops working. `{"desc": "<text>"}` changes or clears its description |
 | `POST /api/v1/signin/admin/servers/<handle>/key` | Mails the owner a fresh link: a new key for one that's there, whose old key works until it's followed, or the link again for one still waiting (202) |
 | `DELETE /api/v1/signin/admin/servers/<handle>` | Removes one, or withdraws one still waiting |
-| `GET /api/v1/signin/admin/controls` | The master's own control entries, which it sends to every linked server: `{"controls": [{"id", "type", "address", "reason"}]}`, with `source` (`player` for an administrator's, `automatic` for Master shield's), `by` (the administrator's handle) and `added` (a Unix time) when the master knows them. Master shield's bans lapse after the master's `shieldbanlapse` days |
-| `POST /api/v1/signin/admin/controls` | `{"type": "ban", "address": "1.2.3", "reason": "..."}` adds one. `type` is `allow`, `ban`, `mute`, `limit`, `except` or `trust`; `address` is up to four numbers, fewer for a range |
+| `GET /api/v1/signin/admin/controls` | The master's own control entries, newest first, which it sends to every linked server: `{"controls": [{"id", "type", "address", "reason"}], "total", "matched"}`, narrowed by `?type=`, `?source=` and `?q=` (part of the address) and capped by `?limit=`, with `source` (`player` for an administrator's, `automatic` for Master shield's), `by` (the administrator's handle) and `added` (a Unix time) when the master knows them, and `expires` (a Unix time) and `left` (seconds) for one that lapses. The master removes an entry once it expires, and linked servers get the list again without it |
+| `POST /api/v1/signin/admin/controls` | `{"type": "ban", "address": "1.2.3", "reason": "...", "duration": 7200}` adds one. `type` is `allow`, `ban`, `mute`, `limit`, `except`, `trust` or `block`, a block shutting the address out of the master only (its list, relay and sign-ins) and never sent to game servers; `address` is up to four numbers, fewer for a range; `duration` is optional, in seconds, at least 60, and without it (or with 0) the entry stays until it is removed |
 | `DELETE /api/v1/signin/admin/controls/<id>` | Removes one |
-| `GET /api/v1/signin/admin/shield` | Master shield, at the master's `mastershieldlock` (administrator by default): `{"settings": {"shielddryrun", "shieldbanlimit", "shieldmodulatorlimit", "shieldbanshare", "shieldbanlapse"}, "modulators": [{"id", "name", "link", "enabled", "body"}]}`. An `id` lasts until the master restarts or rehashes |
+| `GET /api/v1/signin/admin/shield` | Master shield, at the master's `mastershieldlock` (administrator by default): `{"settings": {"shielddryrun", "shieldbanlimit", "shieldmodulatorlimit", "shieldbanshare", "shieldbantime", "shieldbanmax", "shieldevents", "shieldeventrate", "shieldblocklimit", "shieldbangrow", "shieldbanjitter", "shieldrecall", "shieldrangeauto", "shieldrangelimit"}, "modulators": [{"id", "name", "link", "enabled", "body", "events"}], "decoys": [{"path", "detail"}]}`. An `id` lasts until the master restarts or rehashes |
 | `PATCH /api/v1/signin/admin/shield` | Any of the settings, such as `{"shielddryrun": 0}`; answers as `GET` |
-| `POST /api/v1/signin/admin/shield/modulators` | `{"name": "Map Escape Exploit", "link": "...", "body": "...", "enabled": true}` adds a Shield modulator (201). Its name is up to 64 characters of plain text, no two alike; its optional link is the GitHub issue or security advisory it answers; its body is CubeScript run in the Sandbox using `shieldinfo <field>`, `shieldplayer [index] [field]`, `shieldvar [name]` and `shieldcontrol <type> [ip]` (alongside Sandbox helpers `ipmatch`, `strregex`/`strcaseregex`, `strprefix`/`strsuffix`/`strcaseprefix`/`strcasesuffix`, `strstr`, `strmatch`, etc.), and its result is nothing, `ban <reason>` or `flag <note>` |
-| `PATCH /api/v1/signin/admin/shield/modulators/<id>` | Any of `name`, `link`, `body` and `enabled` |
+| `POST /api/v1/signin/admin/shield/modulators` | `{"name": "Map Escape Exploit", "link": "...", "body": "...", "enabled": true}` adds a Shield modulator (201). Its name is up to 64 characters of plain text, no two alike; its optional link is the GitHub issue or security advisory it answers; its body is CubeScript run in the Sandbox using `shieldinfo <field>`, `shieldplayer [index] [field]`, `shieldvar [name]` and `shieldcontrol <type> [ip]` (alongside Sandbox helpers `ipmatch`, `strregex`/`strcaseregex`, `strprefix`/`strsuffix`/`strcaseprefix`/`strcasesuffix`, `strstr`, `strmatch`, etc.), and its result is nothing, `ban [duration] <reason>` or `flag <note>`. A duration is one number and a unit, `s`, `m`, `h`, `d` or `w`, such as `2h`, at least a minute and at most `shieldbanmax` days; without one a ban lasts `shieldbantime` days. With `"events": ["relaymiss", ...]`, a list of Peer event kinds, it runs on each of those Peer events instead of on listed servers, with at most 20000 steps on each, and also has `shieldevent <field>` (the event's fields below, `ip` and `listed` included), `shieldpeer <field>` (`servers`, `listed`, `account`, `signin`, `offences` and `lastaction` for the address, and `net24offences`, how many addresses in its /24 have offences), `shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]` (fills the modulator's own bucket of that name for the address, which leaks one every leak seconds, and gives 1 when it goes past its capacity, emptying it; with a distinct value, one the bucket holds already doesn't count again) and `shieldbucketlevel <name>` (`flood` being the address's events past `shieldeventrate` in a second, which run no modulators). It may also give `block [duration] <reason>`, which shuts the address out of the master. The master holds back, and only reports, an action on an excepted or trusted address, a server account's, one a moderator or above signs in from, the master's own (its `masterip` or `serverip`), or for a block one with a listed server, as well as past `shieldblocklimit` blocks or `shieldbanlimit` bans and reaps in an hour, or in the dry run. Every automatic ban, block or reap is an offence of the address, kept for `shieldrecall` days across restarts, and each earlier offence still counting multiplies the next one's length by `shieldbangrow`, up to `shieldbanmax` days, unless its duration ends in `!` (as in `block 2h! <reason>`). Up to `shieldbanjitter` percent more is added at random, to a `!` length too, so its end can't be worked out. After the duration, `/24` or `/16` acts on the address's range instead (as in `block 2h /24 <reason>`), with offences of the range's own. A range is never taken when it would cover an excepted or trusted address, a server account's, where a moderator or above signs in from, loopback, the master's own address, or for a block a listed server; a /16 is only ever suggested in an Admin notice, as is a /24 unless `shieldrangeauto` is 1, and past `shieldrangelimit` range actions in a day it is held. A body that runs more than 800000 steps on one server is stopped, and the modulator is turned off with an Admin notice |
+| `PATCH /api/v1/signin/admin/shield/modulators/<id>` | Any of `name`, `link`, `body`, `enabled` and `events` |
 | `DELETE /api/v1/signin/admin/shield/modulators/<id>` | Removes one |
-| `POST /api/v1/signin/admin/shield/test` | `{"body": "..."}` runs a body on every listed server without acting on what it says: `{"tested", "results": [{"host", "port", "desc", "map", "action", "text"}]}`, `action` being `ban`, `flag` or `bad` for a result that's neither |
+| `POST /api/v1/signin/admin/shield/test` | `{"body": "..."}` runs a body on every listed server without acting on what it says: `{"tested", "results": [{"host", "port", "desc", "map", "action", "text"}]}`, with `duration` in seconds when the body gave one. With `"events": [...]` it runs the body on the Peer events kept of those kinds instead, oldest first, with buckets of its own: `{"tested", "results": [{"id", "kind", "ip", "time", "action", "text"}]}`, with `duration` (grown for the address's offences, with `offences` the count), `range` for a /24 or /16 and `held` (why the master wouldn't act, if it wouldn't) for a ban, block or reap. `action` is `ban`, `flag` or `bad` for a result that's neither, and on Peer events `block` too. A body that runs more than 800000 steps on a server, or 20000 on a Peer event, gets 400 naming it |
+| `GET /api/v1/signin/admin/shield/events` | The last 2048 Peer events, newest first: `{"events": [{"id", "kind", "ip", "time", "listed"}], "last"}`, each with `port`, `status`, `what`, `path`, `name`, `detail` and `target` when it has them (see Peer events below). `?since=<id>` gives only those after it, `?kind=` one kind, `?ip=` one address and `?limit=` how many (100 by default). They are kept in memory only, at most `shieldeventrate` a second from one address so one can't push the rest out, and the master notes none while `shieldevents` is 0 |
+| `POST /api/v1/signin/admin/shield/decoys` | `{"path": "/.env", "detail": "env file"}` makes a path a decoy, or gives one its detail anew (201, with the decoys as `GET` has them). The path starts with `/`, is up to 120 characters without `:`, `*`, `?`, `#` or spaces, isn't a route and isn't under `/api` or `/relay`; there can be 64 |
+| `DELETE /api/v1/signin/admin/shield/decoys?path=/.env` | Takes a decoy away (204), leaving a path with no route |
+| `GET /api/v1/signin/admin/shield/peers` | The addresses whose buckets or flood aren't empty, or that have offences: `{"peers": [{"ip", "offences", "entries": [{"id", "type"}]}], "ranges": [{"address", "bits", "offences", "lastaction"}]}`, with `lastaction`, `lastseen`, `flood`, `buckets` (`[{"name", "level"}]`, those not empty) and each entry's `left` when there are any. `?sort=recent` (the default) or `offences`, `?limit=` (100 by default) |
+| `DELETE /api/v1/signin/admin/shield/peers/<ip>` | Forgets an address's buckets and offences, or a range's offences such as `1.2.3` (204), though not their control entries |
 | `POST /api/v1/signin/admin/mail` | `{"to": "<address>"}` sends a test email, to check the master's mail settings (202) |
 
 An account's flags are one letter, its standing: `u` player, `s` supporter, `m` moderator, `a` administrator, `d` developer, `c` founder. The master keeps only the highest of any it's given, reading `o` as `m`. A server account's are one letter for its level: `b` Basic, `u` Featured or `m` Official, anything else being read as `b`; giving one takes a standing above the level's, `m` counting as moderator.
+
+#### Peer events
+
+The master notes what peers do there that Master shield may weigh: what happened, never how bad it is. `listed` says whether the address had a listed server then, and `target` what an address a peer named is: `public`, `special` (an IANA special-purpose block, such as loopback, private networks, shared address space or multicast), `name` (not four numbers) or `self` (the peer's own).
+
+| Kind | When | Fields |
+| --- | --- | --- |
+| `httpmissing` | A request for a path with no route (404) | `what` (method), `path`, `detail` `token` when one was sent |
+| `httpmethod` | A route's path with a method it doesn't take (405) | `what`, `path` |
+| `httpdenied` | A route refused for its privilege, https or too many failures (401, 403 or 429) | `status`, `what`, `path` |
+| `tokenfail` | A token the master didn't know or that had expired | `what`, `path` |
+| `relaymiss` | The relay, or its Event feed, asked for a server it doesn't carry | `what` (method, or `feed`), `path`, `name` (the address and port as typed), `target` |
+| `relayrefused` | The relay refused a request to a server it carries (403, 404 or 414) | `status`, `what`, `path` |
+| `tcphttp` | HTTP on the master's own port | `what` (the first word), `path` |
+| `tcpunknown` | A command the master doesn't know on its own port or the link | `what`, `detail` (`server` or `link` when it came from one) |
+| `claimmismatch` | A server said its address is not the one it connected from | `port`, `name` (what it said), `target` |
+| `pingfailed` | A server didn't answer its pings, so wasn't listed | `port`, `name` (its description), `detail` (version and branch) |
+| `register` | A server registered | `port`, `detail` (version and branch) |
+| `oldversion` | A server too old for the master registered | `port`, `detail` |
+| `linkrefused` | A link wasn't opened: `detail` is `full`, `origin` (a web page's) or `duplicates` (too many from the address) | `detail` |
+| `signinfail` | A sign-in through a server failed: `what` is `RATE`, `LIMIT`, `NOTFOUND`, `CHANGED`, `LEGACY` or `BADKEY`, and the address is the server's, whose players' sign-ins it passes on | `port`, `what`, `name` (the account), `detail` `server` for its own |
+| `websigninfail` | A sign-in on the Web API failed: `what` is `TOKEN`, `NOTFOUND`, `CHANGED` or `BADKEY` | `what`, `name` or `path` |
+| `decoy` | A request for a decoy, a path with no route that the administrators set (see `/signin/admin/shield/decoys`), which answers as any missing path does, whatever the method, noting this in place of `httpmissing` | `what` (method), `path`, `name` (its User-Agent), `detail` |
 
 #### Server accounts
 
