@@ -273,6 +273,21 @@
     function clear(e) { while(e.firstChild) e.removeChild(e.firstChild); return e; }
     function date(t) { return new Date(t * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); }
     function day(t) { return new Date(t * 1000).toLocaleDateString(undefined, { dateStyle: "medium" }); }
+    // seconds as the two largest units they fill, such as 3d 4h or 25m
+    function timeleft(s)
+    {
+        var units = [[604800, "w"], [86400, "d"], [3600, "h"], [60, "m"]], parts = [];
+        s = Math.max(Math.ceil(s / 60) * 60, 60);
+        units.forEach(function(u) { if(parts.length < 2 && s >= u[0]) { parts.push(Math.floor(s / u[0]) + u[1]); s %= u[0]; } });
+        return parts.join(" ");
+    }
+    // one number and a unit, s, m, h, d or w, as the master takes them, such as 2h: its seconds, 0 when empty, or -1 when it isn't one
+    function durationof(text)
+    {
+        var m = /^\s*(\d+)\s*([smhdw])\s*$/.exec(text || "");
+        if(!m) return /^\s*$/.test(text || "") ? 0 : -1;
+        return parseInt(m[1], 10) * { s: 1, m: 60, h: 3600, d: 86400, w: 604800 }[m[2]];
+    }
 
     // a message box for one form or panel, so what an action says shows next to it; the page has one of its own for the rest
     function notifier()
@@ -936,19 +951,20 @@
 
     function admincontrols()
     {
-        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source and lapse on their own." });
+        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it." });
         var add = panel("Add to the global lists"), controls = el("div"), opened = {};
         function load()
         {
             account.call("GET", "/admin/controls").then(function(r)
             {
                 if(r.status !== 200) throw failed(r, "The global lists couldn't be read.");
-                clear(controls).appendChild(r.json.controls.length ? detailtable(["Type", "Address", "Reason", "Source", "Added"], r.json.controls.map(function(c)
+                clear(controls).appendChild(r.json.controls.length ? detailtable(["Type", "Address", "Reason", "Source", "Added", "Lasts"], r.json.controls.map(function(c)
                 {
-                    var source = c.source ? capital(c.source) + (c.by ? " (" + c.by + ")" : "") : "";
+                    var source = c.source ? capital(c.source) + (c.by ? " (" + c.by + ")" : "") : "", lasts = c.expires ? timeleft(c.left || 0) + " left" : "";
                     return { key: String(c.id), cells: [cell(capital(c.type)), cell(el("span", { class: "account-ip", text: c.address }), false, c.address),
-                        cell(c.reason || faint("None"), true, c.reason || null), cell(source), cell(c.added ? day(c.added) : "")],
-                        details: details([["Reason", c.reason ? el("span", { class: "account-wrap", text: c.reason }) : faint("None")], ["Source", source || faint("Unknown")]], [removebutton("Remove", function()
+                        cell(c.reason || faint("None"), true, c.reason || null), cell(source), cell(c.added ? day(c.added) : ""), cell(lasts || faint("Always"))],
+                        details: details([["Reason", c.reason ? el("span", { class: "account-wrap", text: c.reason }) : faint("None")], ["Source", source || faint("Unknown")],
+                            ["Lasts", c.expires ? "Until " + date(c.expires) + ", " + lasts : faint("Until it is removed")]], [removebutton("Remove", function()
                     {
                         account.call("DELETE", "/admin/controls/" + c.id).then(function(r) { if(r.status !== 204) throw failed(r, "It couldn't be removed."); list.say(c.address + " is off the " + c.type + " list."); load(); }).catch(function(err) { list.say(err.message, true); });
                     })]) };
@@ -958,18 +974,23 @@
         list.appendChild(controls);
         var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t) }); }));
         var caddr = el("input", { type: "text", id: "admin-caddr", spellcheck: "false", required: true }), creason = el("input", { type: "text", id: "admin-creason" });
+        var cdur = el("input", { type: "text", id: "admin-cdur", spellcheck: "false", placeholder: "Always" });
         add.appendChild(el("form", { class: "account-stack", onsubmit: function(e)
         {
             e.preventDefault();
-            account.call("POST", "/admin/controls", { type: ctype.value, address: caddr.value.trim(), reason: creason.value.trim() }).then(function(r)
+            var secs = durationof(cdur.value);
+            if(secs < 0 || (secs && secs < 60)) { add.say("How long it lasts is one number and a unit, such as 30m, 2h, 7d or 4w, at least a minute.", true); return; }
+            var body = { type: ctype.value, address: caddr.value.trim(), reason: creason.value.trim() };
+            if(secs) body.duration = secs;
+            account.call("POST", "/admin/controls", body).then(function(r)
             {
                 if(r.status !== 201) throw failed(r, "It couldn't be added.");
-                add.say(caddr.value.trim() + " is on the " + ctype.value + " list.");
-                caddr.value = creason.value = "";
+                add.say(caddr.value.trim() + " is on the " + ctype.value + " list" + (secs ? " for " + timeleft(secs) : "") + ".");
+                caddr.value = creason.value = cdur.value = "";
                 load();
             }).catch(function(err) { add.say(err.message, true); });
         } }, [formfield("Type", ctype), formfield("Address", caddr, "An address such as 1.2.3.4, or 1.2 for a range."), formfield("Reason", creason, "Why, with the date."),
-            actions(el("button", { type: "submit", text: "Add" }))]));
+            formfield("Lasts", cdur, "Such as 30m, 2h, 7d or 4w. Leave it empty to keep it until it is removed."), actions(el("button", { type: "submit", text: "Add" }))]));
         load();
         return el("div", { class: "account-panels" }, [list, add]);
     }
@@ -1141,7 +1162,8 @@
     var SHIELDLIMITS = [["shieldbanlimit", "Bans an hour", "Bans in any hour by all modulators together"],
         ["shieldmodulatorlimit", "Bans an hour each", "Bans in any hour by any one modulator"],
         ["shieldbanshare", "Most of the list, %", "The share of listed servers one pass may ban, though one ban is always allowed"],
-        ["shieldbanlapse", "Days a ban lasts", "Master shield's bans lapse after this many days"]];
+        ["shieldbantime", "Days a ban lasts", "How long a ban lasts when its modulator doesn't say", 1],
+        ["shieldbanmax", "Longest ban, days", "No ban Master shield makes lasts longer than this", 1]];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
     function wordpicker(label, words, now, pick)
     {
@@ -1192,7 +1214,7 @@
         }
         var limits = el("div", { class: "account-shieldlimits" }, SHIELDLIMITS.map(function(f)
         {
-            nums[f[0]] = el("input", { type: "number", id: "shield-" + f[0], min: "0", step: "1", required: true, title: f[2] + ", 0 for no limit" });
+            nums[f[0]] = el("input", { type: "number", id: "shield-" + f[0], min: String(f[3] || 0), step: "1", required: true, title: f[2] + (f[3] ? "" : ", 0 for no limit") });
             return formfield(f[1], nums[f[0]]);
         }));
         status.appendChild(modeslot);
@@ -1207,7 +1229,7 @@
                 setmode(r.json);
                 status.say("The limits are saved.");
             }).catch(function(err) { status.say(err.message, true); });
-        } }, [limits, el("p", { class: "account-help", text: "0 is no limit. Past a limit, a match is only reported." }), actions(el("button", { type: "submit", text: "Save limits" }))]));
+        } }, [limits, el("p", { class: "account-help", text: "For the hourly bans and the share of the list, 0 is no limit. Past a limit, a match is only reported." }), actions(el("button", { type: "submit", text: "Save limits" }))]));
 
         // the modulators
         function row(m)
@@ -1283,7 +1305,7 @@
                 if(res.length) results.appendChild(admintable(["Server", "Map", "Would", "Saying"], res.map(function(x)
                 {
                     return el("tr", {}, [el("td", {}, el("div", {}, [el("span", { class: "account-ip", text: x.host + ":" + x.port }), el("div", { class: "account-help", text: x.desc })])),
-                        el("td", { text: x.map }), el("td", { text: x.action === "bad" ? "Neither" : capital(x.action) }), el("td", { text: x.text })]);
+                        el("td", { text: x.map }), el("td", { text: (x.action === "bad" ? "Neither" : capital(x.action)) + (x.duration ? " for " + timeleft(x.duration) : "") }), el("td", { text: x.text })]);
                 })));
                 editor.say(res.length ? "It would act on " + res.length + " of the " + r.json.tested + " listed servers." : "It would leave all " + r.json.tested + " listed servers alone.");
             }).catch(function(err) { editor.say(err.message, true); });
@@ -1309,8 +1331,9 @@
                 el("code", { text: "shieldplayer [index] [field]" }), ", ",
                 el("code", { text: "shieldvar [name]" }), " and ",
                 el("code", { text: "shieldcontrol <type> [ip]" }),
-                ". Its result is what to do: nothing, ", el("code", { text: "ban <reason>" }), ", whose reason every linked server sees, or ",
-                el("code", { text: "flag <note>" }), " for the admin notices."
+                ". Its result is what to do: nothing, ", el("code", { text: "ban [duration] <reason>" }), ", whose reason every linked server sees, or ",
+                el("code", { text: "flag <note>" }), " for the admin notices. A duration is one number and a unit, such as ", el("code", { text: "30m" }), ", ",
+                el("code", { text: "2h" }), " or ", el("code", { text: "7d" }), ", up to the longest ban; without one a ban lasts the days set above."
             ]),
             el("details", { class: "account-help account-shieldref" }, [
                 el("summary", { text: "Available commands and fields" }),
