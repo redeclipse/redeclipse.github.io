@@ -972,7 +972,7 @@
             }).catch(function(err) { list.say(err.message, true); });
         }
         list.appendChild(controls);
-        var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t) }); }));
+        var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t), selected: t === "ban" }); }));
         var caddr = el("input", { type: "text", id: "admin-caddr", spellcheck: "false", required: true }), creason = el("input", { type: "text", id: "admin-creason" });
         var cdur = el("input", { type: "text", id: "admin-cdur", spellcheck: "false", placeholder: "Always" });
         add.appendChild(el("form", { class: "account-stack", onsubmit: function(e)
