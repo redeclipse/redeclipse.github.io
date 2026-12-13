@@ -1164,6 +1164,8 @@
         ["shieldbanshare", "Most of the list, %", "The share of listed servers one pass may ban, though one ban is always allowed"],
         ["shieldbantime", "Days a ban lasts", "How long a ban lasts when its modulator doesn't say", 1],
         ["shieldbanmax", "Longest ban, days", "No ban Master shield makes lasts longer than this", 1]];
+    var PEERKINDS = ["httpmissing", "httpmethod", "httpdenied", "tokenfail", "relaymiss", "relayrefused", "tcphttp", "tcpunknown", "claimmismatch", "pingfailed", "register",
+        "oldversion", "linkrefused", "signinfail", "websigninfail"];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
     function wordpicker(label, words, now, pick)
     {
@@ -1234,11 +1236,12 @@
         // the modulators
         function row(m)
         {
-            var label = shieldlinklabel(m.link), now = el("span", { text: m.enabled ? "On" : "Off" });
+            var label = shieldlinklabel(m.link), now = el("span", { text: m.enabled ? "On" : "Off" }), runs = (m.events || []).join(" ");
             function answers() { return label ? el("a", { href: m.link, target: "_blank", rel: "noopener", text: label }) : faint("None"); }
-            return { key: String(m.id), cells: [cell(el("strong", { text: m.name }), true, m.name), cell(answers(), false, m.link || null), cell(now)],
+            return { key: String(m.id), cells: [cell(el("strong", { text: m.name }), true, m.name), cell(answers(), false, m.link || null), cell(runs || "Listed servers", true, runs || null), cell(now)],
                 details: details([
                     ["Name", el("span", { class: "account-wrap", text: m.name })],
+                    ["Runs on", runs ? el("code", { class: "account-wrap", text: runs }) : "Each listed server"],
                     ["State", wordpicker("State", ["On", "Off"], m.enabled ? 0 : 1, function(i, done)
                     {
                         account.call("PATCH", "/admin/shield/modulators/" + m.id, { enabled: !i }).then(function(r)
@@ -1269,7 +1272,7 @@
             {
                 if(r.status !== 200) throw failed(r, "Master shield couldn't be read.");
                 setmode(r.json);
-                clear(list).appendChild(r.json.modulators.length ? detailtable(["Name", "Answers", "State"], r.json.modulators.map(row), opened) :
+                clear(list).appendChild(r.json.modulators.length ? detailtable(["Name", "Answers", "Runs on", "State"], r.json.modulators.map(row), opened) :
                     el("p", { class: "account-help", text: "There are no modulators yet." }));
             }).catch(function(err) { status.say(err.message, true); });
         }
@@ -1280,6 +1283,9 @@
         var ename = el("input", { type: "text", id: "shield-name", maxlength: "64", required: true });
         var elink = el("input", { type: "url", id: "shield-link", spellcheck: "false", placeholder: "https://github.com/redeclipse/base/security/advisories/GHSA-..." });
         var ebody = el("textarea", { id: "shield-body", class: "account-code", spellcheck: "false", rows: "18", required: true });
+        var etest = el("button", { type: "button", text: "Test on the list", onclick: function() { test(); } });
+        var eevents = el("input", { type: "text", id: "shield-events", spellcheck: "false", placeholder: "Listed servers", oninput: function() { etest.textContent = kinds().length ? "Replay Peer events" : "Test on the list"; } });
+        function kinds() { return eevents.value.trim().split(/\s+/).filter(function(w) { return w; }); }
         var heading = editor.querySelector("h2");
         function close() { editing = null; editor.hidden = true; clear(results); editor.say(""); }
         function edit(m)
@@ -1289,6 +1295,8 @@
             ename.value = m ? m.name : "";
             elink.value = m ? m.link : "";
             ebody.value = m ? m.body : "";
+            eevents.value = m ? (m.events || []).join(" ") : "";
+            etest.textContent = kinds().length ? "Replay Peer events" : "Test on the list";
             clear(results);
             editor.say("");
             editor.hidden = false;
@@ -1297,11 +1305,24 @@
         }
         function test()
         {
-            account.call("POST", "/admin/shield/test", { body: ebody.value }).then(function(r)
+            var events = kinds();
+            account.call("POST", "/admin/shield/test", events.length ? { body: ebody.value, events: events } : { body: ebody.value }).then(function(r)
             {
                 if(r.status !== 200) throw failed(r, "It couldn't be tested.");
                 var res = r.json.results || [];
                 clear(results);
+                if(events.length)
+                {
+                    // what it would have done with each Peer event kept, with buckets of its own
+                    if(res.length) results.appendChild(admintable(["Event", "Would", "Held because", "Saying"], res.map(function(x)
+                    {
+                        return el("tr", {}, [el("td", {}, el("div", {}, [el("span", { class: "account-ip", text: x.ip }), el("div", { class: "account-help", text: x.kind + " #" + x.id + ", " + date(x.time) })])),
+                            el("td", { text: (x.action === "bad" ? "Neither" : capital(x.action)) + (x.duration ? " for " + timeleft(x.duration) : "") }), el("td", { text: x.held || "" }), el("td", { text: x.text })]);
+                    })));
+                    editor.say(res.length ? "It would act " + res.length + " time" + (res.length === 1 ? "" : "s") + " on the " + r.json.tested + " Peer events kept of those kinds." :
+                        "It would leave all " + r.json.tested + " Peer events kept of those kinds alone.");
+                    return;
+                }
                 if(res.length) results.appendChild(admintable(["Server", "Map", "Would", "Saying"], res.map(function(x)
                 {
                     return el("tr", {}, [el("td", {}, el("div", {}, [el("span", { class: "account-ip", text: x.host + ":" + x.port }), el("div", { class: "account-help", text: x.desc })])),
@@ -1313,7 +1334,7 @@
         editor.appendChild(el("form", { class: "account-stack account-stack-wide", onsubmit: function(e)
         {
             e.preventDefault();
-            var fields = { name: ename.value.trim(), link: elink.value.trim(), body: ebody.value };
+            var fields = { name: ename.value.trim(), link: elink.value.trim(), body: ebody.value, events: kinds() };
             var call = editing ? account.call("PATCH", "/admin/shield/modulators/" + editing.id, fields) : account.call("POST", "/admin/shield/modulators", Object.assign({ enabled: true }, fields));
             call.then(function(r)
             {
@@ -1325,8 +1346,12 @@
         } }, [
             el("div", { class: "account-shieldnames" }, [formfield("Name", ename, "Shown in the master's log and the admin notices, such as Map Escape Exploit."),
                 formfield("Answers", elink, "The GitHub issue or security advisory it answers, if any.")]),
+            formfield("Peer events", eevents, ["Leave it empty to test each listed server. Otherwise the kinds of Peer event it runs on instead: "].concat(PEERKINDS.reduce(function(out, k, i)
+            {
+                return out.concat(i ? [" "] : [], [el("code", { text: k })]);
+            }, []), ["."])),
             formfield("Body", ebody, [
-                "CubeScript run in the Sandbox for each listed server using ",
+                "CubeScript run in the Sandbox for each listed server, or each Peer event it runs on, using ",
                 el("code", { text: "shieldinfo <field>" }), ", ",
                 el("code", { text: "shieldplayer [index] [field]" }), ", ",
                 el("code", { text: "shieldvar [name]" }), " and ",
@@ -1351,10 +1376,16 @@
                     "No args returns modified game var names; with a name returns its current value."]),
                 el("div", {}, [el("strong", { text: "shieldcontrol <type> [ip]:" }), " ",
                     "Checks ", el("code", { text: "ban mute limit allow except trust" }), " for the server IP (or given IP)."]),
+                el("div", {}, [el("strong", { text: "On Peer events:" }), " ",
+                    el("code", { text: "shieldevent <field>" }), " gives ", el("code", { text: "kind ip port time status what path name detail target listed" }), "; ",
+                    el("code", { text: "shieldpeer <field>" }), " gives ", el("code", { text: "servers listed account signin" }), " for its address; ",
+                    el("code", { text: "shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]" }), " fills that address's bucket and gives 1 when it overflows, emptying it, ",
+                    "a distinct value counting once; ", el("code", { text: "shieldbucketlevel <name>" }), " reads one, ", el("code", { text: "flood" }), " being the events past the rate limit. ",
+                    "It may also give ", el("code", { text: "block [duration] <reason>" }), ", which shuts the address out of the master. For now these only report what they would do."]),
                 el("div", {}, [el("strong", { text: "Matching helpers:" }), " ",
                     el("code", { text: "ipmatch strregex strcaseregex strprefix strcaseprefix strsuffix strcasesuffix strmatch strcasematch strstr strcasestr stripcolors" }), "."])
             ]),
-            actions([el("button", { type: "submit", class: "account-primary", text: "Save" }), el("button", { type: "button", text: "Test on the list", onclick: test }),
+            actions([el("button", { type: "submit", class: "account-primary", text: "Save" }), etest,
                 el("button", { type: "button", text: "Cancel", onclick: close })]),
             results]));
         load();
