@@ -1169,7 +1169,9 @@
         ["shieldbanjitter", "Added at random, %", "Up to this share of a length added at random, so its end can't be worked out", -1],
         ["shieldrecall", "Offences count, days", "How long an address's offences count towards the next", 1],
         ["shieldrangeauto", "Carry out /24s", "1 to carry out a modulator's /24 actions, 0 to only suggest them; /16 ones are always only suggested", -1],
-        ["shieldrangelimit", "Ranges a day", "Range actions in any day by all modulators together"]];
+        ["shieldrangelimit", "Ranges a day", "Range actions in any day by all modulators together"],
+        ["shieldevents", "Note Peer events", "1 to note Peer events, 0 to stop noting them, which stops the modulators that run on them too", -1],
+        ["shieldeventrate", "Events a second", "Peer events from one address in a second that run modulators, past which they only fill its flood bucket", 1]];
     var PEERKINDS = ["httpmissing", "httpmethod", "httpdenied", "tokenfail", "relaymiss", "relayrefused", "tcphttp", "tcpunknown", "claimmismatch", "pingfailed", "register",
         "oldversion", "linkrefused", "signinfail", "websigninfail", "decoy"];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
@@ -1482,7 +1484,35 @@
         } }, [el("div", { class: "account-shieldnames" }, [formfield("Path", dpath, "A path starting with /, outside /api and /relay, without : * ? # or spaces."),
             formfield("What it is", ddetail, "Shown with each decoy Peer event, such as env file.")]), actions(el("button", { type: "submit", text: "Add a decoy" }))]));
         loaddecoys();
-        return el("div", { class: "account-panels" }, [status, mods, editor, peerpanel, decoypanel]);
+
+        // the Peer events kept, newest first, of a kind or from an address if asked
+        var eventpanel = panel("Peer events", { full: true, intro: "What peers did at the master that its modulators may weigh, the last 2048 kept while it runs. Replay a modulator on them from its editor." });
+        var ekind = el("select", { id: "shield-eventkind" }, [el("option", { value: "", text: "Any kind" })].concat(PEERKINDS.map(function(k) { return el("option", { value: k, text: k }); })));
+        var eip = el("input", { type: "text", id: "shield-eventip", spellcheck: "false", placeholder: "Any address" }), eventlist = el("div");
+        function loadevents()
+        {
+            var q = [];
+            if(ekind.value) q.push("kind=" + encodeURIComponent(ekind.value));
+            if(eip.value.trim()) q.push("ip=" + encodeURIComponent(eip.value.trim()));
+            account.call("GET", "/admin/shield/events" + (q.length ? "?" + q.join("&") : "")).then(function(r)
+            {
+                if(r.status !== 200) throw failed(r, "The events couldn't be read.");
+                var list = r.json.events || [];
+                clear(eventlist).appendChild(list.length ? admintable(["When", "Kind", "Address", "What", "Name", "Detail"], list.map(function(e)
+                {
+                    var what = [e.status, e.what, e.path].filter(function(x) { return x !== undefined && x !== ""; }).join(" ");
+                    return el("tr", {}, [el("td", { text: date(e.time) }), el("td", {}, el("code", { text: e.kind })),
+                        el("td", {}, el("div", {}, [el("span", { class: "account-ip", text: e.ip + (e.port ? ":" + e.port : "") }), e.listed ? el("div", { class: "account-help", text: "has a listed server" }) : null])),
+                        el("td", {}, el("span", { class: "account-wrap", text: what })), el("td", {}, el("span", { class: "account-wrap", text: e.name || "" })),
+                        el("td", {}, el("span", { class: "account-wrap", text: (e.target ? e.target + " " : "") + (e.detail || "") }))]);
+                })) : el("p", { class: "account-help", text: "No Peer events are kept" + (q.length ? " of those." : ".") }));
+            }).catch(function(err) { eventpanel.say(err.message, true); });
+        }
+        eventpanel.appendChild(el("form", { class: "account-inline", onsubmit: function(e) { e.preventDefault(); loadevents(); } },
+            [ekind, eip, el("button", { type: "submit", text: "Refresh" })]));
+        eventpanel.appendChild(eventlist);
+        loadevents();
+        return el("div", { class: "account-panels" }, [status, mods, editor, peerpanel, decoypanel, eventpanel]);
     }
 
     // the overview: what each page is for, and the mail test
