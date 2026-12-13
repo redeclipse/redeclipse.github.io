@@ -422,7 +422,7 @@
 
     var ACTION = root.getAttribute("data-action") || "", SITEKEY = root.getAttribute("data-turnstile") || "";
     var FLAGPRIV = { u: 1, s: 2, m: 3, o: 3, a: 4, d: 5, c: 6 }, PRIVNAMES = ["none", "player", "supporter", "moderator", "administrator", "developer", "founder"];
-    var CONTROLTYPES = ["ban", "mute", "limit", "allow", "except", "trust", "reap"];
+    var CONTROLTYPES = ["ban", "mute", "limit", "allow", "except", "trust", "block", "reap"];
 
     function privof(flags)
     {
@@ -951,7 +951,7 @@
 
     function admincontrols()
     {
-        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it." });
+        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. A block shuts an address out of the master only, its list, relay and sign-ins, though it can still play on any server. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it." });
         var add = panel("Add to the global lists"), controls = el("div"), opened = {};
         function load()
         {
@@ -1163,7 +1163,11 @@
         ["shieldmodulatorlimit", "Bans an hour each", "Bans in any hour by any one modulator"],
         ["shieldbanshare", "Most of the list, %", "The share of listed servers one pass may ban, though one ban is always allowed"],
         ["shieldbantime", "Days a ban lasts", "How long a ban lasts when its modulator doesn't say", 1],
-        ["shieldbanmax", "Longest ban, days", "No ban Master shield makes lasts longer than this", 1]];
+        ["shieldbanmax", "Longest ban, days", "No ban Master shield makes lasts longer than this", 1],
+        ["shieldblocklimit", "Blocks an hour", "Blocks in any hour by all modulators together"],
+        ["shieldbangrow", "Each offence, times", "What each earlier offence of an address multiplies its next ban or block by", 1],
+        ["shieldbanjitter", "Added at random, %", "Up to this share of a length added at random, so its end can't be worked out", -1],
+        ["shieldrecall", "Offences count, days", "How long an address's offences count towards the next", 1]];
     var PEERKINDS = ["httpmissing", "httpmethod", "httpdenied", "tokenfail", "relaymiss", "relayrefused", "tcphttp", "tcpunknown", "claimmismatch", "pingfailed", "register",
         "oldversion", "linkrefused", "signinfail", "websigninfail"];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
@@ -1191,7 +1195,7 @@
     }
     function adminshield()
     {
-        var status = panel("Master shield", { full: true, intro: "Tests every listed server against the Shield modulators below. A modulator only works while hostile servers " +
+        var status = panel("Master shield", { full: true, intro: "Tests every listed server, and what peers do at the master, against the Shield modulators below. A modulator only works while hostile servers " +
             "don't know what it looks for, so keep them to administrators." });
         var mods = panel("Shield modulators", { full: true, tools: el("button", { type: "button", text: "Add a modulator", onclick: function() { edit(null); } }) });
         var editor = panel("", { full: true }), list = el("div"), modeslot = el("div"), nums = {}, opened = {};
@@ -1216,7 +1220,7 @@
         }
         var limits = el("div", { class: "account-shieldlimits" }, SHIELDLIMITS.map(function(f)
         {
-            nums[f[0]] = el("input", { type: "number", id: "shield-" + f[0], min: String(f[3] || 0), step: "1", required: true, title: f[2] + (f[3] ? "" : ", 0 for no limit") });
+            nums[f[0]] = el("input", { type: "number", id: "shield-" + f[0], min: String(Math.max(f[3] || 0, 0)), step: "1", required: true, title: f[2] + (f[3] ? "" : ", 0 for no limit") });
             return formfield(f[1], nums[f[0]]);
         }));
         status.appendChild(modeslot);
@@ -1231,7 +1235,7 @@
                 setmode(r.json);
                 status.say("The limits are saved.");
             }).catch(function(err) { status.say(err.message, true); });
-        } }, [limits, el("p", { class: "account-help", text: "For the hourly bans and the share of the list, 0 is no limit. Past a limit, a match is only reported." }), actions(el("button", { type: "submit", text: "Save limits" }))]));
+        } }, [limits, el("p", { class: "account-help", text: "For the hourly bans and blocks and the share of the list, 0 is no limit. Past a limit, a match is only reported." }), actions(el("button", { type: "submit", text: "Save limits" }))]));
 
         // the modulators
         function row(m)
@@ -1381,7 +1385,8 @@
                     el("code", { text: "shieldpeer <field>" }), " gives ", el("code", { text: "servers listed account signin" }), " for its address; ",
                     el("code", { text: "shieldbucket <name> <capacity> <leak seconds> [weight] [distinct]" }), " fills that address's bucket and gives 1 when it overflows, emptying it, ",
                     "a distinct value counting once; ", el("code", { text: "shieldbucketlevel <name>" }), " reads one, ", el("code", { text: "flood" }), " being the events past the rate limit. ",
-                    "It may also give ", el("code", { text: "block [duration] <reason>" }), ", which shuts the address out of the master. For now these only report what they would do."]),
+                    "It may also give ", el("code", { text: "block [duration] <reason>" }), ", which shuts the address out of the master. Each earlier offence of the address multiplies the length, unless it ends in ", el("code", { text: "!" }), ", as in ", el("code", { text: "block 2h! reason" }), ". ",
+                    el("code", { text: "shieldpeer offences" }), " and ", el("code", { text: "lastaction" }), " say what it did before."]),
                 el("div", {}, [el("strong", { text: "Matching helpers:" }), " ",
                     el("code", { text: "ipmatch strregex strcaseregex strprefix strcaseprefix strsuffix strcasesuffix strmatch strcasematch strstr strcasestr stripcolors" }), "."])
             ]),
@@ -1389,14 +1394,43 @@
                 el("button", { type: "button", text: "Cancel", onclick: close })]),
             results]));
         load();
-        return el("div", { class: "account-panels" }, [status, mods, editor]);
+        // the addresses Master shield knows: their offences, buckets and live entries
+        var peerpanel = panel("Peers", { full: true, intro: "The addresses Peer event modulators are counting, and those with offences that still count. Forgetting one clears both, though not its entries, which go from the Global lists." });
+        var peerlist = el("div"), peeropened = {}, byoffences = 1;
+        peerpanel.appendChild(el("div", { class: "account-inline" }, [wordpicker("Order", ["Latest", "Most offences"], byoffences, function(i, done) { byoffences = i; done(); loadpeers(); })]));
+        peerpanel.appendChild(peerlist);
+        function loadpeers()
+        {
+            account.call("GET", "/admin/shield/peers?sort=" + (byoffences ? "offences" : "recent")).then(function(r)
+            {
+                if(r.status !== 200) throw failed(r, "The peers couldn't be read.");
+                clear(peerlist).appendChild(r.json.peers.length ? detailtable(["Address", "Offences", "Last action", "Buckets", "Entries"], r.json.peers.map(function(p)
+                {
+                    var buckets = (p.buckets || []).map(function(b) { return b.name + " " + (Math.round(b.level * 10) / 10); }).concat(p.flood ? ["flood " + Math.round(p.flood)] : []).join(", ");
+                    var entries = (p.entries || []).map(function(e) { return capital(e.type) + (e.left !== undefined ? " " + timeleft(e.left) : ""); }).join(", ");
+                    return { key: p.ip, cells: [cell(el("span", { class: "account-ip", text: p.ip }), false, p.ip), cell(String(p.offences)), cell(p.lastaction ? date(p.lastaction) : faint("None")),
+                        cell(buckets || faint("Empty"), true, buckets || null), cell(entries || faint("None"))],
+                        details: details([["Seen", p.lastseen ? date(p.lastseen) : faint("Not lately")], ["Buckets", buckets || faint("Empty")], ["Entries", entries || faint("None")]], [removebutton("Forget", function()
+                        {
+                            account.call("DELETE", "/admin/shield/peers/" + p.ip).then(function(r)
+                            {
+                                if(r.status !== 204) throw failed(r, "It couldn't be forgotten.");
+                                peerpanel.say(p.ip + " was forgotten.");
+                                loadpeers();
+                            }).catch(function(err) { peerpanel.say(err.message, true); });
+                        })]) };
+                }), peeropened) : el("p", { class: "account-help", text: "Master shield isn't counting any addresses." }));
+            }).catch(function(err) { peerpanel.say(err.message, true); });
+        }
+        loadpeers();
+        return el("div", { class: "account-panels" }, [status, mods, editor, peerpanel]);
     }
 
     // the overview: what each page is for, and the mail test
     function adminoverview()
     {
         var about = { "admin-accounts": "Find player accounts, set their privilege, clear display names and remove accounts.",
-            "admin-controls": "The bans, mutes, limits, allows, excepts and trusts every linked server gets.",
+            "admin-controls": "The bans, mutes, limits, allows and excepts every linked server gets, and the master's own trusts and blocks.",
             "admin-servers": "The accounts game servers sign in with, which set their place in the Server Browser.",
             "admin-shield": "Master shield's settings and Shield modulators, which test every listed server and ban or flag hostile ones." };
         var cards = ADMINPAGES.slice(1).map(function(p)
