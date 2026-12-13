@@ -1413,9 +1413,10 @@
             results]));
         load();
         // the addresses Master shield knows: their offences, buckets and live entries
-        var peerpanel = panel("Peers", { full: true, intro: "The addresses Peer event modulators are counting, and those and the ranges with offences that still count. Forgetting one clears both, though not its entries, which go from the Global lists." });
+        var peerpanel = panel("Peers", { full: true, intro: "The addresses whose buckets or flood aren't empty, and those and the ranges with offences that still count. Forgetting one clears both, though not its entries, which go from the Global lists." });
         var peerlist = el("div"), rangelist = el("div"), peeropened = {}, byoffences = 1;
-        peerpanel.appendChild(el("div", { class: "account-inline" }, [wordpicker("Order", ["Latest", "Most offences"], byoffences, function(i, done) { byoffences = i; done(); loadpeers(); })]));
+        peerpanel.appendChild(el("div", { class: "account-inline" }, [wordpicker("Order", ["Latest", "Most offences"], byoffences, function(i, done) { byoffences = i; done(); loadpeers(); }),
+            el("button", { type: "button", id: "shield-peersrefresh", text: "Refresh", onclick: function() { loadpeers(); } })]));
         peerpanel.appendChild(peerlist);
         peerpanel.appendChild(rangelist);
         function loadpeers()
@@ -1458,8 +1459,8 @@
         loadpeers();
 
         // decoys: paths only a peer looking for something to exploit asks for, answering as any missing path does
-        var decoypanel = panel("Decoys", { full: true, intro: "Paths only a peer looking for something to exploit would ask for, such as /.env. Each answers every method exactly as a missing path does, " +
-            "and notes a decoy Peer event for the modulators that run on them. Like the modulators, keep them to administrators." });
+        var decoypanel = panel("Decoys", { full: true, intro: "Paths with no route that only a peer looking for something to exploit would ask for, such as /.env. They answer as any missing path does, " +
+            "whatever the method, but asking for one notes a decoy Peer event for the modulators that run on them. Like the modulators, keep them to administrators." });
         var decoylist = el("div"), dpath = el("input", { type: "text", id: "shield-decoypath", spellcheck: "false", required: true, maxlength: "120", placeholder: "/.env" });
         var ddetail = el("input", { type: "text", id: "shield-decoydetail", maxlength: "64", placeholder: "env file" });
         function loaddecoys()
@@ -1493,7 +1494,7 @@
                 dpath.value = ddetail.value = "";
                 loaddecoys();
             }).catch(function(err) { decoypanel.say(err.message, true); });
-        } }, [el("div", { class: "account-shieldnames" }, [formfield("Path", dpath, "A path starting with /, outside /api and /relay, without : * ? # or spaces."),
+        } }, [el("div", { class: "account-shieldnames" }, [formfield("Path", dpath, "A path starting with / that isn't a route, outside /api and /relay, without : * ? # or spaces."),
             formfield("What it is", ddetail, "Shown with each decoy Peer event, such as env file.")]), actions(el("button", { type: "submit", text: "Add a decoy" }))]));
         loaddecoys();
 
