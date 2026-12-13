@@ -953,11 +953,21 @@
     {
         var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. A block shuts an address out of the master only, its list, relay and sign-ins, though it can still play on any server. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it." });
         var add = panel("Add to the global lists"), controls = el("div"), opened = {};
+        // Master shield can add thousands, so the list is narrowed by type, source and address and shows the newest 200
+        var ftype = el("select", { id: "admin-ftype" }, [el("option", { value: "", text: "Any type" })].concat(CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t) }); })));
+        var fsource = el("select", { id: "admin-fsource" }, [["", "Any source"], ["player", "Player"], ["automatic", "Automatic"], ["server", "Server"], ["master", "Master"]].map(function(s) { return el("option", { value: s[0], text: s[1] }); }));
+        var faddr = el("input", { type: "text", id: "admin-faddr", spellcheck: "false", placeholder: "Any address" }), shown = el("p", { class: "account-help" });
         function load()
         {
-            account.call("GET", "/admin/controls").then(function(r)
+            var q = ["limit=200"];
+            if(ftype.value) q.push("type=" + encodeURIComponent(ftype.value));
+            if(fsource.value) q.push("source=" + encodeURIComponent(fsource.value));
+            if(faddr.value.trim()) q.push("q=" + encodeURIComponent(faddr.value.trim()));
+            account.call("GET", "/admin/controls?" + q.join("&")).then(function(r)
             {
                 if(r.status !== 200) throw failed(r, "The global lists couldn't be read.");
+                shown.textContent = r.json.matched > r.json.controls.length ? "Showing the newest " + r.json.controls.length + " of " + r.json.matched + " that match, of " + r.json.total + " in all." :
+                    r.json.matched < r.json.total ? r.json.matched + " of " + r.json.total + " match." : r.json.total + " in all.";
                 clear(controls).appendChild(r.json.controls.length ? detailtable(["Type", "Address", "Reason", "Source", "Added", "Lasts"], r.json.controls.map(function(c)
                 {
                     var source = c.source ? capital(c.source) + (c.by ? " (" + c.by + ")" : "") : "", lasts = c.expires ? timeleft(c.left || 0) + " left" : "";
@@ -968,9 +978,11 @@
                     {
                         account.call("DELETE", "/admin/controls/" + c.id).then(function(r) { if(r.status !== 204) throw failed(r, "It couldn't be removed."); list.say(c.address + " is off the " + c.type + " list."); load(); }).catch(function(err) { list.say(err.message, true); });
                     })]) };
-                }), opened) : el("p", { class: "account-help", text: "The global lists are empty." }));
+                }), opened) : el("p", { class: "account-help", text: r.json.total ? "None match." : "The global lists are empty." }));
             }).catch(function(err) { list.say(err.message, true); });
         }
+        list.appendChild(el("form", { class: "account-inline", onsubmit: function(e) { e.preventDefault(); load(); } }, [ftype, fsource, faddr, el("button", { type: "submit", text: "Show" })]));
+        list.appendChild(shown);
         list.appendChild(controls);
         var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t), selected: t === "ban" }); }));
         var caddr = el("input", { type: "text", id: "admin-caddr", spellcheck: "false", required: true }), creason = el("input", { type: "text", id: "admin-creason" });
