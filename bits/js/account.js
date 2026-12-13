@@ -1171,7 +1171,7 @@
         ["shieldrangeauto", "Carry out /24s", "1 to carry out a modulator's /24 actions, 0 to only suggest them; /16 ones are always only suggested", -1],
         ["shieldrangelimit", "Ranges a day", "Range actions in any day by all modulators together"]];
     var PEERKINDS = ["httpmissing", "httpmethod", "httpdenied", "tokenfail", "relaymiss", "relayrefused", "tcphttp", "tcpunknown", "claimmismatch", "pingfailed", "register",
-        "oldversion", "linkrefused", "signinfail", "websigninfail"];
+        "oldversion", "linkrefused", "signinfail", "websigninfail", "decoy"];
     // two or more words to pick one of, as the level picker: now is the index lit; pick(i, done) calls done() once it's taken
     function wordpicker(label, words, now, pick)
     {
