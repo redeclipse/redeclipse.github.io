@@ -159,6 +159,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aidodgeblunder` | the chance a skill 0 AI dodges or flees without checking where it lands, such as off a ledge or into lava, scaled down steeply with skill (none at 101) and up to 2.5 times when it is hurt and lacks composure | `value` |
 | `<ai>aidodgefast` | the shortest time between a skill 100 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
 | `<ai>aidodgeslow` | the shortest time between a skill 0 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
+| `<ai>aidriftscale` | how far an AI's aim slips behind a target crossing its view while it keeps firing, multiplying the weapon's aidrift | `value` |
 | `<ai>aifidgettime` | how often, on average, an AI waiting with nothing to do hops (but not while taking or guarding an objective), crouches or looks at a team mate, more often for an agile one, 0 = never | `milliseconds` |
 | `<ai>aiflickmax` | the most an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
 | `<ai>aiflickmin` | the least an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
@@ -175,6 +176,8 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aiheadmax` | how far above where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100 | `value` |
 | `<ai>aiheadmin` | how far below where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100 | `value` |
 | `<ai>aihearrange` | how far away a skill 100 AI turns to enemy gunfire and movement it hears, half this at skill 0 | `distance` |
+| `<ai>aileadbiasmax` | how much more than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to a quarter of this at skill 100 and none at 101 | `value` |
+| `<ai>aileadbiasmin` | how much less than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to a quarter of this at skill 100 and none at 101 | `value` |
 | `<ai>aileadfast` | how long a skill 100 AI takes to judge how an enemy is moving when leading its shots | `milliseconds` |
 | `<ai>aileadslow` | how long a skill 0 AI takes to judge how an enemy is moving when leading its shots | `milliseconds` |
 | `<ai>ailookahead` | how far along its route a walking AI looks, at eye height | `distance` |

@@ -108,6 +108,8 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter aidist, and only the secondary is used when only it reaches | `value` |
 | `<weapon>aiskew[1\|2]` | how far the AI's aim wanders around its target with each firing action | `value` |
 | `<weapon>aidist[1\|2]` | determines the 'maximum distance' a weapon should be shot at, used by AI to determine weapon effectiveness ranges | `distance` |
+| `<weapon>aidrift[1\|2]` | how far, in degrees, a skill 0 AI's aim can slip behind a target crossing its view while it keeps firing each firing action, down to a quarter of this at skill 100 and none at 101 | `value` |
+| `<weapon>aidrifttime[1\|2]` | how long an AI's aim takes to slip as far as aidrift allows while it keeps firing at a fast-crossing target, and to settle again once it stops | `milliseconds` |
 | `<weapon>fragweap[1\|2]` | when projectiles from this firing action are destroyed, create projectiles from this kind of weapon (+12 = alt fire for the weapon); disable flak by setting to -1 | `value` |
 | `<weapon>fragrays[1\|2]` | when creating flak, create this many projectiles for it | `value` |
 | `<weapon>fragtime[1\|2]` | flak projectiles from this weapon last this long | `milliseconds` |
