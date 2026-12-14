@@ -226,8 +226,8 @@
     };
     Account.prototype.forget = function(host, port) { this.sessions.delete(host + "/" + port); };
 
-    // a session on the master itself, for its live list, where the Matchmaking queue takes the account's place; a fresh one
-    // each time, as one kept would lapse while a socket that opened with it stays open
+    // a session on the master itself, for its live list, where the Matchmaking queue takes the account's place; asked for
+    // each time, which renews the one the sign-in holds there, as one kept would lapse while a socket that opened with it stays open
     Account.prototype.mastersession = function()
     {
         var self = this;
