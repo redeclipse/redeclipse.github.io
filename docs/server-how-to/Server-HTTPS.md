@@ -54,6 +54,7 @@ These go in your `servinit.cfg` (see `doc/examples/servinit.cfg`):
 | `httprelay` | 2 | What the master may relay: 0 nothing, 1 public routes and the Event feed, 2 everything |
 | `httptrustproxy` | (none) | Addresses of reverse proxies whose `X-Forwarded-For` is believed |
 | `httpverbose` | 1 | 1 logs requests, 2 also logs refused connections and failed TLS handshakes |
+| `httprefusedreport` | 3600 | Seconds between log lines counting the connections refused because the address is banned or blocked, naming the addresses refused most; 0 never |
 
 `httpcertfile` should hold your certificate followed by any intermediate certificates (the "full chain"). Use **absolute paths**: they are read relative to the directory the server was started in, not its home directory.
 

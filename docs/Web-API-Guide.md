@@ -147,7 +147,7 @@ Every error has a JSON body of the form `{"error": "what went wrong"}`, with a m
 |---|---|
 | 400 | The request is malformed or a field is missing or invalid |
 | 401 | The route needs more than Player and you sent no token (`WWW-Authenticate: Bearer`), or your token is unknown or its session expired (`unknown or expired token`), so sign in again |
-| 403 | Your Privilege is too low, the route needs an encrypted connection, the origin isn't allowed, or your address is banned |
+| 403 | Your Privilege is too low, the route needs an encrypted connection, or the origin isn't allowed; through the relay, also that your address is banned there |
 | 404 | No such route, player or entry; for a route, the error names the method and path it couldn't match |
 | 405 | The path exists but not for that method; the error names the request and the methods it takes, which `Allow` lists too |
 | 408 | The request took too long to arrive |
@@ -158,6 +158,8 @@ Every error has a JSON body of the form `{"error": "what went wrong"}`, with a m
 | 431 | Too many headers, or a header line that is too long |
 | 503 | The server isn't connected to the master, so it can't check a sign-in |
 | 504 | An answer the server waited on, such as a sign-in, took over 30 seconds |
+
+An address that is banned, or blocked from the master, gets no answer at all: its connection is closed as soon as it opens, before TLS, and one already open is closed at its next request.
 
 ### CORS
 
@@ -294,6 +296,7 @@ Each `DELETE` answers `{"ok": true, "ended": <count>}`. A sign-in also ends when
 ```
 
 - The master vouches for the account over that server's link, so the server never sees the sign-in token. The session is an ordinary one: use it on the server directly or through the relay, and get another when it answers 401.
+- **A sign-in holds one session on each server.** Asking again while it stands gives the same token back, renewed, so pages and tools that share a sign-in share its session.
 - **It ends with the remembered sign-in** that made it, at once. It also ends when the server's link to the master closes, as when either restarts.
 - The standing is the account's, raised by any local standing the server's operator gives it, as for any session.
 
@@ -302,12 +305,12 @@ Errors:
 | Status | Error |
 |---|---|
 | 401 | `unknown or expired token`: the sign-in ended, so sign in again. A cookie that ended is cleared |
-| 403 | The server's link to the master isn't encrypted, or the server has no certificate and its relay level is under 2, so the session couldn't be used anywhere |
+| 403 | The server's link to the master isn't encrypted, or the server has no certificate and its relay level is under 2, so the session couldn't be used anywhere. Also `this server has too many sessions, try again later`, when it holds its operator's limit (`httpsessionmax`, 4096 by default) and the account is below moderator; a moderator or above gets one in place of the least recently used ordinary session |
 | 404 | No such listed server holds a link to the master |
-| 429 | Too many failed attempts, or more than 8 sessions waiting on servers for one sign-in |
+| 429 | Too many failed attempts, more than 8 sessions waiting on servers for one sign-in, or `too many sessions asked for, try again in a minute`: one sign-in asks for at most `mastersigninsessions` (60) a minute, here and on the master together |
 | 501 | `this server doesn't support sessions from the master`: an older server, which can't be signed in on |
 
-`POST /api/v1/signin/session`, with no server named, gives a session on the master's own Web API, in the same form without `local`. Open the [live list](#websocket-apiv1live) with it to queue as the account in the [Matchmaking queue](#the-matchmaking-queue). It ends with the remembered sign-in that made it, and lapses unused like any other session.
+`POST /api/v1/signin/session`, with no server named, gives a session on the master's own Web API, in the same form without `local`. Open the [live list](#websocket-apiv1live) with it to queue as the account in the [Matchmaking queue](#the-matchmaking-queue). It ends with the remembered sign-in that made it, and lapses unused like any other session. As on a server, a sign-in holds one, and asking again gives the same token back. When the master holds `httpsessionmax` sessions it answers 503 `the master has too many sessions, try again later` to an account below moderator, and it answers 429 past `mastersigninsessions` a minute, as above.
 | 502, 504 | The server's link closed, or it didn't answer within 10 seconds |
 
 ### Failed attempts
@@ -861,7 +864,7 @@ A socket whose token is at the master's `masternoticelock` (administrator by def
 - `control`: control entries added, with their reason, or removed, with who added them, when and why.
 - `account`: registrations, activations and purges, key resets, email changes, display names, Steam and Discord links and unlinks, flag changes and removals, each with the address it came from and the account's linked Steam and Discord accounts where it matters.
 - `serveraccount`: server accounts made, given, changed, sent a new link or removed, and a server account signing in for the first time or from a host it hasn't used before (its known addresses, below).
-- `signin`: failed sign-ins, of players on a server with both their address and the server's, of server accounts, and of remembered sign-ins on the website.
+- `signin`: failed sign-ins, of players on a server with both their address and the server's, of server accounts, of remembered sign-ins on the website, and the master refusing sessions as it holds `httpsessionmax` of them.
 - `listing`: servers that weren't listed, as they gave another address or were too old, peers sending a command the master doesn't know, and a server listed from an address that no server has listed from before, by the master's server history (none while `masterhistorydays` is 0).
 - `master`: the master's own files that couldn't be loaded or saved, and mail that couldn't be sent.
 - `queue`: a Matchmaking queue pop, with the server and each account sent, where it queued from and its address.
