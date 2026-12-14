@@ -33,6 +33,9 @@ An actor entity, can allow you to select specific weapons / personality of the a
 Affinities are entities that set the positional location of flags, capture points, bomber-balls, etc.
 These are usually placed with `modes` and `muts` set to the corresponding bitwise value for specific game modes / mutators.
 
+- **id**: the layout the affinity belongs to, like the id of a player start, weapon or actor. A map can hold up to 16 layouts, numbered 1 to 16, and each match plays one of them, picked at random from those the map uses. Entities with an id of 0 are in every layout.
+- **name**: the number of the `point_N` alias that names a [Defend and Control](../gameplay/Defend-Control) point, so `mapalias point_2 [Lab]` in the map's cfg names every affinity whose name is 2 "Lab".
+
 ## Camera
 
 `/newent camera`
