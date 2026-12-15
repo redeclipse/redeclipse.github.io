@@ -44,12 +44,14 @@ Cameras are the views SpecTV, the broadcast view for spectators and players wait
 
 SpecTV follows one player at a time and uses whichever camera best frames them and the player they are fighting, so place cameras with a clear, fairly distant view over the places fights happen. A map's own cameras are preferred when they frame the action nearly as well as the shots SpecTV places itself, which it relies on in maps without cameras.
 
-- **yaw** and **pitch**: the way a camera with the `static-view` flag looks; it never turns from it. Without the flag, the camera turns to follow the action and these are ignored.
+- **yaw** and **pitch**: the way a camera with the `static-view` flag looks; it never turns from it. Without the flag, the camera turns to follow the action, and only looks this way on a tour when it sees nothing to look at.
 - **maxdist** and **mindist**: the furthest and nearest a player can be for SpecTV to use the camera; by default 1024 and 16, and never further than two thirds of the fog distance.
 - **fov**: the camera's widest field of view, or the viewer's `specfov` when 0. SpecTV narrows it smoothly, down to 35 degrees, to frame a distant player.
 - **delay**: unused.
 
 A camera linked to a [rail](#rail) moves along it. Rails run on the match clock, so SpecTV knows where each camera will be and prefers the ones that will keep the player in view. A `static-view` camera on a rail turns as the rail turns it.
+
+With nobody to watch, such as on an empty server, SpecTV tours the map with its cameras, holding each for its longest shot and moving between cameras far apart. It prefers cameras on rails and cameras that see an objective, such as a flag or a defend point, and turns a camera without `static-view` towards the objective, or towards the furthest player start it can see. It passes over any camera looking steeply down or into nearby geometry, so give cameras a view out across the map. A camera without `static-view` on a rail is passed over when the rail carries it right over, or close by, what it would turn to, as it would have to whip round, and a `static-view` camera on a rail only counts as showing an objective if it keeps it in view for the whole shot. Maps without cameras are toured with SpecTV's own shots around their objectives and player starts.
 
 ## Checkpoint
 

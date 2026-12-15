@@ -129,6 +129,7 @@ Menus, the HUD and the field of view.
 | `spectvintermrunnerup` | how long SpecTV shows each runner-up at intermission, between returns to the winner | `milliseconds` |
 | `spectvintermpodium` | how many players from the top SpecTV shows at intermission, winner included | `value` |
 | `spectvfadetime` | how long SpecTV fades in from black on a change of context, such as starting to watch or the match ending | `milliseconds` |
+| `spectvtourdelay` | how long SpecTV waits with nobody to watch, such as on an empty server, before touring the map | `milliseconds` |
 | `spectvgentime` | seconds a Generated shot's camera takes to catch up with the action, before spectvsmooth | `seconds` |
 | `spectvshotchaseturn` | seconds a chase takes to swing round behind the Subject's change of direction, before spectvsmooth | `seconds` |
 | `spectvshotchasedist` | how far a chase trails behind the Subject | `distance` |
