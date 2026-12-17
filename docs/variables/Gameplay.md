@@ -149,18 +149,24 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aichasetime` | how long an AI that has lost track of the enemy it chases searches where it last knew them to be, more for a patient one | `milliseconds` |
 | `<ai>aicomposuremax` | the most composed an AI's personality can be, from 0 = aim drifting up to twice as far and settling slower when hurt or shot at, to 1 = unshaken | `value` |
 | `<ai>aicomposuremin` | the least composed an AI's personality can be, from 0 = aim drifting up to twice as far and settling slower when hurt or shot at, to 1 = unshaken | `value` |
-| `<ai>aiconenarrow` | how far off a skill 100 AI's aim may be when it fires, as a fraction of its view | `value` |
+| `<ai>aiconenarrow` | how far off a skill 100 AI's aim may be when it fires a weapon that fires quickly, as a fraction of its view; one with at least aidisciplinedelay between shots waits until its aim is on the target's body instead | `value` |
 | `<ai>aiconesettle` | how much of that an AI no longer allows itself once it has tracked its target for aiconetime | `value` |
 | `<ai>aiconetime` | how long an AI tracks its target before its aim is as settled as it gets | `milliseconds` |
-| `<ai>aiconewide` | how far off a skill 0 AI's aim may be when it fires, as a fraction of its view | `value` |
+| `<ai>aiconewide` | how far off a skill 0 AI's aim may be when it fires a weapon that fires quickly, as a fraction of its view; one with at least aidisciplinedelay between shots waits until its aim is on the target's body instead | `value` |
 | `<ai>aicoverrange` | how far a retreating AI looks for cover its enemy can't see, 0 = never retreat | `distance` |
 | `<ai>aicovertime` | the longest a retreating AI stays in cover waiting to recover | `milliseconds` |
+| `<ai>aidisciplinedelay` | time between shots from which an AI waits until its aim, or its shot's spread, is on the target's body before firing, rather than firing inside its aim cone | `milliseconds` |
+| `<ai>aidisciplinenarrow` | how many body widths off its target a skill 100 AI may still fire a weapon with at least aidisciplinedelay between shots | `value` |
+| `<ai>aidisciplinewide` | how many body widths off its target a skill 0 AI may still fire a weapon with at least aidisciplinedelay between shots | `value` |
 | `<ai>aidodgeangle` | how close to an AI a visible enemy must aim while firing for the AI to count as shot at | `degrees` |
 | `<ai>aidodgeblunder` | the chance a skill 0 AI dodges or flees without checking where it lands, such as off a ledge or into lava, scaled down steeply with skill (none at 101) and up to 2.5 times when it is hurt and lacks composure | `value` |
 | `<ai>aidodgefast` | the shortest time between a skill 100 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
 | `<ai>aidodgeslow` | the shortest time between a skill 0 AI's dodges when it is shot at, 0 = never dodge | `milliseconds` |
 | `<ai>aidriftscale` | how far an AI's aim slips behind a target crossing its view while it keeps firing, multiplying the weapon's aidrift | `value` |
+| `<ai>aierrorfloor` | the share of a skill 0 AI's lead bias and tracking drift that a skill 100 one keeps, none at 101 | `value` |
 | `<ai>aifidgettime` | how often, on average, an AI waiting with nothing to do hops (but not while taking or guarding an objective), crouches or looks at a team mate, more often for an agile one, 0 = never | `milliseconds` |
+| `<ai>aifleemargin` | time to spare an AI allows itself to get clear of the blast of a grenade or armed roller about to go off | `milliseconds` |
+| `<ai>aifleereact` | how long a skill 0 AI takes to notice it must run from the blast of a grenade or armed roller about to go off, down to a hundredth of this at skill 100 and none at 101 | `milliseconds` |
 | `<ai>aiflickmax` | the most an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
 | `<ai>aiflickmin` | the least an AI's personality flicks its aim, from 0 = a smooth tracker to 1 = a fast flicker that overshoots more | `value` |
 | `<ai>aifloatduck` | distance a floating AI drops to get past an obstruction | `distance` |
@@ -173,13 +179,16 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aihackchance` | one in this many chance of a qualifying hit hacking an enemy actor, 0 = off | `value` |
 | `<ai>aihacktype` | firing actions of aihackweap that can hack an enemy actor (bitwise OR) | `primary secondary primary-flak secondary-flak` |
 | `<ai>aihackweap` | weapon that can hack an enemy actor | `value` |
-| `<ai>aiheadmax` | how far above where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100 | `value` |
-| `<ai>aiheadmin` | how far below where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100 | `value` |
+| `<ai>aiheadmax` | how far above where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100; blasts wider than the target go for its feet | `value` |
+| `<ai>aiheadmin` | how far below where its skill puts it an AI's personality can aim, as a fraction of the way from the body's middle at skill 0 to the head at skill 100; blasts wider than the target go for its feet | `value` |
 | `<ai>aihearrange` | how far away a skill 100 AI turns to enemy gunfire and movement it hears, half this at skill 0 | `distance` |
-| `<ai>aileadbiasmax` | how much more than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to a quarter of this at skill 100 and none at 101 | `value` |
-| `<ai>aileadbiasmin` | how much less than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to a quarter of this at skill 100 and none at 101 | `value` |
+| `<ai>aileadbiasmax` | how much more than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to aierrorfloor of this at skill 100 and none at 101 | `value` |
+| `<ai>aileadbiasmin` | how much less than it should a skill 0 AI's personality can lead its shots, as a fraction of the right lead, down to aierrorfloor of this at skill 100 and none at 101 | `value` |
+| `<ai>aileaderrorfast` | how far over or under the right lead a skill 100 AI may guess, as a fraction of it, guessing afresh for each new enemy and each time the enemy changes course, jumps or falls | `value` |
+| `<ai>aileaderrorslow` | how far over or under the right lead a skill 0 AI may guess, as a fraction of it, guessing afresh for each new enemy and each time the enemy changes course, jumps or falls | `value` |
 | `<ai>aileadfast` | how long a skill 100 AI takes to judge how an enemy is moving when leading its shots | `milliseconds` |
 | `<ai>aileadslow` | how long a skill 0 AI takes to judge how an enemy is moving when leading its shots | `milliseconds` |
+| `<ai>aileadturn` | how far an enemy's movement turns, including jumping and falling, before an AI guesses its lead afresh | `degrees` |
 | `<ai>ailookahead` | how far along its route a walking AI looks, at eye height | `distance` |
 | `<ai>ailookscan` | how long, on average, an AI standing or defending watches one way before looking another | `milliseconds` |
 | `<ai>ailostswitch` | how long an AI off the waypoints walks towards one before trying another | `milliseconds` |
@@ -393,6 +402,10 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `itemdropminspeed` | minimum speed of dropped items | `value` |
 | `itemdropspreadxy` | horizontal angle between items dropped at the same time | `degrees` |
 | `itemdropspreadz` | vertical angle between items dropped at the same time | `degrees` |
+| `aiweaprangedodge` | how long a target takes to see a shot coming and start getting out of its way, limiting how far bots fire slow shots | `milliseconds` |
+| `aiweaprangespread` | how many bodies wide a weapon's spread may grow before bots count a target as out of its range, when only about one shot in four lands | `value` |
+| `aifleeradius` | live explosives with a smaller blast than this are not worth bots running from | `distance` |
+| `aitimeout` | how long a stuck bot, blocked or making no progress towards its next waypoint, waits before each harder step to get unstuck, from finding another way to, in the end, killing itself to respawn; each step waits this much longer than the last | `milliseconds` |
 | `aihunttime` | how long bots chase or escort in objective modes before re-evaluating | `milliseconds` |
 | `aigoalweapon` | how far away bots without a loadout weapon with ammo treat one they want, as a multiplier of its distance | `value` |
 | `aigoalrestock` | how far away armed bots treat a loadout weapon they want back, as a multiplier of its distance | `value` |

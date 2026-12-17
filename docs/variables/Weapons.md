@@ -105,10 +105,9 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>spread[1\|2]` | determines the amount a projectile from each firing action skews off-center | `value` |
 | `<weapon>spreadz[1\|2]` | when zero, keeps spread projectiles aligned horizontally, else divide the z axis this much | `value` |
 | `<weapon>znudge[1\|2]` | determines the multiplier of targeted distance to nudge the z-axis up by | `value` |
-| `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter aidist, and only the secondary is used when only it reaches | `value` |
+| `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter effective range, and only the secondary is used when only it reaches | `value` |
 | `<weapon>aiskew[1\|2]` | how far the AI's aim wanders around its target with each firing action | `value` |
-| `<weapon>aidist[1\|2]` | determines the 'maximum distance' a weapon should be shot at, used by AI to determine weapon effectiveness ranges | `distance` |
-| `<weapon>aidrift[1\|2]` | how far, in degrees, a skill 0 AI's aim can slip behind a target crossing its view while it keeps firing each firing action, down to a quarter of this at skill 100 and none at 101 | `value` |
+| `<weapon>aidrift[1\|2]` | how far, in degrees, a skill 0 AI's aim can slip behind a target crossing its view while it keeps firing each firing action, down to aierrorfloor of this at skill 100 and none at 101 | `value` |
 | `<weapon>aidrifttime[1\|2]` | how long an AI's aim takes to slip as far as aidrift allows while it keeps firing at a fast-crossing target, and to settle again once it stops | `milliseconds` |
 | `<weapon>fragweap[1\|2]` | when projectiles from this firing action are destroyed, create projectiles from this kind of weapon (+12 = alt fire for the weapon); disable flak by setting to -1 | `value` |
 | `<weapon>fragrays[1\|2]` | when creating flak, create this many projectiles for it | `value` |
@@ -136,8 +135,7 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>spreadcrouch[1\|2]` | spread added for each firing action while crouching | `value` |
 | `<weapon>spreadzoom[1\|2]` | spread added for each firing action while zoomed in | `value` |
 | `<weapon>spreadinair[1\|2]` | spread added for each firing action while midair, on top of the other spread modifiers | `value` |
-| `<weapon>aileaddist[1\|2]` | distance at which AI fully leads its aim by the target's velocity, closer targets are led proportionally less | `distance` |
-| `<weapon>aileadvel[1\|2]` | multiplier of the target's velocity that AI adds to its aim to lead a target | `value` |
+| `<weapon>aileadscale[1\|2]` | multiplier of how far AI leads a moving target, which is by as far as it moves while the shot is in flight; 1 leads it exactly, before the actor's own lead bias | `value` |
 | `<weapon>fragcond[1\|2]` | determines when flak uses fragoffset and fragskew rather than fragspread (bitwise OR) | `[always] [hit a player] [stuck to a player] [stuck to anything]` |
 | `<weapon>fragtimedelay[1\|2]` | delay before the first flak projectile from this firing action is launched | `milliseconds` |
 | `<weapon>fragtimeiter[1\|2]` | extra delay added for each successive flak projectile from this firing action | `milliseconds` |
