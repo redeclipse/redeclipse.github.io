@@ -539,7 +539,7 @@ The Control entries your Privilege may see:
 | Field | Meaning |
 |---|---|
 | `type` | `allow`, `ban`, `mute`, `limit` or `except` |
-| `scope` | `temporary`, `internal`, `local` or `global`. Global entries come from the master and can't be removed here, and only a global `except` lifts a global ban, mute or limit |
+| `scope` | `temporary`, `internal`, `local` or `global`. Global entries come from the master and can't be removed here, and only a global `except` lifts a global ban, mute or limit. They carry no reason or adder, which stay on the master, and on a game server run by the master itself its own entries are global too |
 | `source` | `server`, `player`, `automatic` or `master` |
 | `name`, `handle`, `by`, `reason` | Present when known |
 | `ip`, `mask` | At the server's `iphostlock` and above (moderator by default). `mask` is the prefix length, and is present only for ranges |
