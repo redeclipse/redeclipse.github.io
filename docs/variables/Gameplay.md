@@ -83,8 +83,9 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `serveropen` | determines which master modes the server allows;<br>0 = all, with privilege claims auto-approved, 1 = open only, with privilege claims auto-approved,<br>2 = open, veto or locked, with privilege claims auto-approved (for public coop-editing), 3 = open or veto, privilege only by moderator or above | `value` |
 | `autoadmin` | determines if authorities claim status by default | `value` |
 | `aihostnum` | multiply number of bots hosted by this much for the bot hosting decision | `value` |
-| `aihostping` | multiply host ping by this much for the bot hosting decision | `value` |
-| `aihostshift` | require this difference before shifting bot hosts | `value` |
+| `aihostping` | multiply host latency, as the server measures it over the last few AI refreshes, by this much for the bot hosting decision | `value` |
+| `aihostshift` | require this difference before shifting bot hosts, never less than aihostnum in effect | `value` |
+| `aihostlivewait` | bots change host only while dead or waiting, unless the hosts have been uneven this long; 0 = never move a live bot | `milliseconds` |
 | `airefreshdelay` | delay imposed before the AI manager reorganises their setup | `milliseconds` |
 | `modelockfilter` | determines the modes which are allowed to be used as dictated by modelock,<br>convenient to set using a sum of bit shifted mode (&lt;&lt; 1 $G_*) vars,<br>example: (\| (&lt;&lt; 1$G_EDITING) (&lt;&lt; 1$G_DEATHMATCH)) | - |
 | `mutslockfilter` | determines the mutators which are allowed to be used as dictated by modelock,<br>convenient to set using a sum of $G_M_* vars | - |
