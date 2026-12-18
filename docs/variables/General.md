@@ -148,8 +148,8 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `me` | send a message to the global chat in the form of an action<br>ex: * foobar demonstrates something | `text` |
 | `sayteam` | send a message to the team chat | `text` |
 | `meteam` | send a message to the team chat in the form of an action<br>ex: * foobar (to team ..) demonstrates something | `text` |
-| `whisper` | send a message directly to another player on the server<br>note: messages are not private and are visible in demos | `name/cn text` |
-| `mewhisper` | send a message directly to another player on the server in the form of an action<br>ex: * foobar (whispers to barfoo) demonstrates something<br>note: messages are not private and are visible in demos | `name/cn text` |
+| `whisper` | send a message directly to another player on the server | `name/cn text` |
+| `mewhisper` | send a message directly to another player on the server in the form of an action<br>ex: * foobar (whispers to barfoo) demonstrates something | `name/cn text` |
 | `echomsg` | prints text to the chat and console as a message from the game, in colour (white if not given) | `colour text` |
 | `chatlines` | the most chat messages shown on the HUD at once | `value` |
 | `chatouttime` | how long a chat message stays on the HUD (0 = until pushed off by newer ones) | `milliseconds` |
