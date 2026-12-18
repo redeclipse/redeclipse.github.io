@@ -76,3 +76,12 @@ Mapmodels can be loaded into a map during an editing session by running `mmodel 
 Vanities are defined in `vanities/package.cfg`, and need to be exported as IQM as per requiring a bone for positioning.
 
 To line a vanity up on the player, or a weapon in the first person hands, use the [Model Editor](Model-Editor): it shows the change as you make it and saves the `mdl*` lines to paste into the config.
+
+A vanity's `cond` decides whether it comes off when its wearer dies: add 2 for it to fly loose on a decapitation, where a headshot takes the head, and 4 for an obliteration, where the body is blown apart. A death that is both counts as an obliteration.
+
+To watch a vanity come off without dying, run `gibtest <style> [what] [cn]`. It throws a death's pieces from a living player on your screen only, and every vanity that matches the style drops each time, past the usual random chance and limit.
+- `style`: 1 decapitation, 2 obliteration, 3 both.
+- `what`: add 1 for vanities, 2 for the body's pieces, gibs and debris, and 4 for carried items; 1 when left out. The body and carried items keep their usual random counts.
+- `cn`: the client number of the player to use, such as a bot; the player you are watching when left out.
+
+The player stays standing and still wears their vanities, so each one shows twice while the thrown copy is in the air.

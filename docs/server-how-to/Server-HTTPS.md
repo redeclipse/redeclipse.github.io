@@ -52,7 +52,6 @@ These go in your `servinit.cfg` (see `doc/examples/servinit.cfg`):
 | `httpcertfile` | (none) | The certificate, in PEM. Setting it turns HTTPS on |
 | `httpkeyfile` | (none) | The private key, in PEM. Leave it empty if the key is in the certificate file |
 | `httprelay` | 2 | What the master may relay: 0 nothing, 1 public routes and the Event feed, 2 everything |
-| `httptrustproxy` | (none) | Addresses of reverse proxies whose `X-Forwarded-For` is believed |
 | `httpverbose` | 1 | 1 logs requests, 2 also logs refused connections and failed TLS handshakes |
 | `httprefusedreport` | 3600 | Seconds between log lines counting the connections refused because the address is banned or blocked, naming the addresses refused most; 0 never |
 
@@ -214,13 +213,17 @@ Browsers saying the certificate is for the wrong name means the name in the addr
 
 ## Using a reverse proxy instead
 
-If you already run nginx, Caddy or similar with certificates of their own, they can carry the TLS instead. Leave `httpcertfile` empty, have the proxy forward to the Web API's port over plain HTTP, and list the proxy's address in `httptrustproxy` so the server believes the `X-Forwarded-For` and `X-Forwarded-Proto` headers it sends:
+If you already run nginx, Caddy or similar with certificates of their own, they can carry the TLS instead. Leave `httpcertfile` empty, have the proxy forward to the Web API's port over plain HTTP, and name the proxy with `addproxy` in `servinit.cfg`, so the server believes the `X-Forwarded-For` and `X-Forwarded-Proto` headers it sends:
 
 ```
-httptrustproxy "127.0.0.1"
+addproxy 127.0.0.1 "nginx on this machine"
 ```
 
-Requests through a trusted proxy count as secure when the proxy sends `X-Forwarded-Proto: https`, so tokens and signing in work through it. In nginx that's `proxy_set_header X-Forwarded-Proto $scheme;` and `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`. Proxy the Event feed's WebSocket upgrade too (in nginx, `proxy_http_version 1.1` with the `Upgrade` and `Connection` headers passed on). The master's list will show no fingerprint for your server, so the game client talks to it over plain HTTP, which is fine for the public routes it uses. A player signing in from the game goes through the master's encrypted relay instead, which needs `httprelay 2`.
+`addproxy` takes an address or a range, written like any other control entry (`10.0.0` covers `10.0.0.0` to `10.0.0.255`), and an optional note. Proxy entries only ever come from the server's own config or console: nobody can add one from the game or the Web API, and the master never sends one. If more than one proxy sits in front, one passing requests to the next, name each of them.
+
+The server reads every `X-Forwarded-For` line together and takes the right-most address that isn't one of your proxies, as that's the one your proxy added itself; anything to the left of it came from the visitor. If your proxy doesn't add an address, or adds one the server can't read, its requests come from the proxy's own address, and never count as coming from this machine even when the proxy runs on it. The server reads IPv4 addresses only, so visitors who reach the proxy over IPv6 all share the proxy's address, for bans and limits alike; have the proxy listen on IPv4 alone if that matters to you. Requests through a proxy count as secure when the last `X-Forwarded-Proto` value is `https`, so tokens and signing in work through it. Have your proxy set that header itself rather than pass on one a visitor sent. In nginx that's `proxy_set_header X-Forwarded-Proto $scheme;` and `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
+
+`httpmaxperaddr` still limits each visitor behind the proxy: the server counts the Event feeds and other connections each real address holds open and answers `429` past the limit, while the proxy's own connections are held only by `httpmaxconns`. Proxy the Event feed's WebSocket upgrade too (in nginx, `proxy_http_version 1.1` with the `Upgrade` and `Connection` headers passed on). The master's list will show no fingerprint for your server, so the game client talks to it over plain HTTP, which is fine for the public routes it uses. A player signing in from the game goes through the master's encrypted relay instead, which needs `httprelay 2`.
 
 ## Keep the key private
 

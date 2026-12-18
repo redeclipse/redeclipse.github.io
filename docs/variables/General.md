@@ -88,6 +88,7 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `animtargets` | toggles overriding bots' (in singleplayer) animations as well as the player's in `animoverride` | `boolean` |
 | `findanims` | finds the index for an animation from its human-readable name, e.g. `findanim "shotgun reload"; see src/game.h: animnames[] or data/actors/player/player.cfg for entries | `name` |
 | `testanims` | toggles locking player model/animation to due north regardless of camera orientation | `boolean` |
+| `gibtest` | throws a death's pieces from a living player on your screen only, to watch vanities come off; every vanity whose cond matches the style drops each time;<br>style: 1 = decapitation, 2 = obliteration, 3 = both;<br>what (default 1): 1 = vanities, 2 = body pieces, gibs and debris, 4 = carried items, added together;<br>cn: the player to use, by default the one you are watching | `style what cn` |
 
 ## Demos
 
