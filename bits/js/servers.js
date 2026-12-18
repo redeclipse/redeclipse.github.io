@@ -1213,8 +1213,8 @@
     Panel.prototype.refresh = function()
     {
         var self = this;
-        // older servers have no objectives to give, which is no reason to show no match
-        var objectives = this.get("/objectives").catch(function() { return null; });
+        // older servers have no objectives to give, which is no reason to show no match, but a busy relay is asked again with the rest
+        var objectives = this.get("/objectives").catch(function(e) { if(e.status === 503) throw e; return null; });
         return Promise.all([this.get("/players"), this.get("/teams"), objectives]).then(function(res)
         {
             if(self.closed) return;
