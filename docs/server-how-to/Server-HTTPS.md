@@ -206,6 +206,7 @@ openssl s_client -connect re.example.org:28888 -servername re.example.org </dev/
 | `TLS: unable to load key <file>: ...` | The key file isn't a PEM private key, or it's encrypted. The server can't use a key with a passphrase |
 | `TLS: certificate <cert> does not match key <key>` | The two files come from different certificates, often an old key left beside a new certificate. Run `acme.sh --install-cert` again |
 | `Failed to start the HTTP server on *:28888 or the ports after it` | Every port in the range is taken. Pick another `httpserverport` |
+| `Master server link unavailable (...), trying again in a minute` | Your server reaches the master over TLS on its **TCP** port 28888, and isn't listed until it can, as it never falls back to the old plain text protocol. Allow outgoing TCP to that port. For a master of your own without a certificate, set `servermasterlinktls 0` |
 
 If nothing connects at all, check the firewall allows **TCP** on the port the log reports, and that your DNS name points at this machine. `httpverbose 2` logs refused connections and failed handshakes, which shows whether connections arrive at all.
 
