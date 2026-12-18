@@ -422,7 +422,8 @@
 
     var ACTION = root.getAttribute("data-action") || "", SITEKEY = root.getAttribute("data-turnstile") || "";
     var FLAGPRIV = { u: 1, s: 2, m: 3, o: 3, a: 4, d: 5, c: 6 }, PRIVNAMES = ["none", "player", "supporter", "moderator", "administrator", "developer", "founder"];
-    var CONTROLTYPES = ["allow", "ban", "mute", "limit", "except", "trust", "reap", "block", "watch"]; // in the engine's order, ipinfotypes
+    var CONTROLTYPES = ["allow", "ban", "mute", "limit", "except", "trust", "reap", "block", "watch", "proxy"]; // in the engine's order, ipinfotypes
+    var CONFIGTYPES = ["proxy"]; // only the master's config adds or removes these
 
     function privof(flags)
     {
@@ -951,7 +952,7 @@
 
     function admincontrols()
     {
-        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. A block shuts an address out of the master only, its list, relay and sign-ins, though it can still play on any server. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it." });
+        var list = panel("Global lists", { full: true, intro: "Every linked server gets these, and a server's own excepts don't lift them: only an except here does. Global bans are a last resort: see the Multiplayer Guidelines. Bans from Master shield, the master's own defence against hostile servers, have the Automatic source. A block shuts an address out of the master only, its list, relay and sign-ins, though it can still play on any server. An entry given a time to last is removed once it runs out, and every linked server gets the list again without it. A proxy, set only in the master's config, names a reverse proxy whose forwarded addresses the master believes, and stays on the master too." });
         var add = panel("Add to the global lists"), controls = el("div"), opened = {};
         // Master shield can add thousands, so the list is narrowed by type, source and address and shows the newest 200
         var ftype = el("select", { id: "admin-ftype" }, [el("option", { value: "", text: "Any type" })].concat(CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t) }); })));
@@ -974,7 +975,7 @@
                     return { key: String(c.id), cells: [cell(capital(c.type)), cell(el("span", { class: "account-ip", text: c.address }), false, c.address),
                         cell(c.reason || faint("None"), true, c.reason || null), cell(source), cell(c.added ? day(c.added) : ""), cell(lasts || faint("Always"))],
                         details: details([["Reason", c.reason ? el("span", { class: "account-wrap", text: c.reason }) : faint("None")], ["Source", source || faint("Unknown")],
-                            ["Lasts", c.expires ? "Until " + date(c.expires) + ", " + lasts : faint("Until it is removed")]], [removebutton("Remove", function()
+                            ["Lasts", c.expires ? "Until " + date(c.expires) + ", " + lasts : faint("Until it is removed")]], CONFIGTYPES.indexOf(c.type) >= 0 ? [] : [removebutton("Remove", function()
                     {
                         account.call("DELETE", "/admin/controls/" + c.id).then(function(r) { if(r.status !== 204) throw failed(r, "It couldn't be removed."); list.say(c.address + " is off the " + c.type + " list."); load(); }).catch(function(err) { list.say(err.message, true); });
                     })]) };
@@ -984,7 +985,7 @@
         list.appendChild(el("form", { class: "account-inline", onsubmit: function(e) { e.preventDefault(); load(); } }, [ftype, fsource, faddr, el("button", { type: "submit", text: "Show" })]));
         list.appendChild(shown);
         list.appendChild(controls);
-        var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.map(function(t) { return el("option", { value: t, text: capital(t), selected: t === "ban" }); }));
+        var ctype = el("select", { id: "admin-ctype" }, CONTROLTYPES.filter(function(t) { return CONFIGTYPES.indexOf(t) < 0; }).map(function(t) { return el("option", { value: t, text: capital(t), selected: t === "ban" }); }));
         var caddr = el("input", { type: "text", id: "admin-caddr", spellcheck: "false", required: true }), creason = el("input", { type: "text", id: "admin-creason" });
         var cdur = el("input", { type: "text", id: "admin-cdur", spellcheck: "false", placeholder: "Always" });
         add.appendChild(el("form", { class: "account-stack", onsubmit: function(e)
