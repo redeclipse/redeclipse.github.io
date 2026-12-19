@@ -39,6 +39,7 @@ The engine's own settings, and the values it reports.
 | `maxtexsize` | maximum resolution to which textures can be loaded into the game at | `value` |
 | `envmapsize` | resolution (as a power of 2) for the environment maps on a level | `value` |
 | `softparticles` | toggles smoothing of particle effects and weapon glows | `boolean` |
+| `hazereduce` | how many times to halve the resolution of the buffers haze and haze particles bend the view with: 0 full, 1 half, 2 quarter | `value` |
 | `caustics` | toggles light caustic rendering for water volumes | `boolean` |
 | `waterreflect` | toggles screenspace surface reflection for water volumes | `boolean` |
 | `vertwater` | toggles surface height animation for water volumes | `boolean` |
