@@ -105,7 +105,8 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>spread[1\|2]` | determines the amount a projectile from each firing action skews off-center | `value` |
 | `<weapon>spreadz[1\|2]` | when zero, keeps spread projectiles aligned horizontally, else divide the z axis this much | `value` |
 | `<weapon>znudge[1\|2]` | determines the multiplier of targeted distance to nudge the z-axis up by | `value` |
-| `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter effective range, and only the secondary is used when only it reaches | `value` |
+| `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter effective range, and only the secondary is used when only it reaches; with one firing action a tool (see aiflags), the chance they use the secondary wherever the tool reaches, never with the tool on someone it would put out | `value` |
+| `<weapon>aiflags` | what AI counterparts make of the weapon's firing actions (bitwise OR); a firing action that is a tool is used for a purpose, such as clearing projectiles, putting out burning on themselves or team mates, or shoving enemies off ledges or objectives, and otherwise only at aialtchance, while they fight at the range of the other firing action; with both, they never fight with the weapon | `primarytool secondarytool` |
 | `<weapon>aiskew[1\|2]` | how far the AI's aim wanders around its target with each firing action | `value` |
 | `<weapon>aidrift[1\|2]` | how far, in degrees, a skill 0 AI's aim can slip behind a target crossing its view while it keeps firing each firing action, down to aierrorfloor of this at skill 100 and none at 101 | `value` |
 | `<weapon>aidrifttime[1\|2]` | how long an AI's aim takes to slip as far as aidrift allows while it keeps firing at a fast-crossing target, and to settle again once it stops | `milliseconds` |
@@ -286,7 +287,7 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `<weapon>[flak]residual[1\|2]` | determines the residual effects of a projectile from each firing action (bitwise OR) | `burns bleeds shocks corrodes` |
-| `<weapon>[flak]residualundo[1\|2]` | determines if a projectile from each firing action will extinguish a residual effect | `burn bleed shock corrode` |
+| `<weapon>[flak]residualundo[1\|2]` | determines if a projectile from each firing action will extinguish a residual effect, which it also does on team mates teamdamage keeps its shots from, with no other effect on them | `burn bleed shock corrode` |
 | `<weapon>[flak]bleeddamage[1\|2]` | determines damage caused by bleed residual (if enabled) (note that player health is 1000) | `value` |
 | `<weapon>[flak]bleeddelay[1\|2]` | determines time between damage caused by bleed residual (if enabled) in milliseconds | `value` |
 | `<weapon>[flak]bleedtime[1\|2]` | determines duration of damage caused by bleed residual (if enabled) in milliseconds | `value` |

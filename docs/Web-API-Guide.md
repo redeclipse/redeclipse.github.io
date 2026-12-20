@@ -818,7 +818,7 @@ How busy a server has been: the most players it had in each 15 minutes, oldest f
 - **`start`** is the unix time the first peak's 15 minutes begin, and each one after is `bucket` seconds later; the last is the 15 minutes in progress.
 - **`null`** is a time the master knew nothing: the server wasn't listed, or didn't say how many were on.
 - **Players** are human players, spectators included and bots left out, as in `status`.
-- A server the master has never listed gets all `null`. The answer may be a minute old.
+- A server the master has no history for and doesn't list now is a 404 (`no history for that server`). The answer may be a minute old.
 
 ### GET /api/v1/history
 

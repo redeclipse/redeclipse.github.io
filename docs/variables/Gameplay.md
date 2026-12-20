@@ -108,7 +108,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | :--- | :--- | :--- |
 | `<actor>abilities` | allowed actions for `<actor>s`. | `move jump crouch melee primary secondary pushable affinity regen kamikaze living damage ammo float` |
 | `<actor>collide` | determines which targets can be attacked | `players bots enemies` |
-| `<actor>teamdamage` | determines which targets can take team damage | `players bots enemies ghosts` |
+| `<actor>teamdamage` | determines which targets can take team damage; shots pass through the others, except to put out a residual effect the shot extinguishes (see residualundo) | `players bots enemies ghosts` |
 | `<actor>health` | spawn health | `value` |
 | `<actor>scale` | actor model scale, also scales movement speed accordingly | `value` |
 | `<actor>speed` | base movement speed | `value` |
