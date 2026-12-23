@@ -361,8 +361,13 @@
         if(typeof v !== "number") return "?";
         return Math.floor(v / 100) + "." + (Math.floor(v / 10) % 10) + "." + (v % 10);
     }
-    // A game server's version and, when its status says, the protocol it speaks, which decides who can join it
-    function versionline(v, protocol) { return "Version " + version(v) + (typeof protocol === "number" ? ", protocol " + protocol : ""); }
+    // A game server's version and, when its status says, the protocol it speaks, which decides who can join it; null when neither is known
+    function versionline(v, protocol)
+    {
+        var line = typeof v === "number" ? "Version " + version(v) : "";
+        if(typeof protocol === "number") line += (line ? ", protocol " : "Protocol ") + protocol;
+        return line || null;
+    }
     // A game server's version, coloured by how it compares with the Current Release: Current, Outdated, or a Development Build.
     function versionview(v, protocol)
     {
