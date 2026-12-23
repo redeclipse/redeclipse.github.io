@@ -361,14 +361,16 @@
         if(typeof v !== "number") return "?";
         return Math.floor(v / 100) + "." + (Math.floor(v / 10) % 10) + "." + (v % 10);
     }
+    // A game server's version and, when its status says, the protocol it speaks, which decides who can join it
+    function versionline(v, protocol) { return "Version " + version(v) + (typeof protocol === "number" ? ", protocol " + protocol : ""); }
     // A game server's version, coloured by how it compares with the Current Release: Current, Outdated, or a Development Build.
-    function versionview(v)
+    function versionview(v, protocol)
     {
-        if(typeof v !== "number" || !release) return version(v);
-        var kind = v === release ? ["current", "Current", "The current release"]
-            : v < release ? ["outdated", "Outdated", "Older than the current release, v" + version(release)]
-            : ["development", "Development", "A development build, newer than the current release, v" + version(release)];
-        return el("span", { class: "servers-version " + kind[0], title: kind[2] }, [version(v), el("span", { class: "sr-only", text: " (" + kind[1] + ")" })]);
+        if(typeof v !== "number" || !release) return el("span", { title: versionline(v, protocol) }, version(v));
+        var kind = v === release ? ["current", "Current", "the current release"]
+            : v < release ? ["outdated", "Outdated", "older than the current release, v" + version(release)]
+            : ["development", "Development", "a development build, newer than the current release, v" + version(release)];
+        return el("span", { class: "servers-version " + kind[0], title: versionline(v, protocol) + ": " + kind[2] }, [version(v), el("span", { class: "sr-only", text: " (" + kind[1] + ")" })]);
     }
     function clock(secs)
     {
@@ -741,7 +743,7 @@
             el("td", { class: "servers-wide servers-mode", title: st ? modeparts(st)[0].name : null }, st ? partview(modeparts(st)[0], true) : "–"),
             el("td", { class: "servers-opt servers-mutators", title: st ? mutatornames(st) || null : null }, st ? modeparts(st).slice(1).map(function(p) { return partview(p, false); }) : null),
             el("td", { class: "servers-num" }, time),
-            el("td", { class: "servers-opt" }, versionview(s.version)),
+            el("td", { class: "servers-opt" }, versionview(s.version, st && st.gameversion)),
             el("td", { class: "servers-opt servers-addr" }, addressbutton(s))
         ]);
         var toggle = function() { if(open && open.key === k) closepanel(); else openpanel(k); };
@@ -1659,7 +1661,8 @@
             // whether chat from outside the game, such as Discord, is carried in; older servers don't say
             if(typeof st.bridge === "number") fact("Bridged chat", st.bridge ? "On" : "Off");
         }
-        fact("Version", [versionview(s.version), s.channel ? " " + s.channel : null]);
+        // the protocol decides who can join it, and the channel is the Matchmaking queue's it takes pops for
+        fact("Version", [versionview(s.version, st && st.gameversion), st && typeof st.gameversion === "number" ? ", protocol " + st.gameversion : null, s.channel ? ", " + s.channel + " channel" : null]);
         // the operator's site, only as a web address, and opened away from this page
         if(st && typeof st.url === "string" && /^https?:\/\/[^\s"<>\\]+$/.test(st.url))
             fact("Website", el("a", { class: "servers-weblink", href: st.url, target: "_blank", rel: "nofollow noopener noreferrer", text: st.url.replace(/^https?:\/\//, "").replace(/\/$/, "") }));
