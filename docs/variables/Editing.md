@@ -107,6 +107,19 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `loadmapsounds` | replaces the map sound slots with those the file adds, each sound entity moving to the new slot for its file, one with the same settings first; a slot in use that the file lacks is kept after them, and note that this can't be undone | `file` |
 | `mapsoundcull` | removes the map sound slots from to to that nothing uses, all of them without a range, sound entities moving with the slots that remain; note that this can't be undone | `from to` |
 | `entslotuse` | returns what uses the slot at index of an entity type's slot list, or any of its slots when index is -1, as the number of entities, then 1 for undo history and 1 for a copied entity; slot removal leaves alone a slot anything uses | `type index` |
+| `decalreset` | cuts the decal slots back to the first n, as a map's config does when it loads; in the editor it leaves them alone when anything uses one it would cut | `n` |
+| `mapmodelreset` | cuts the map model slots back to the first n, as a map's config does when it loads; in the editor it leaves them alone when anything uses one it would cut | `n` |
+| `texturereset` | cuts the texture slots back to the first n, as a map's config does when it loads; in the editor it leaves them alone when geometry, undo history or copied geometry uses one it would cut | `n` |
+| `remdecal` | removes the decal slot at index unless something uses it, decal entities on later slots moving down with them; returns 1 if it did, and note that this can't be undone | `index` |
+| `removedecalslots` | removes the decal slots from to to, to -1 reaching the last, unless something uses one of them; returns 1 if it did, and note that this can't be undone | `from to` |
+| `cleardecals` | removes every decal slot unless something uses one; returns 1 if it did, and note that this can't be undone | - |
+| `decalcull` | removes the decal slots from to to that nothing uses, all of them without a range, decal entities moving with the slots that remain, and note that this can't be undone | `from to` |
+| `remmapmodel` | removes the map model slot at index unless something uses it, map model entities on later slots moving down with them; returns 1 if it did, and note that this can't be undone | `index` |
+| `clearmapmodels` | removes every map model slot unless something uses one; returns 1 if it did, and note that this can't be undone | - |
+| `mapmodelcull` | removes the map model slots from to to that nothing uses, all of them without a range, map model entities moving with the slots that remain, and note that this can't be undone | `from to` |
+| `remsoundenv` | removes the named sound environment unless something uses it, sound environment entities on later ones moving down with them; returns 1 if it did, and note that this can't be undone | `name` |
+| `clearsoundenvs` | removes every sound environment unless something uses one; returns 1 if it did, and note that this can't be undone | - |
+| `soundenvcull` | removes the sound environments from to to that nothing uses, all of them without a range, sound environment entities moving with those that remain, and note that this can't be undone | `from to` |
 
 ## Shapes
 
@@ -143,7 +156,6 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `sendmap` | manually sends map to the server; not in edit mode, where other players send it when needed | - |
 | `getmap` | manually retrieves map from the server, or in edit mode from another player | - |
 | `newmap` | create new map with the specified gridpower and name | `size, name` |
-| `decalreset` | deletes all decal indices from map config file (including ones in use) | - |
 | `routenames` | sets the routenames for speedrun mode (list of names) | `text` |
 | `routecolours` | sets the routecolours for speedrun mode (list of hexcolours) | `text` |
 
