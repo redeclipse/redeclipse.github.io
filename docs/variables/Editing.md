@@ -102,6 +102,11 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `mapsound` | adds a map sound slot for sound entities to play, returning its index; streamed (0 or 1) reads the file as it plays rather than holding it all in memory, which suits long files such as songs | `file gain pitch rolloff refdist maxdist variants streamed` |
 | `mapsoundstream` | sets whether the map sound slot at index is streamed, read as it plays rather than held whole in memory, or returns it if no value is given | `index value` |
 | `mapsoundinfo` | returns number of mapsound slots used in the current map when supplied index = -1, otherwise returns path to the sound on the slot provided by the index | `index` |
+| `remmapsound` | removes the map sound slot at index unless something uses it, sound entities on later slots moving down with them; returns 1 if it did, and note that this can't be undone | `index` |
+| `clearmapsounds` | removes every map sound slot unless something uses one; returns 1 if it did, and note that this can't be undone | - |
+| `loadmapsounds` | replaces the map sound slots with those the file adds, each sound entity moving to the new slot for its file, one with the same settings first; a slot in use that the file lacks is kept after them, and note that this can't be undone | `file` |
+| `mapsoundcull` | removes the map sound slots from to to that nothing uses, all of them without a range, sound entities moving with the slots that remain; note that this can't be undone | `from to` |
+| `entslotuse` | returns what uses the slot at index of an entity type's slot list, or any of its slots when index is -1, as the number of entities, then 1 for undo history and 1 for a copied entity; slot removal leaves alone a slot anything uses | `type index` |
 
 ## Shapes
 
