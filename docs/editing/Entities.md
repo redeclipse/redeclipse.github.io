@@ -11,12 +11,7 @@ redirect_from:
 {:toc}
 ## Placing and Editing Entities
 
-You can place, select, and configure entities either through the editor UI or via console commands while in edit mode (`F2`):
-
-- **Entities panel & quick placement:** Press `F6` to open the Entities panel, `Ctrl+E` for the quick Entity placer, `Ctrl+N` to add an entity at your grid selection, or `Ctrl+Shift+N` to add one at the camera position. Press `Ctrl+F` to search entities.
-- **Console command:** Open the console (`~` or `/`) and run `/newent <type> [attributes...]`, for example `/newent light 300 180 180 180`.
-- **Selecting & moving:** Left-click an entity to select it (`N` selects entities inside the current grid selection, `End` deselects, `Delete` removes selected entities). Drag along one of its axis arrows to move it; `Shift+C` cycles entity snapping (`/entselsnapmode` or `/entselsnap`).
-- **Editing attributes:** Use the `F6` Entities panel, press `.` (`/entset`) to enter attribute values directly, or hold `1`–`9` (and `0` for attribute 10) while scrolling the mouse wheel to adjust attributes 1–10.
+Use the Entities Tool panel (`F6`) to place, select, search, unify, link, snap and edit entities, or manage templates and map model slots; see [Entity Tools](Entity-Tools) for the UI and keys. You can also run `/newent <type> [attributes...]` in the console, for example `/newent light 300 180 180 180`.
 
 ## Actor
 
@@ -166,7 +161,7 @@ A map sound fades with distance from full volume at its reference distance, by i
 
 ### Songs and other long sounds
 
-A map sound is normally loaded whole into memory when the map loads, which is wasteful for a long file such as a song (about 32 MB for three minutes of stereo). Mark its slot as streamed and the file is read a little at a time as it plays instead. Set it with the **Streamed** button beside the slot in the Environment panel's Sound tab, or with the last argument of `mapsound` in the map's config:
+A map sound is normally loaded whole into memory when the map loads, which is wasteful for a long file such as a song (about 32 MB for three minutes of stereo). Mark its slot as streamed and the file is read a little at a time as it plays instead. Set it with the **Streamed** button beside the slot in the [Environment Tool panel's Sound tab](Environment#map-sounds), or with the last argument of `mapsound` in the map's config:
 
 `mapsound "mymap/jukebox" 1 1 1 -1 -1 1 1`
 
@@ -214,9 +209,8 @@ Modifies or blends active world, palette, and material colour slots (`type` blen
 
 ## Linking Entities
 
-Some entities can be linked together to drive dynamic behaviour:
+See [Entity Tools](Entity-Tools#linking-entities) for the linking keys and menu controls. Common combinations:
 
-- Press `L` (`ta_ent_chain_link`) to chain-link selected entities or `Shift+L` (`ta_ent_star_link`) to star-link them from the active entity. Use the `F6` Entities panel to unlink or inspect links.
 - Sounds, particles, and `lightfx` can link to triggers, pushers, teleports, affinities, playerstarts, checkpoints, and rails (sounds can also link to `wind`).
 - Triggers can control linked mapmodels (visibility, collision, door animations) or other triggers; `lightfx` link to `light` entities; `worldcol` can link to `light` entities; `rail` nodes link to each other and to moving entities (`camera`, `mapmodel`, `light`, `particles`, `sound`, etc.); `teleport` pairs link together for one-way or two-way travel.
 - Each combination supports link modes that determine direction and behaviour.

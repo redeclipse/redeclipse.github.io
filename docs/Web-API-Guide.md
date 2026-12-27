@@ -1054,11 +1054,12 @@ An account can link one Steam account and one Discord account, each proven throu
 
 `DELETE /api/v1/signin/account/discord` unlinks it.
 
-**The bot's route** needs a session at the master's `masterdiscordlock` (developer by default), as the bot's account has. Only the account's owner links or unlinks Discord.
+**The bot's routes** need a session at the master's `masterdiscordlock` (developer by default), as the bot's account has. Only the account's owner links or unlinks Discord.
 
 | Route | Does |
 |---|---|
 | `GET /api/v1/accounts/discord/<id>` | Which account the member is: `{"handle", "displayname", "privilege"}`, `privilege` being the account's own standing, or 404 |
+| `GET /api/v1/accounts/steam/<id>` | The same for the account a 17-digit Steam ID is linked to. The bot marks what moderators and above write on the game's Steam page with their standing, and shows nothing of anyone else's account |
 
 ### Administration
 

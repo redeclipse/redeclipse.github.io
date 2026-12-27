@@ -9,79 +9,62 @@ redirect_from:
 ---
 * TOC
 {:toc}
+A blendmap paints a second texture (each texture's **Layer**, or [`vlayer`](../variables/Editing#texture-slots)) over the base texture with a brush. Blendmaps are stored in 3D inside the map file, so separate floors and walls can be painted independently.
 
-## Blendmap
+## Setting a blend layer
 
-A blendmap allows you to combine textures by overlapping them with a paint-able brush. This lets you create seamless environments where grass meets mud, or where gravel meets rock. Using this technique in a map can add a more natural feel to an environment. It can be used to add more variation to existing textures. The blendmap is stored within the map file itself. The following will explain how to add a blendmap to your map.
+Before painting, give the base texture a blend layer:
 
-### Texture Layers
+1. Open the **Textures** Tool panel (`F4`, legacy `Shift+F1`), select the cubes to blend, and click **Variant**.
+2. Under **Blending**, pick the texture to paint in for **Layer** (see [Blending](Textures#blending)).
+3. Alternatively, run `vlayer <slot>` in the console, or add `texlayer <slot>` to the map's `.cfg` file.
 
-The first thing to do is create a layered texture. Within the editor, find the texture slot of a texture (can be viewed at the top left of the texture browser, starting with #) and apply this number to another texture using the `vlayer` command.
+## Painting
 
-`/vlayer 123`
+Click the toolbar's **Blendmap paint** button to open the **Blendmap paint** Tool panel, or press `P` to cycle **Paint mode** directly.
 
-If done correctly, the texture preview should show the layered texture at the upper right corner of the thumbnail.
+- Left click (or hold and drag): paint with the selected brush onto the aimed surface.
+- `Shift` + wheel: step **Scale** by 0.125 while painting.
+- `Shift` + left click (or **Rotate brush**): turn the brush a quarter turn. In cursor mode, `Shift` + right click also rotates it; in mouse look, right click rotates it on its own.
+- Press `P` until **Off** (or close the Tool panel when **Turn painting off when this panel closes** is enabled) to stop painting.
 
-#### Advanced Method
+## The Blendmap paint Tool panel
 
-You can also add texture layers manually with the `texlayer` attribute within a map configuration file:
+- **Paint mode** ([`blendpaintmode`](../variables/Editing)): **Off**, **Merge**, **Erase**, **Overwrite**, **Inverted merge**, **Inverted erase** or **Inverted overwrite**.
+- **Reach** ([`blendbrushreach`](../variables/Editing)): how far in front of and behind the aimed surface the brush paints (prevents paint falling past ledges).
+- **Scale** ([`blendbrushscale`](../variables/Editing)): world units per brush pixel, relative to 2.
+- **Snap brush to grid** (`blendselsnap`): align the brush to the selection grid instead of centring it on the aimed point.
+- Brush list: filter with **Search:** and choose a brush image from `data/blendbrush/` (or `blendbrush/` in your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) folder). Darker pixels paint more densely.
+- **Rotate brush** (`rotateblendbrush 1`): turn the brush a quarter turn (disabled while **Paint mode** is **Off**).
 
-```
-setshader bumpspecmapworld
-setshaderparam specscale 0.500000 0.500000 0.500000 0.000000
-texture 0 "philipk/pk02/sand01_c.png"
-texture n "philipk/pk02/sand01_n.png"
-texture s "philipk/pk02/sand01_s.png"
-texscale 0.5
-texlayer 249
-```
+### Selection
 
-### Painting
+- **Clear paint**: clear blendmap paint on surfaces inside the selection (`clearblendmapsel`).
+- **Invert paint**: invert blendmap paint on surfaces inside the selection (`invertblendmapsel`).
 
- Now that we have a layered texture, we are ready to start painting. Enable the blendbrush by pressing **[P]**. You can press **[P]** several times for different methods of applying the brush, such as erasing the blendmap or merging the blendmap.
+### Whole map
 
-- Scrolling the mouse wheel will enable you to change the brush shape and density, such as a square, circle or gradient.
-- Right clicking will allow you to rotate the blendbrush.
+- **Prepare geometry**: prepare map geometry to show blendmap paint (`showblendmap`), useful after editing geometry with auto-prepare off.
+- **Prune unused paint**: remove paint no surface shows (`pruneblendmap`), as saving the map does.
+- **Clear all paint**: ask for confirmation and clear all paint on the map (`clearblendmap`).
+- **Invert all paint**: ask for confirmation and invert all paint on the map (`invertblendmap`).
+- **Move paint** (**X**, **Y**, **Z**, **Move**): shift all paint on the map by multiples of 32 (`moveblendmap`).
 
-**Brush modes:**
+### Settings
 
--   **1:** Blends both textures, but will overwrite existing blendmapping around the brush area (a square).
--   **2:** Blends textures, adding to the existing blendmap in place.
--   **3:** Erases the blendmap around the brush area (full erase).
--   **4:** Similar to \#1, except inverted: defaults to vlayer texture and paints base texture over it.
--   **5:** Similar to \#2, except removes the vlayer according to the brush, functioning as an eraser.
+- **Auto-prepare when painting starts** (`autoshowblendmap`): run `showblendmap` automatically when turning a paint mode on.
+- **Turn painting off when this panel closes** (`disableblendpaintonuiclose`): reset **Paint mode** to **Off** when closing the Blendmap paint Tool panel.
 
-#### Using the brush
+## Custom brushes and exporting
 
-Now that we have a layered texture, we can draw with our brush onto the blendmap. Simply click on the texture with the brush painting mode activated. Choosing "*blend mode: merge*" will allow you to paint the layered texture on top of the base texture.
+- Place greyscale images in `blendbrush/` inside your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) directory to use them as custom brushes. The resulting blendmap is packed into the map file, so other players do not need your custom brush images.
+- Run `dumpblendtexs` to export greyscale images of the map's blendmap into your user data directory.
 
-To exit the blendmap painting mode, press **P** until you see "*blend mode: off*" in the console.
+## Keys
 
-If you can't see your blendbrush having any effect, try to first fix the existing blendmap by running either`/showblendmap` or `/calclight`.
-
-Take note that when you modify cube geometry, the appearance of the blendmap will look broken. This can be easily fixed by re-running either of the above commands.
-
-### Clearing the blendmap
-
-The blendmap can be removed/reset with:
-
-`/clearblendmap`
-
-### Adding custom brushes
-
-A blendbrush can easily be created with any greyscale image. The darker parts are drawn more densely than lighter parts.
-
-The default brushes are stored in *data/blendbrush*. To add custom brushes, you will want to add them to *blendbrush/* in your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) directory.
-
-### Dumping the blendmap
-
-You can dump a greyscale image of the blendmap information to your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data). This can be used to quickly visualise which areas of your map have yet to be painted. The painted areas of the blendmap are represented by black pixels.
-
-`/dumpblendtexs`
-
-### Additional tips
-
--   You can only paint accurately on horizontal surfaces with a blendbrush. In can be very tricky to paint on a vertical surface (such as a vertical wall).
--   Stacked floors cannot have their own blendmap layer. For example, picture a block of apartments where each floor has a layered texture, the blendmap applied on any of the floors will also appear on every other floor where a layered texture is present.
--   The blendmap can be combined with grass rendering to create some awesome texture effects.
--   Blendmaps created with custom brushes can be viewed by other players even if they don't have the blendbrushes present in their User Content directory. The blendmap painting information is packed into the map file itself.
+| Key | Action |
+| :--- | :--- |
+| `P` | Cycle **Paint mode** |
+| `Shift` + left click | Rotate brush a quarter turn (also `Shift` + right click in cursor mode, or right click in mouse look) |
+| `Shift` + wheel | Step brush scale by 0.125 |
+| `F8` | Recalculate geometry, normals, cubemaps and blending (legacy `F4`) |

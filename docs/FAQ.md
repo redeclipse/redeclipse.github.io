@@ -73,6 +73,8 @@ Each server's chat thread on our [Discord](/discord) has a "join it" link, and e
 
 The game sets up join links whenever it starts, without needing administrator rights, and the copy you started most recently is the one they open. Join links never include a server's password. If clicking one does nothing, start the game once and try again. To stop a copy of the game from taking join links, set `joinlinks 0` in its console.
 
+On macOS, join links belong to the Red Eclipse app instead, so macOS chooses which copy they open and `joinlinks 0` doesn't stop them. A copy you built yourself only gets them when you run it as the app.
+
 ## Can my friends see what I'm playing and join me?
 
 On Steam and Discord, your friends see the mode and map you're playing, the server's name and how many people are on it. While you're on a server from the [server browser](/servers) that is open, needs no password and has room, they also get a Join button that brings them to the same server, the same way a join link does. Your server's address is never shown as text.

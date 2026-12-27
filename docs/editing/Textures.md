@@ -38,7 +38,7 @@ The buttons beside the preview:
 - **Get**: pick the selection's texture, as `Shift+T` does.
 - **Variant**: show the [variant settings](#texture-variants) of the selection's texture in place of the texture list, and press again to go back. It stays lit while they show.
 - **Edit slot**: open [Edit texture slot](#edit-texture-slot) for the selection's texture, or for the picked texture with nothing selected.
-- **More**: **Replace textures**, which opens [Replace texture](#replace-texture), and **Cull textures**, which removes every slot the map doesn't use and tidies the faces hidden inside cubes. It can't be undone.
+- **More**: **Replace textures**, which opens [Replace texture](#replace-texture), followed by **Cull textures** (removes every texture slot the map doesn't use and tidies the faces hidden inside cubes), **Cull decals** (removes every decal slot nothing uses), and **Remove all decals** (removes every decal slot when no entity uses any; if any are in use, it says what uses them with a button to select them). Removing and culling can't be undone.
 
 Under them:
 
@@ -65,6 +65,18 @@ Right click a texture, other than the sky (#0) and the default (#1), for its men
 - **Cull group**: remove the slots the map doesn't use from this one's group.
 
 The menu isn't available online, and removing and culling can't be undone; culling also clears the undo history, as it renumbers the slots. Saving the map writes its slots to the map's `.cfg` file.
+
+### Decal slots
+
+Decal entities pick from a decal slot list with **Show groups**, **New** (adds a placeholder decal slot) and **Search**. Right click any decal slot for its menu:
+
+- **Edit slot**: open [Edit texture slot](#edit-texture-slot) for it.
+- **Remove slot**: remove it when no entity uses it; if an entity does, a prompt says what uses it with a button to select those entities.
+- **Cull from here**: remove unused decal slots from this one to the end of the list.
+- **Cull group**: remove unused decal slots from this one's group.
+- **Select entities using it**: select every decal entity using that slot. Also available online.
+
+Removing and culling decal slots aren't available online and can't be undone. **Cull decals** and **Remove all decals** are also in the Textures Tool panel's **More** menu and the **Tools** menu bar menu; **Add a new texture decal** is in **Tools**.
 
 ## Texture variants
 
@@ -170,10 +182,12 @@ The slot itself: the image files the texture is made of, and the settings every 
 - **Specularity**: give the texture a specular shine with no specular image.
 - **Pulse glow**: make the glow map pulse.
 - **Touch texture**, **Touch fade**, **Touched by**: as the [variant's](#colour), for the slot.
-- **Grass**: the slot's grass, with the same settings as the [variant's](#grass), which every variant of the slot starts from.
+- **Grass**: the slot's grass, which every variant of the slot starts from, with the same settings as the [variant's](#grass) except that **Elements**, **Scorch hold** and **Scorch regrow** are only on variants, and **Shadows** adds **Default**.
 - **Compensate scale**: when the diffuse image changes size, rescale and shift the variants to keep the texture the same size on the faces.
 - **Apply**: change the slot. The shader is chosen to match the images and switches given.
 - **Close**: close without applying.
+
+When editing a decal slot, **Touch texture**, **Grass** and **Compensate scale** are omitted.
 
 ## Replace texture
 

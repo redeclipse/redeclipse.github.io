@@ -16,6 +16,14 @@ The engine's own settings, and the values it reports.
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `maxfps` | caps the maximum framerate at the given value; note that vsync will cap at monitor refresh if enabled | `value` |
+| `assetstats` | shows what the game's assets take in GPU and system memory, how long the map took to load, and the most loading has held up a frame since; also prints how each load spent its time as it ends; not saved | `boolean` |
+| `assetthreads` | how many worker threads load assets in the background, during play and on loading screens alike;<br>0 = automatic: every core on loading screens, and all but two during play, at least one | `value` |
+| `assetsync` | loads everything on the main thread as it is needed instead of on workers in the background, which is slower and only useful for troubleshooting | `boolean` |
+| `parallelshaders` | has the driver compile several shaders at once in the background, where it can, instead of one at a time; only useful for troubleshooting | `boolean` |
+| `assetuploadtime` | time each frame of play may spend finishing assets loaded in the background; higher shows them sooner, lower keeps the framerate steadier | `milliseconds` |
+| `modeldissolve` | has models that arrive during play dissolve in rather than appear at once | `boolean` |
+| `assetbudget` | how much memory the game may take before it lowers the detail of textures, starting with those out of view, then detail in view that is too fine for the screen to show, then the rest of what's in view a step at a time; it is loaded again when there is room or it is needed; covers the graphics card's memory, or the whole game where the graphics chip shares system memory;<br>0 = automatic: 75% of the card's memory, or 35% of system memory | `MiB` |
+| `assetreport` | prints everything `assetstats` knows to the console: memory by what it's for and by when it was loaded, what is loading in the background, the time each step of the last load took, what the last map change freed and which of it was needed again, how much of the memory budget is used, what has been evicted for it, in all and lately, and how much of what's in view has lost detail, how many shader programs there are, and the loading and frame times since, before and after spawning, with the longest call to the driver or the disk; 1 then starts those counts again, to measure one part of play | `restart` |
 | `vsync` | toggles vertical synchronization (frame pacing to monitor refresh rate) | `boolean` |
 | `screenres` | sets the gameplay render resolution | `x y` |
 | `screenh` | sets the number of vertical pixels onscreen | `value` |
@@ -36,6 +44,7 @@ The engine's own settings, and the values it reports.
 | `aniso` | sets level of anisotropic filtering (usually in powers of 2) | `value` |
 | `gscale` | sets engine render scale (percent of native resolution) | `value` |
 | `texreduce` | factor by which to reduce the resolution of level textures by | `value` |
+| `texcompress` | how large a texture must be, in pixels along its longer side, before it is compressed to save video memory; 0 keeps every texture uncompressed, and applies when textures are next loaded | `value` |
 | `maxtexsize` | maximum resolution to which textures can be loaded into the game at | `value` |
 | `envmapsize` | resolution (as a power of 2) for the environment maps on a level | `value` |
 | `softparticles` | toggles smoothing of particle effects and weapon glows | `boolean` |
@@ -67,6 +76,12 @@ The engine's own settings, and the values it reports.
 | `fileredirectmatch` | returns what path is redirected to, one step on and whether or not it exists, or nothing | `path` |
 | `fileredirectverbose` | logs each removed file the first time it's redirected | `boolean` |
 | `fileredirectmissing` | logs each texture, composite, sound or required model that can't be found and has no redirect, once, to list what needs one | `boolean` |
+| `imagecolour` | lists the average colour (0xRRGGBB) of an image, for showing in its place while it loads, with a checksum of its file to tell when it has changed since; alpha is the average, and only given for an image with any transparency; each content pack lists its own in `colours.cfg` | `file colour checksum [alpha]` |
+| `findimagecolour` | returns the average colour listed for an image, as changed by any commands in front of its name, or -1 if it isn't listed | `image` |
+| `imagecolourline` | prints and copies to the clipboard the `imagecolour` line for an image as it is now, for the `colours.cfg` of its content pack | `file` |
+| `imagecolourcheck` | prints which images of a content pack, or all of them, aren't listed with `imagecolour`, have changed since or are gone, returning how many, or -1 if there are no images there | `[pack]` |
+| `imagecolourwrite` | writes the `colours.cfg` of a content pack, or of each that is out of date, to the colours folder in your home folder, to copy over the pack's own, returning 1 if every image could be listed; maps/ never has one | `[pack]` |
+| `imagecolourwarn` | prints the `imagecolour` line for each image loaded that isn't listed or has changed since | `boolean` |
 
 ## Engine values
 

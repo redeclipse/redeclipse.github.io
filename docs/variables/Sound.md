@@ -21,6 +21,7 @@ Volume, music, footsteps, and how sounds carry, echo and give way to the announc
 | `soundmusicgamevol` | sets the music volume in game (0=mute) | `value` |
 | `soundmusiceditvol` | sets the music volume in edit mode (0=mute) | `value` |
 | `sounddevice` | sets the name of the sound device to be used | `value` |
+| `soundcompact` | holds sounds as 16 bits a sample rather than 32, which halves the memory they take; streamed sounds and music are not affected | `value` |
 | `soundlimiter` | keeps a loud mix from clipping by briefly turning it down | `value` |
 | `footstepsounds` | determines which players' sounds are played, bitwise OR;<br>1: own footsteps<br>2: all other players' footsteps | `value` |
 | `footstepsoundmin` | speed at which lower velocities take on the `footstepsoundmingain` value (scales linearly to `footstepsoundmaxgain` above this) | `value` |

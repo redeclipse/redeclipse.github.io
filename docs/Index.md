@@ -34,6 +34,7 @@ redirect_from:
 - **[Privilege Levels](server-how-to/Privileges)** - What those icons next to player names are all about.
 
 ## Map Editing
+- **[Editing](editing/)** - Guides for every map editor Tool panel, geometry, textures, entities, models, effects and more.
 - **[Editing Basics](editing/Basics)** - Learn how to start making your own maps in Red Eclipse.
 - **[Model Editor](editing/Model-Editor)** - Line up vanities, weapons and other attachments on a model and its tags.
 

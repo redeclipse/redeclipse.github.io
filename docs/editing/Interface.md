@@ -30,10 +30,10 @@ Edit mode starts in cursor mode: the mouse moves a cursor for the toolbar and To
 The menu bar across the top of the screen holds every editor action by name, with its key beside it. It is hidden until it is needed: rest the cursor on the top edge of the screen in cursor mode, or press and release `Alt` on its own. It slides in, stays while a menu is open, and slides away again when the cursor leaves it, or on another lone `Alt`. While it shows, the toolbar and docks move down under it.
 
 - **File**: start a new map, save, save as, download the map, reload it, Map settings, enlarge and shrink the map, and the main menu.
-- **Edit**: undo, redo, copy, paste, flip; apply, get and replace textures; set a material volume; add, delete, link, unlink and unify entities, and the entity snap mode.
+- **Edit**: undo, redo, copy, paste, delete, flip, rotate 90°; apply, get and replace textures; set a material volume; add, delete, link, unlink and unify entities, and the entity snap mode.
 - **Select**: focus an axis; select the entities in the selection or the linked ones, deselect, search and cycle entities.
 - **View**: cursor mode, the outline and grid views, fullbright, no textures, the material overlay and physics layers, and collapsing either dock.
-- **Tools**: every Tool panel, the waypoint actions, recalculating the map, culling textures, new texture slots and decals, Editor settings, Editor bindings and action search.
+- **Tools**: every Tool panel, the waypoint actions, recalculating the map, culling textures, culling decals, removing all decals, culling map models, removing all map models, new texture slots and decals, Editor settings, Editor bindings and action search.
 - **Help**: help for the Tool panel under the cursor (`F1`), each editing page, and action search.
 
 Click a menu's name to open it; with one open, move along the bar to open the others.
@@ -51,6 +51,10 @@ Left side:
 - **Redo**: `Ctrl+Shift+Z` (legacy `O`).
 - **Copy**: copy the selection, `Ctrl+C` (legacy `C`).
 - **Paste**: paste, `Ctrl+V` (legacy `V`).
+- **Delete**: delete the selected entities, or empty the selected cubes, `Backspace`.
+- **Flip**: flip the selection, `Ctrl+X` (legacy `X`).
+- **Rotate 90°**: rotate the selection by 90 degrees.
+- **Recalculate map**: recalculate geometry, normals, cubemaps and blending, `F8` (legacy `F4`).
 - **Search action**: open [action search](#action-search), `F3`.
 - **Help**: open these editing pages; see [Help](#help).
 
@@ -78,7 +82,7 @@ The five buttons under the selection box switch view modes; each is lit while it
   - **Outline depth test**: outline only the surfaces in view ([`dtoutline`](../variables/Editing#edit-view)).
   - **Colour**: the outline's colour ([`outlinecolour`](../variables/Editing#edit-view)).
 - **Fullbright**: every surface lit evenly ([`fullbright`](../variables/Editing#edit-view)), `B`.
-- **No textures**: blank geometry, textures drawn plain white ([`blankgeom`](../variables/Editing#edit-view)).
+- **No textures**: plain geometry, each texture drawn as its average colour ([`blankgeom`](../variables/Editing#edit-view)).
 - **Physics layers**: show physics layers ([`showphyslayers`](../variables/Editing#materials)), `Ctrl+P`.
 - **Materials**: click for the Material volume overlay popup. `Ctrl+M` (legacy `M`) turns the overlay on and off without it.
   - **Enable overlay**: show material volumes ([`showmat`](../variables/Editing#materials)).
@@ -133,13 +137,13 @@ The Image editor opens from an image field's right click menu (**Edit image**).
 
 Open it with the toolbar's Editor settings button, or the Tools menu.
 
-Camera:
+### Camera
 
 - **Float speed**, **Fast float speed**: flying speed in edit mode, normally and with `Shift` held.
 - **Float coast**: how gradually flying speeds up and slows down; higher drifts longer.
 - **Edit FOV**: field of view in edit mode ([`editfov`](../variables/Interface#field-of-view)).
 
-Editing:
+### Editing
 
 - **Undo size (MB)**: memory kept for undo ([`undomegs`](../variables/Editing)).
 - **Lock non-multiplayer functionality**: when editing online, turn off the edits other players can't receive, such as adding texture slots, map sounds and waypoints, and refuse an undo too big to send to them rather than undoing it only on your map.
@@ -147,7 +151,7 @@ Editing:
 - **Default auto-apply during texture edit**: turn on auto-apply while editing a texture variant.
 - **Free value scrolling**: the wheel steps values without `Shift`. It can get in the way of scrolling a Tool panel.
 
-Interface:
+### Interface
 
 - **Edit UI scale**: the size of the menu bar, toolbar and Tool panels, 100% to 150%.
 - **Edit info length**: how long the info bar stays.

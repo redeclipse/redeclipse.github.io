@@ -124,10 +124,14 @@ Pentium B\*\*\*
 
 ## RAM
 
-2 GiB of whatever, DDR2 or higher (pls no RDRAM pentium 4s)
+4 GB with a graphics card that has memory of its own, or 8 GB if the graphics share the system's memory, as integrated graphics do.
 
 For APUs/faster integrated graphics, dual channel operation is highly recommended. Tesseract is a rather bandwidth heavy game and neutering one of the RAM channels will impact performance significantly.
 
+## Graphics memory
+
+2 GB for the Low preset. Higher presets use more.
+
 ## Disk
 
-About 800mb for a full install.
+About 3 GB, which leaves some room for downloaded maps and cached files.

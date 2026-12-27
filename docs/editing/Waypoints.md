@@ -9,13 +9,42 @@ redirect_from:
 ---
 * TOC
 {:toc}
+Waypoints let bots navigate a map. They are purple nodes linked together, hidden by default until shown in the **AI** Tool panel (`Shift+F6`) or with `showwaypoints 1`. The AI Tool panel isn't available online.
 
-Waypoints are used to allow bots to navigate through a map. They are hidden by default, but can be viewed by setting `/showwaypoints 1`.
+## How waypoints work
 
-Creating waypoints for a map is as simple as using the console command `/dropwaypoints 1` and then traversing the map. The waypoints are represented by purple nodes which are linked together, your character will drop these as you move around.
+- Walk the map with **Drop waypoints** turned on (`dropwaypoints 1`, or `Alt+W`) to place and link nodes automatically as you move.
+- Place the `aiclip` [material volume](Materials) over hazards or unreachable gaps so the waypoint dropper skips them.
+- Save the map's waypoints with `savewaypoints` (stored alongside the map as `.wpt`).
+- During a match on a map without waypoints, players automatically drop waypoints over time so bots follow paths real players take.
 
-The `aiclip` material can be used to prevent creation of waypoint nodes in specific areas of the map (such as when the player jumps into a lava pit).
+## Waypoints
 
-Waypoints can be saved by running `/savewaypoints`.
+Opening the **AI** Tool panel turns `showwaypoints` on; closing it turns it back off unless **Always show waypoints** is enabled.
 
-When a match is in play, but there are no waypoints existing within the current map, players will automatically drop waypoint nodes over time which helps the bots to navigate around, causing the bots to follow previous paths made by real players.
+- **Drop waypoints**: toggle automatic waypoint dropping as you move (`dropwaypoints`, `Alt+W`).
+- **Always show waypoints**: keep waypoints visible even after closing the AI Tool panel (`alwaysshowwaypoints`).
+
+## Remove waypoints
+
+Removing waypoints can't be undone.
+
+- **In selection**: remove waypoints inside the current selection box (`delselwaypoints`, `Alt+Shift+Delete`).
+- **Nearest**: remove the waypoint nearest to the camera (`delwaypoint`, `Alt+Delete`).
+- **All**: ask for confirmation and remove every waypoint on the map (`clearwaypoints`, unbound).
+
+## Move waypoints in selection
+
+- **Move step**: X, Y, Z offset vector (positive or negative).
+- **Move**: move all waypoints inside the current selection box by **Move step** (`moveselwaypoints`).
+
+## Keys
+
+| Key | Action |
+| :--- | :--- |
+| `Shift+F6` | Open or close the AI Tool panel |
+| `Alt+W` | Toggle waypoint drop |
+| `Alt+Delete` | Delete nearest waypoint |
+| `Alt+Shift+Delete` | Delete waypoints in selection |
+
+These keys work the same in both bind presets and can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel.

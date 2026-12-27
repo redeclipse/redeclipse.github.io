@@ -47,6 +47,10 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `getmapauthor` | returns the author of the map file | `map` |
 | `getmapdesc` | returns the description of the map file | `map` |
 | `getmapfile` | returns the path of a map, adding maps/ to a bare name | `map` |
+| `downloadedmapsize` | megabytes of maps downloaded from servers to keep in temp/maps, removing those played longest ago when one is downloaded or loads; demos recorded on a removed map may no longer play, 0 = no limit | `value` |
+| `trimdownloadedmaps` | removes the maps downloaded from servers that were played longest ago until the rest fit in downloadedmapsize, keeping the current map | - |
+| `cleardownloadedmaps` | removes every map downloaded from servers from temp/maps, keeping the current map; maps you saved yourself are never removed | - |
+| `getdownloadedmaps` | returns how many maps downloaded from servers are kept;<br>0 = the number of maps, 1 = their size in megabytes | `value` |
 | `getmapstate` | returns 0 with no map, 1 while a map is loading or loaded, 2 while it is being saved | - |
 | `gettriggerid` | returns the current triggerid | - |
 | `mapversion` | returns the file format version of the current map | - |

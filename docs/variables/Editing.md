@@ -265,7 +265,7 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `outline` | renders lines on geometry edges if enabled | `boolean` |
 | `outlinecolour` | colour to render the geometry outline with | `colour` |
 | `changeoutline` | changes the outline colour by moving through the<br>outlinecolours list 'index' number of times:<br>Entries:<br>255 255 255 white<br>000 000 000 black<br>000 127 255 teal<br>255 080 080 salmon<br>255 000 255 magenta<br>080 255 080 green<br>255 255 080 yellow<br>off | `index` |
-| `blankgeom` | renders geometry with blank white diffuse maps if enabled | `boolean` |
+| `blankgeom` | renders geometry with the average colour of each texture instead of the texture itself if enabled | `boolean` |
 | `crosshairdistance` | shows distance to geometry at cursor (in metres) if enabled | `boolean` |
 | `crosshairdistancex` | x offset for crosshair distance readout | `value` |
 | `crosshairdistancey` | y offset for crosshair distance readout | `value` |
