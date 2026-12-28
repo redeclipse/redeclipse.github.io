@@ -107,9 +107,7 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>znudge[1\|2]` | determines the multiplier of targeted distance to nudge the z-axis up by | `value` |
 | `<weapon>aialtchance` | the chance out of 100 that AI counterparts use the secondary fire when both firing actions reach; skilled ones lean towards the one with the shorter effective range, and only the secondary is used when only it reaches; with one firing action a tool (see aiflags), the chance they use the secondary wherever the tool reaches, never with the tool on someone it would put out | `value` |
 | `<weapon>aiflags` | what AI counterparts make of the weapon's firing actions (bitwise OR); a firing action that is a tool is used for a purpose, such as clearing projectiles, putting out burning on themselves or team mates, or shoving enemies off ledges or objectives, and otherwise only at aialtchance, while they fight at the range of the other firing action; with both, they never fight with the weapon | `primarytool secondarytool` |
-| `<weapon>aiskew[1\|2]` | how far the AI's aim wanders around its target with each firing action | `value` |
-| `<weapon>aidrift[1\|2]` | how far, in degrees, a skill 0 AI's aim can slip behind a target crossing its view while it keeps firing each firing action, down to aierrorfloor of this at skill 100 and none at 101 | `value` |
-| `<weapon>aidrifttime[1\|2]` | how long an AI's aim takes to slip as far as aidrift allows while it keeps firing at a fast-crossing target, and to settle again once it stops | `milliseconds` |
+| `<weapon>aiskew[1\|2]` | how far the AI's aim trembles around its target with each firing action | `value` |
 | `<weapon>fragweap[1\|2]` | when projectiles from this firing action are destroyed, create projectiles from this kind of weapon (+12 = alt fire for the weapon); disable flak by setting to -1 | `value` |
 | `<weapon>fragrays[1\|2]` | when creating flak, create this many projectiles for it | `value` |
 | `<weapon>fragtime[1\|2]` | flak projectiles from this weapon last this long | `milliseconds` |

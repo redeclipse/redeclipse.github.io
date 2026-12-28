@@ -20,6 +20,8 @@ redirect_from:
 |-------------|-----------------|----------------|
 | Focused (☆☆) | Devastating (☆☆☆☆☆) | Medium (☆☆☆) |
 
+**The Jet Chainsaw is currently disabled by default while it is being worked on, so you only find it on servers that turn it on with `sv_jetsawdisabled 0`.**
+
 ### Description
 
 The Jet Chainsaw is a super weapon announced upon map spawn (`modweight 0`, `modspeed 0`). Built for aggressive close-quarters aggression, it carries `5` charges per pickup (`ammoclip 5`, `ammospawn 5`, `ammostore 0`) and launches you forward with jet thrust whenever you swing, shredding enemies with high melee damage and the [Bleed](Status-Effects) status effect.

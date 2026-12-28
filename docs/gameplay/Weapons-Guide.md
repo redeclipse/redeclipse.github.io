@@ -10,7 +10,7 @@ redirect_from:
 ---
 * TOC
 {:toc}
-In most games, all players are equipped with a pistol and two loadout weapons that can be chosen in the Player Setup menu. Furthermore, explosive items (grenades and mines) and super weapons (Rocket Launcher, Heavy Minigun, Jet Chainsaw, and Eclipse Rod) can be collected on the map to bolster your arsenal, while the Claw Attack replaces standard loadouts in mutators such as Instagib and Kaboom.
+In most games, all players are equipped with a pistol and two loadout weapons that can be chosen in the Player Setup menu. Furthermore, explosive items (grenades and mines) and super weapons (Rocket Launcher, Heavy Minigun, Jet Chainsaw, and Eclipse Rod) can be collected on the map to bolster your arsenal, while the Claw Attack replaces standard loadouts in mutators such as Instagib and Kaboom. There are no super weapons in Duel and Survivor.
 
 Click on one of these weapons to read more about them in detail, or continue onwards for more general information:
 
@@ -45,7 +45,7 @@ From easiest to hardest, here are the weapons you can master in Red Eclipse:
 | <img src="../images/weapons/rocket.png" width="128px"/> | It takes a person with broken fingers to not use this weapon well. Wouldn't use its alt fire in most cases, though. |
 | <img src="../images/weapons/minigun.png" width="128px"/> | Super weapon with huge rapid-fire output at close-to-mid range and a shrapnel-orb alt fire, balanced by heavy recoil and the sharpest movement speed penalty in the game. |
 | <img src="../images/weapons/eclipse.png" width="128px"/> | Super weapon shooting cursor-guided dark beams that fragment mid-flight, plus a charged antiparticle blast alt fire that ignites targets. |
-| <img src="../images/weapons/jetsaw.png" width="128px"/> | Super weapon chainsaw that shreds targets in melee while propelling you forward on every swing or charged lunge. |
+| <img src="../images/weapons/jetsaw.png" width="128px"/> | Super weapon chainsaw that shreds targets in melee while propelling you forward on every swing or charged lunge. Currently disabled by default. |
 | <img src="../images/weapons/mine.png" width="128px"/> | A weapon that you set down and forget about, it's this easy to use it. You can also throw it at people with some skill and end up murdering them in the funniest way possible. |
 | <img src="../images/weapons/flamer.png" width="128px"/> | Easy to spam, alt fire is very versatile, melts crowds like butter. Only problem is if your aim is so bad that you can't even hit a single flame, but that's a rarity even for new players. Regardless, it's really strong. |
 | <img src="../images/weapons/plasma.png" width="128px"/> | Easy to hit things from medium to short distances 'cuz projectiles are huge. Even misses deal graze damage, and its body damage is amazing. Alt fire takes time getting used to, but it can be used for many different things. |
@@ -117,7 +117,7 @@ Weapon numbers or IDs are used for certain variables, for instance when defining
 | 12 | 30 | `mine` | Shock Mine | Pickup item |
 | 13 | 31 | `rocket` | Rocket Launcher | Super weapon |
 | 14 | 32 | `minigun` | Heavy Minigun | Super weapon |
-| 15 | 33 | `jetsaw` | Jet Chainsaw | Super weapon |
+| 15 | 33 | `jetsaw` | Jet Chainsaw | Super weapon, currently disabled by default |
 | 16 | 34 | `eclipse` | Eclipse Rod | Super weapon |
 | 17 | 35 | `melee` | Melee Attack | Parkour / Kick |
 

@@ -45,7 +45,7 @@ The engine's own settings, and the values it reports.
 | `gscale` | sets engine render scale (percent of native resolution) | `value` |
 | `texreduce` | factor by which to reduce the resolution of level textures by | `value` |
 | `texcompress` | how large a texture must be, in pixels along its longer side, before it is compressed to save video memory; 0 keeps every texture uncompressed, and applies when textures are next loaded | `value` |
-| `maxtexsize` | maximum resolution to which textures can be loaded into the game at | `value` |
+| `maxtexsize` | the largest resolution, in pixels, that map textures, model skins and environment maps are loaded at, with larger ones scaled down; 0 is no limit, and images of the menus and HUD keep their own size | `value` |
 | `envmapsize` | resolution (as a power of 2) for the environment maps on a level | `value` |
 | `softparticles` | toggles smoothing of particle effects and weapon glows | `boolean` |
 | `hazereduce` | how many times to halve the resolution of the buffers haze and haze particles bend the view with: 0 full, 1 half, 2 quarter | `value` |
