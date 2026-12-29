@@ -102,7 +102,7 @@ Players can vote on the AI skill and on turning bots off, separately from the ma
 to stop players from voting for Aimbot or for turning bots off:
 
 ```cubescript
-sv_ailockfilter (- $AI_ALL (<< 1 $SKILL_AIMBOT) (<< 1 $AI_BOTSOFF))
+sv_ailockfilter (- $AI_LOCK_ALL (<< 1 $SKILL_AIMBOT) (<< 1 $AI_BOTSOFF))
 ```
 
 `sv_ailock` is the privilege needed for what the filter leaves out, moderator by default. To lock both settings completely, use `sv_ailocktype 1`.

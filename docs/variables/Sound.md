@@ -35,7 +35,8 @@ Volume, music, footsteps, and how sounds carry, echo and give way to the announc
 | `footstepsoundmaxgain` | gain of footsteps while at or above `footstepsoundmax` speed | - |
 | `footstepsoundmingain` | gain of footsteps while at or below `footstepsoundmin` speed | - |
 | `musictheme` | sets the music to play while not in a game | `file` |
-| `musicintermission` | sets the music to play during intermission | `file` |
+| `musicprogress` | sets the music to play on loading screens (empty = same as musictheme) | `file` |
+| `musicintermission` | sets the music to play during intermission (empty = same as musictheme) | `file` |
 | `musictype` | 0 = no in-game music, 1 = map music (or random if none), 2 = always random, 3 = map music (silence if none), 4-5 = same as 1-2 but pick new tracks when done | `value` |
 | `musicedit` | 0 = no editing music, 1 = map music (or random if none), 2 = always random, 3 = map music (silence if none), 4-5 = same as 1-2 but pick new tracks when done | `value` |
 | `soundmapfloor` | sets how quiet a map sound's distance falloff gets before it has faded to nothing, as a fraction of its full volume; music that yields to it is back to full there and a streamed one stops being read (0 = map sounds carry on forever) | `value` |
@@ -64,6 +65,7 @@ Volume, music, footsteps, and how sounds carry, echo and give way to the announc
 | `maxsoundefxslots` | the most sound environments, with their reverb and echo, that can be heard at once | `value` |
 | `soundpreviewlength` | how long a sound previewed in a menu plays for | `milliseconds` |
 | `mumble` | tells Mumble where you are and which way you face, so its positional audio places other players' voices | `boolean` |
+| `musictitle` | gets the title a music file has in its tags, or nothing if it has none | `file` |
 | `music` | plays a music file, from the music directories, looping it if loop is 1 | `file [loop]` |
 | `fademusic` | fades the music, with the fast fade times if fast is 1;<br>-2 = fade out, -1 = fade out unless already fading out, 1 = fade in unless already fading in, 2 = fade in, 0 = stop fading | `direction [fast]` |
 | `previewsound` | plays a sound file once at the camera, as menus do to preview a sound | `file [gain]` |

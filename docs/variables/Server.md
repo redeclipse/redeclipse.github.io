@@ -67,7 +67,7 @@ Running a server: its settings, the privileges needed for each action, moderatio
 | `timelimitvotes` | the time limits players can vote for, any other or none at all has to be suggested by someone vetolock allows | `minutes` |
 | `ailock` | determines at which privilege level the AI skill and turning bots on or off are locked, according to ailocktype;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
 | `ailocktype` | determines the AI locking type;<br>0 = off, 1 = lock level only, 2 = lock level can choose what ailockfilter leaves out | `value` |
-| `ailockfilter` | determines the AI skills anyone may choose, and whether they may turn bots off, as dictated by ailock,<br>convenient to set using a sum of bit shifted (&lt;&lt; 1 $SKILL_*) vars and (&lt;&lt; 1 $AI_BOTSOFF),<br>example: (- $AI_ALL (&lt;&lt; 1 $SKILL_AIMBOT)) | `value` |
+| `ailockfilter` | determines the AI skills anyone may choose, and whether they may turn bots off, as dictated by ailock,<br>convenient to set using a sum of bit shifted (&lt;&lt; 1 $SKILL_*) vars and (&lt;&lt; 1 $AI_BOTSOFF),<br>example: (- $AI_LOCK_ALL (&lt;&lt; 1 $SKILL_AIMBOT)) | `value` |
 | `mapsfilter` | 0 = off, 1 = filter based on mutators, 2 = also filter based on players | `value` |
 | `mapslock` | determines at which privilege level maps are locked, according to mapslocktype;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
 | `mapslocktype` | determines the maps locking type;<br>0 = off, 1 = lock level needed for maps not in allowmaps, 2 = lock level needed for maps not in the rotation | `value` |
