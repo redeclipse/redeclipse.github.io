@@ -61,6 +61,9 @@
         });
         return out;
     })();
+    // how capable bots and enemies are, by the number the server reports
+    var SKILLS = ["Dummy", "Rookie", "Regular", "Veteran", "Elite", "Aimbot"];
+    var NOBOTMODES = ["Demo", "Editing", "Speedrun"];
     var MASTERMODES = ["Open", "Veto", "Locked", "Private", "Password"];
     // The game's default team colours, and the minimum luma of a colour drawn as text (the game's textcolourlevel).
     var TEAMCOLOURS = { neutral: 0x808080, alpha: 0x3030F0, omega: 0xF03030, enemy: 0xF0F030, environment: 0x30F030 };
@@ -285,6 +288,15 @@
         }
         return parts;
     }
+    function hasmut(st, name)
+    {
+        var i = layout(st).mutators.indexOf(name);
+        return i >= 0 && !!(st.mutators & (1 << i));
+    }
+    // whether ordinary bots can play a status's mode, and whether anything in it goes by the AI skill, as the game has them
+    function hasbots(st) { return hasmut(st, "Coop") || NOBOTMODES.indexOf(own(layout(st).modes, st.modeid)) < 0; }
+    function botson(st) { return !!st.aibots || hasmut(st, "Coop"); }
+    function hasai(st) { return own(layout(st).modes, st.modeid) !== "Demo" && (hasmut(st, "Onslaught") || (hasbots(st) && botson(st))); }
     function modename(st)
     {
         var parts = modeparts(st), muts = parts.slice(1).map(function(p) { return p.name; });
@@ -1390,12 +1402,35 @@
         var modes = st ? layout(st).modes : [];
         var mapname = el("input", { type: "text", placeholder: "Map, such as bloodlust", "aria-label": "Map" });
         var mode = el("select", { "aria-label": "Mode" }, modes.map(function(m, i) { return i < 2 ? null : el("option", { value: i, text: m, selected: st && st.modeid === i }); }));
-        var change = el("form", { onsubmit: function(e)
+        // older servers don't have these, and would refuse them without a map
+        var hasset = st && typeof st.aiskill === "number" && typeof st.aibots === "number";
+        var pick = function(label, names) { return el("select", { "aria-label": label }, [el("option", { value: "", text: label + ": no change" })].concat(names.map(function(n, i) { return el("option", { value: i, text: label + ": " + n }); }))); };
+        var bots = hasset ? pick("Bots", ["Off", "On"]) : null, skill = hasset ? pick("AI skill", SKILLS) : null;
+        // unlike the others it goes with a map, a random one unless it is chosen
+        var variant = st && typeof st.mapvariant === "number" ? el("select", { "aria-label": "Map variant" }, ["Random", "Default", "Alternate"].map(function(n, i) { return el("option", { value: i, text: "Map variant: " + n }); })) : null;
+        var limit = st && typeof st.timelimit === "number" ? el("select", { "aria-label": "Time limit" }, [el("option", { value: "", text: "Time limit: no change" })].concat([5, 10, 15, 20, 0].map(function(n) { return el("option", { value: n, text: "Time limit: " + (n ? n + " minutes" : "unlimited") }); }))) : null;
+        var changebutton = el("button", { type: "submit", text: "Change map" });
+        var allowed = function()
+        {
+            var set = (hasset && (bots.value || skill.value)) || (limit && limit.value), map = mapname.value.trim();
+            changebutton.textContent = set && !map ? "Change settings" : "Change map";
+            if(variant) variant.disabled = !map;
+            if(!hasset) return;
+            // the mutators stay as they are when the map changes, so co-op does too
+            bots.options[1].disabled = hasmut(st, "Coop");
+        };
+        var change = el("form", { oninput: allowed, onsubmit: function(e)
         {
             e.preventDefault();
-            if(!mapname.value.trim()) return;
-            self.authget("POST", "/map", { map: mapname.value.trim(), mode: Number(mode.value) }).then(function(r) { done(r, 200); });
-        } }, [mapname, mode, el("button", { type: "submit", text: "Change map" })]);
+            var body = {}, map = mapname.value.trim();
+            if(map) { body.map = map; body.mode = Number(mode.value); if(variant) body.mapvariant = Number(variant.value); }
+            if(hasset && bots.value) body.aibots = Number(bots.value);
+            if(hasset && skill.value) body.aiskill = Number(skill.value);
+            if(limit && limit.value) body.timelimit = Number(limit.value);
+            if(!map && body.aibots === undefined && body.aiskill === undefined && body.timelimit === undefined) return;
+            self.authget("POST", "/map", body).then(function(r) { done(r, 200); });
+        } }, [mapname, mode, variant, bots, skill, limit, changebutton]);
+        allowed();
         clear(this.mod);
         append(this.mod, [
             el("h3", { text: "Moderation" }),
@@ -1658,6 +1693,10 @@
             fact("Mode", partview(parts[0], true));
             if(parts.length > 1) fact("Mutators", parts.slice(1).map(function(p) { return partview(p, true); }));
             if(st.players) fact("Players", st.players.length + "/" + st.maxplayers);
+            // greyed where they make no difference; older servers don't say
+            var setting = function(text, used) { return el("span", { class: used ? null : "servers-unused", title: used ? null : "Makes no difference in this match", text: text }); };
+            if(typeof st.aibots === "number") fact("Bots", setting(botson(st) ? "On" : "Off", hasbots(st)));
+            if(typeof st.aiskill === "number" && own(SKILLS, st.aiskill)) fact("AI skill", setting(SKILLS[st.aiskill], hasai(st)));
             // in play, how long the match has left; otherwise how long until the next state, when the server says
             var next = typeof st.stateends === "number" && st.stateends > now();
             if(statename(st)) fact("State", !playing(st) && next ? [statename(st) + " ", el("span", { "data-ends": st.stateends, text: remaining(st.stateends) })] : statename(st));

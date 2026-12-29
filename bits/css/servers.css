@@ -736,6 +736,9 @@
     border-color: rgba(110, 160, 255, 0.7);
     background-color: rgba(20, 50, 120, 0.5);
 }
+.servers-unused {
+    opacity: 0.5;
+}
 .servers-tag {
     display: inline-block;
     margin-left: 0.4em;
