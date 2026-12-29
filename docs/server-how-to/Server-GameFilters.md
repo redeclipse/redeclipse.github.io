@@ -96,3 +96,27 @@ Example:
 00100000 =
 00100100 (binary) = 36 (decimal)
 ```
+
+## AI skill and bots
+Players can vote on the AI skill and on turning bots off, separately from the map. To keep some of that for moderators, take it out of `sv_ailockfilter`. For example,
+to stop players from voting for Aimbot or for turning bots off:
+
+```cubescript
+sv_ailockfilter (- $AI_ALL (<< 1 $SKILL_AIMBOT) (<< 1 $AI_BOTSOFF))
+```
+
+`sv_ailock` is the privilege needed for what the filter leaves out, moderator by default. To lock both settings completely, use `sv_ailocktype 1`.
+
+The settings a server starts with are `sv_aiskill` (0 to 5, 2 being Regular) and `sv_aibots` (0 for no bots). A vote changes them until the server empties, unless
+`sv_resetvarsonend` is 0.
+
+## Time limit
+Players can also vote on how long a match lasts. The time limit voted for holds for one match, then the next goes back to the time limit of its mode. The choices are
+in `sv_timelimitvotes`, in minutes:
+
+```cubescript
+sv_timelimitvotes "5 10 15 20"
+```
+
+Any other time limit, or none at all, has to be suggested or forced by someone `sv_vetolock` allows, after which anyone can vote for it too. To keep the whole vote for
+moderators, use `sv_timelimitlock $PRIV_MODERATOR`.

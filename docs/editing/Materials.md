@@ -16,7 +16,7 @@ Keys here are the default bind preset's. Where the legacy preset differs, it is 
 ## Applying materials
 
 - `M` (legacy `Ctrl+M`): open the **Set material volume** pie menu under the cursor. Pick a material to apply it to the selection; **Water**, **Lava**, **Fog** and **Glass** open a second pie menu to choose variant `#1` to `#4`.
-- `Ctrl+M` (legacy `M`): toggle the material volume overlay ([`showmat`](../variables/Editing#materials)). Click **Materials** under the selection box to choose whether **Substances**, **Clips** and **Other** are shown.
+- `Ctrl+M` (legacy `M`): toggle the material volume overlay ([`showmat`](../variables/Editing#materials)). Click **Materials** among the [view toggles](Interface#view-toggles) to choose whether **Substances**, **Clips** and **Other** are shown.
 - `F7`: open the **Material volumes** Tool panel in its dock (see [Tool panels](Interface#tool-panels)).
 - Console: [`editmat`](../variables/Editing#materials) `<type> [filtermat] [filterstyle]`, or the shorthand command for each material below.
 
@@ -59,6 +59,10 @@ Each setting below is also a variable under [World settings](../variables/Editin
 - **Refract colour**: tint for refracted light.
 - **Specular**: specular reflection strength on the surface.
 - **Reflect ray step**: step distance for screen-space reflection rays.
+
+### Water sides drawn
+
+- **-X**, **+X**, **-Y**, **+Y**, **Top**: which sides of the volumes are drawn (`waterfaces`). The bottom never is.
 
 ### Water deep phase
 
@@ -110,6 +114,16 @@ Not available online; editing calls `editslot` on the material slot.
 
 - **Message**: death message shown when a player dies in this water variant.
 
+### Water shared settings
+
+These apply to every water variant, in both map variants:
+
+- **Waves**: move the water's surface up and down (`vertwater`). Recalculate the map (`F8`, legacy `F4`) after changing it.
+- **Wave grid**: size of the grid waves are drawn on near the camera, as a power of two; lower is finer and slower (`watersubdiv`).
+- **Caustics scale**: size of the ripples of light under water, `0` for none (`causticscale`).
+- **Caustics contrast**: strength of the ripples of light (`causticcontrast`).
+- **Caustics darkening**: how much the ripples of light darken what is between them (`causticoffset`).
+
 ## Lava
 
 ### Lava surface
@@ -120,6 +134,10 @@ Not available online; editing calls `editslot` on the material slot.
 - **Glow min.**, **Glow max.**: minimum and maximum glow brightness.
 - **Scroll X**, **Scroll Y**: surface texture scroll speed.
 - **Specular**: surface specular strength.
+
+### Lava sides drawn
+
+- **-X**, **+X**, **-Y**, **+Y**, **Top**: which sides of the volumes are drawn (`lavafaces`). The bottom never is.
 
 ### Lava lavafall
 
@@ -183,6 +201,10 @@ Not available online.
 - **Colour**: glass tint.
 - **Refract**: refraction strength.
 - **Specular**: specular highlight strength.
+
+### Glass sides drawn
+
+- **-X**, **+X**, **-Y**, **+Y**, **Top**, **Bottom**: which sides of the volumes are drawn (`glassfaces`).
 
 ### Glass textures
 

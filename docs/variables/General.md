@@ -41,7 +41,7 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `mapvariant` | returns the current map variant; 1 for normal and 2 for alt | - |
-| `forcemapvariant` | force selection of a particular variant when loading maps, will change current variant if called when a map is loaded;<br>0 = off, 1 = default, 2 = alternate | `value` |
+| `forcemapvariant` | force selection of a particular variant when loading maps, whatever is voted for, will change current variant if called when a map is loaded;<br>0 = off, 1 = default, 2 = alternate | `value` |
 | `forcetriggerid` | sets the current triggerid; -1 for random | `value` |
 | `getmaptitle` | returns the title of the map file, or its name if it has none | `map` |
 | `getmapauthor` | returns the author of the map file | `map` |
@@ -61,6 +61,19 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | :--- | :--- | :--- |
 | `connectguidelines` | toggles acceptance of the multiplayer guidelines | `boolean` |
 | `joinlinks` | toggles whether this copy of the game registers redeclipse:// links and takes the ones clicked while it runs | `boolean` |
+| `serverresolvelimit` | how long looking up a server's address can take | `milliseconds` |
+| `serverconnectlimit` | how long connecting to a server or the master can take | `milliseconds` |
+| `presencelistage` | a Server list older than this can't say a server is still listed, so presence shows no Join button | `milliseconds` |
+| `presencelistrefresh` | how old the Server list gets while in a match before presence fetches another | `milliseconds` |
+| `presencelistretry` | how long before presence asks again for a Server list that could not be fetched | `milliseconds` |
+| `serverdetailrefresh` | how often the Server details panel fetches a server's details while its feed isn't open, and tries again after failing | `milliseconds` |
+| `serverdetailbusytries` | how many times running a busy master is asked again before a server's details count as unavailable | `value` |
+| `serverfeedlines` | lines of a server's feed kept in the Server details panel | `value` |
+| `serverfeedretry` | how long before a server's feed that dropped is opened again | `milliseconds` |
+| `mapshotretry` | how long before a map preview that couldn't be fetched is tried again | `milliseconds` |
+| `serverhistorydays` | days of player history the server browser asks the master for, 56 being eight of each weekday | `days` |
+| `serverhistoryrefresh` | how often the player history on show is fetched again, as the master's peaks cover 15 minutes | `milliseconds` |
+| `getmapretry` | how long a player missing the map waits before asking the server for it again | `milliseconds` |
 | `setdesc` | sets the description for an alias (you are reading one right now) | `alias description arguments` |
 | `version` | game version for scripts | `version` |
 | `autosavebackups` | make backups;<br>0 = off, 1 = single backup, 2 = named backup, 3/4 = same as 1/2 with move to "backups/" | `value` |

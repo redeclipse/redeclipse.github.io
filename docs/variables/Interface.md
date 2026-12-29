@@ -48,6 +48,26 @@ Menus, the HUD and the field of view.
 | `clipmaxrings` | most rings a large ammo clip may use before its rounds shrink | `value` |
 | `showfps` | display the frames per second counter on the hud;<br>0 = no display<br>1 = display average fps<br>2 = display average fps and best and worst difference<br>3 = display average fps and fps range<br>4 = display average fps and average/worst frametimes | `value` |
 | `showloadinglogos` | display logos while not in game | `boolean` |
+| `backgroundeclipsey` | height of the eclipse in the menu background, in screen heights down from the middle | `value` |
+| `backgroundeclipsesize` | radius of the eclipsing planet in the menu background, in screen heights | `value` |
+| `backgroundeclipseoffset` | how far the sun peeks over the planet in the menu background, in planet radii | `value` |
+| `backgroundeclipsesun` | size of the sun in the menu background, relative to the planet | `value` |
+| `backgroundhorizonglow` | brightness of the glow along the horizon in the menu background | `value` |
+| `backgroundlift` | how far the menu background is raised to leave room for the lyrics under the figures, in screen heights | `value` |
+| `backgroundeclipseaway` | how far above the top of the screen the eclipse is kept when it's left out, still lighting the menu background, in screen heights | `value` |
+| `backgroundlogogap` | gap between the eclipse and the lettering in the menu background, in planet radii | `value` |
+| `backgroundlogowidth` | width of the lettering in the menu background, in planet radii | `value` |
+| `backgroundlogomiddle` | height of the lettering against the eclipse in the menu background, in planet radii down from its middle | `value` |
+| `backgroundfigurereach` | how far out the outermost figures stand in the menu background, in screen heights | `value` |
+| `backgroundfigurearms` | how far the arms of the outermost figures reach past where they stand in the menu background, in screen heights | `value` |
+| `backgroundfigurespread` | figures in the menu background are squeezed no tighter than this share of their spread before the scene is zoomed out instead | `value` |
+| `backgroundedgemargin` | how far inside the left edge the menu background's figures are kept, in screen heights | `value` |
+| `backgroundmenugap` | how far clear of the menu the background's figures and lettering are kept, in screen heights | `value` |
+| `backgroundmenuleft` | how far across the menu is taken to start until it says where it is, as a share of the screen's width | `value` |
+| `backgroundmenushift` | how much further across than backgroundmenuleft the menu is taken to start, in screen heights | `value` |
+| `backgroundmenuwidth` | how wide the menu is taken to be until it says so, in screen heights | `value` |
+| `backgroundfadein` | how long the live menu background takes to fade in over the still shown while loading | `milliseconds` |
+| `backgroundfadestep` | the most the menu background's fade moves in a frame, so slow first frames can't skip it | `milliseconds` |
 | `showconsole` | display console messages in the hud without opening the console, will prevent lines from fading;<br>0 = off, 1 = only while editing, 2 = always | `value` |
 | `clearconsole` | clears the selected console output;<br>-1: all<br>0: debug<br>1: event<br>2: frag<br>3: chat | `console-index` |
 | `showminimap` | toggle minimap visibility | `boolean` |
@@ -181,9 +201,22 @@ Menus, the HUD and the field of view.
 | `gibelasticity` | determines the coefficient of restituition for giblets (body parts) hitting walls or other surfaces | `value` |
 | `gibrelativity` | determines the factor by which player velocity is transfered to giblets (body parts) upon death | `value` |
 | `gibliquidcoast` | determines the speed at which giblets (body parts) can coast through liquids | `value` |
+| `playerjoltvel` | launch speed that peaks at a full jolt, in units of the spring's angular frequency | `value` |
+| `lightningstep` | length of each segment of a lightning bolt, which has at most 64 | `distance` |
 | `damagedivisor` | damage and health values are displayed divided by this value | `value` |
 | `damageinteger` | determines if health and damage values are displayed as integers;<br>0 = display as floats, 1 = display rounded to next integer | `value` |
 | `hudsize` | sets the size of the entire hud as a whole, this includes both consoles, menus, inventory, etc | `value` |
+| `irclines` | lines kept for each IRC channel and network | `value` |
+| `textundosteps` | undo steps a text field keeps | `value` |
+| `textundobytes` | the most memory the undo steps of a text field take | `bytes` |
+| `textundogroup` | typing this soon after the last keystroke joins its undo step | `milliseconds` |
+| `textindent` | spaces a tab is worth in a text field | `value` |
+| `textdoubleclick` | the longest time between the clicks of a double or triple click in a text field | `milliseconds` |
+| `docsearchmax` | the most results a search of the Docs shows | `value` |
+| `docsearchsnippet` | characters shown either side of each result in a search of the Docs | `value` |
+| `joinlinktakewait` | how long a starting game waits for one already running to hand over join links | `milliseconds` |
+| `joinlinkreclaim` | how often a game that isn't taking join links tries to, in case the one that was has quit | `milliseconds` |
+| `joinlinktimeout` | how long the game gives a program that opened a join link to say what it wants | `milliseconds` |
 | `zoomsensitivity` | determines aiming/look sensitivity while zoomed in with the rifle | `value` |
 | `sensitivity` | determines scale by which to multiply mouse input for camera orientation ingame | `value` |
 | `yawsensitivity` | determines scale factor for yaw (left/right pan) movement | `value` |
@@ -226,7 +259,7 @@ SpecTV's director weighs who to watch and which Shot to cut to with these. They 
 | `spectvinterestspeed` | interest for a player moving fast, in full at a fast run | `value` |
 | `spectvinterestloose` | interest for an Objective nobody carries, once dropped or thrown | `value` |
 | `spectvinterestloosemoving` | more interest for a loose Objective in flight | `value` |
-| `spectvinterestconverge` | more interest for a loose Objective for each player near it, up to four | `value` |
+| `spectvinterestconverge` | more interest for a loose Objective for each player near it, up to spectvinterestconvergemax | `value` |
 | `spectvsubjectmargin` | a player or Objective must be this many times as interesting as the Subject, plus spectvsubjectlead, to take over | `value` |
 | `spectvsubjectlead` | how much more interesting than spectvsubjectmargin times the Subject a challenger must be to take over | `value` |
 | `spectvsubjectsustain` | how long a challenger must stay more interesting than the Subject to take over | `milliseconds` |
@@ -245,6 +278,51 @@ SpecTV's director weighs who to watch and which Shot to cut to with these. They 
 | `spectvshotrecent` | score taken off a camera used in the last two Shots | `value` |
 | `spectvshotrailsee` | score for each point along its rail a moving Map camera will see the Subject from | `value` |
 | `spectvshotrailhide` | score taken off for each point along its rail a moving Map camera won't see the Subject from | `value` |
+| `spectvdeathview` | how long the death view shows before SpecTV takes over | `milliseconds` |
+| `spectvaimleadmax` | the furthest ahead of a Subject SpecTV aims | `distance` |
+| `spectvinterestmultitime` | how soon after the last a kill counts towards spectvinterestmultikill | `milliseconds` |
+| `spectvinterestengagedist` | how near an enemy counts for spectvinterestengaged | `distance` |
+| `spectvinteresttopspeed` | the speed that earns spectvinterestspeed in full, half of which counts an Objective as moving | `value` |
+| `spectvinterestconvergemax` | the most players counted for spectvinterestconverge | `value` |
+| `spectvinterestconvergedist` | how near a loose Objective players must be to count for spectvinterestconverge | `distance` |
+| `spectvsubjectfoetime` | a player traded damage with this recently is the Subject's opponent | `milliseconds` |
+| `spectvsubjectthink` | how often interest, Subjects and opponents are ranked again | `milliseconds` |
+| `spectvgenwallgap` | how far a Generated shot's camera keeps from walls | `distance` |
+| `spectvgentripodgap` | how far from walls a wide shot's camera, which stays put, is placed | `distance` |
+| `spectvgenradius` | the size of a Generated shot's camera, which slides along walls rather than passing into them | `distance` |
+| `spectvgenstep` | how far apart a Generated shot's camera checks its way | `distance` |
+| `spectvgenwidemax` | a wide shot stays put, so has lost the action once it's this far away | `distance` |
+| `spectvgenwidemin` | a wide shot hemmed in closer to the action than this isn't wide | `distance` |
+| `spectvgenroom` | a Generated shot's camera is only placed, and only moves, where it has this much room on every side | `distance` |
+| `spectvgenfullreach` | a chase or shoulder shot pushed in nearer than this share of its distance has no room | `value` |
+| `spectvgensteep` | a wide shot looking down more steeply than this has lost the action below it | `degrees` |
+| `spectvshotretry` | after finding nothing better to cut to, SpecTV looks again no sooner than this | `milliseconds` |
+| `spectvshotcoverpoints` | how many points around the Subject are checked for spectvshotcover | `value` |
+| `spectvshotclutternear` | geometry only clutters a view when it's nearer than this share of the Subject's distance | `value` |
+| `spectvshotjumpnear` | the next Shot never looks from nearer than this to the last, which reads as the camera jumping whichever way it then faces | `distance` |
+| `spectvshotmindist` | the nearest a Map camera can be to the Subject | `distance` |
+| `spectvshotmaxdist` | the furthest a Map camera can be from the Subject, unless it sets its own | `distance` |
+| `spectvshotchecks` | the most cameras tested for sight on one cut, nearest the ideal distance first | `value` |
+| `spectvshotframe` | the share of the view the Subject must be inside to count as framed | `value` |
+| `spectvshotclutterlost` | a Shot is cut this soon once geometry fills its view | `milliseconds` |
+| `spectvshotrailsteps` | how many times over the Shot a Map camera on a rail is judged where it will be, spectvshotrailstep apart | `value` |
+| `spectvshotrailstep` | how far apart in time the spectvshotrailsteps are | `milliseconds` |
+| `spectvshotrailahead` | a Map camera on a rail about to lose the Subject this soon counts as losing them now | `milliseconds` |
+| `spectvzoomhidden` | a Map camera widens back out once a Subject in frame has been behind something this long, rather than zoom in on a wall | `milliseconds` |
+| `spectvpacecalm` | how many times longer Shots and Subjects are held at a calm spectvpace | `value` |
+| `spectvpacebusy` | how many times longer Shots and Subjects are held at a busy spectvpace; below 1 is shorter | `value` |
+| `spectvtourpast` | a Tour's next Shot looks from as far as it can from this many of its last | `value` |
+| `spectvtourrails` | how much a Tour favours a Map camera on a rail, which moves; 1 = no more than others | `value` |
+| `spectvtourobjective` | how much a Tour favours a Shot of an Objective; 1 = no more than others | `value` |
+| `spectvtoursamekind` | in a Tour, a Generated shot of the same kind as the last is worth this much of another | `value` |
+| `spectvtourplaces` | the most places a Tour tries on one cut on a map without cameras, passing over those it found no Shot of | `value` |
+| `spectvtourretry` | after finding no Shot, a Tour looks again no sooner than this | `milliseconds` |
+| `spectvtourrailsteps` | how many times a Tour judges a Map camera on a rail over its Shot, which runs its full length | `value` |
+| `spectvtourpassnear` | a Tour's Map camera on a rail passing nearer than this to what it turns to has to whip round | `distance` |
+| `spectvtourstartgap` | player starts nearer than this to one already listed are the same place to a Tour | `distance` |
+| `spectvtourstartheight` | how far above the floor a Tour looks at a player start | `distance` |
+| `spectvtourviewdist` | how far a Tour's Map camera is judged to look when nothing in particular is in its view | `distance` |
+| `spectvtouropendist` | a Tour's view must see further than this through its middle, or three quarters of the way to what it looks at if that's nearer | `distance` |
 
 ## Field of view
 

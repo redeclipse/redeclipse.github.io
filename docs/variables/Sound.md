@@ -27,6 +27,9 @@ Volume, music, footsteps, and how sounds carry, echo and give way to the announc
 | `footstepsoundmin` | speed at which lower velocities take on the `footstepsoundmingain` value (scales linearly to `footstepsoundmaxgain` above this) | `value` |
 | `footstepsoundmax` | speed at which higher velocities are capped at the `footstepsoundmaxgain` (scales linearly down below this) | `value` |
 | `footstepsoundlevel` | scale of footstep sounds | `value` |
+| `footstepsounddist` | how near the ground a player's foot must be to make a sound | `distance` |
+| `soundlate` | how late a sound that hadn't loaded can be and still be played | `milliseconds` |
+| `soundlateannounce` | how late an announcement that hadn't loaded can be and still be played | `milliseconds` |
 | `footstepsoundfocus` | scale of the player's own footstep sounds | `value` |
 | `footstepsoundlight` | scale of footstep sounds while moving quietly (e.g. crouching) | `value` |
 | `footstepsoundmaxgain` | gain of footsteps while at or above `footstepsoundmax` speed | - |

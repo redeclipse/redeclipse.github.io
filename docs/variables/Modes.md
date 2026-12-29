@@ -18,6 +18,7 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `duelreset` | determines if duel/survivor winner should be sent back to respawn for next round | `value` |
 | `duelclear` | determines if items are reset at the end of each round | `value` |
 | `duelcooloff` | cool off period before duel goes to next round | `milliseconds` |
+| `duelcheckdelay` | how long after a round starts before players who still have not spawned lose their place in it | `milliseconds` |
 | `duelcycle` | determines if players are force-cycled after a certain number of wins (0 = off, 1 = non-team games, 2 = team games, 3 = both) | `value` |
 | `duelcycles` | maximum wins in a row before force-cycling (0 = num team/total players) | `value` |
 | `pointlimit` | number of points required to end the round (and win) in deathmatch modes | `value` |
@@ -151,7 +152,7 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `janitorfullscale` | size multiplier for a full janitor | `value` |
 | `janitorprizefloat` | flying height multiplier for a janitor with a prize | `value` |
 | `janitorfullfloat` | flying height multiplier for a full janitor | `value` |
-| `janitorbalance` | number of janitors is the current balance times this | `value` |
+| `janitorbalance` | number of janitors is the players and bots in the match times this | `value` |
 | `janitorjunktime` | fraction of their lifetime after which shell casings and vanities become junk | `value` |
 | `janitorjunkitems` | fraction of their lifetime after which dropped items become junk | `value` |
 | `janitorjunkdebris` | fraction of their lifetime after which giblets and debris become junk | `value` |
@@ -165,10 +166,17 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
-| `map` | requests a map change to a given map, with no change of mode or mutators;<br>depending on privileges, this will force or vote for the map change | `map` |
+| `map` | requests a map change to a given map, with no change of mode or mutators;<br>depending on privileges, this will force or vote for the map change,<br>variant is the map variant to play (0 = random, 1 = default, 2 = alternate),<br>tier, bots and minutes ask for an AI skill, for bots off (0) or on (1), and for a time limit for this match alone along with it, left as they are if not given | `map variant tier bots minutes` |
 | `gamemode` | returns the current game mode; 0 = demo, 1 = edit, 2 = dm, 3 = ctf, 4 = dac, 5 = bb, 6 = speedrun | - |
 | `mode` | sets the mode and mutator values for the next map change request;<br>mode sets the mode type,<br>muts sets the mutators according to a bitwise sum of mutator values,<br>conveniently set using $G_\U* vars and sums of $G_M_* vars,<br>example: mode $G_DEATHMATCH (\| (&lt;&lt; 1 $G_M_INSTAGIB) (&lt;&lt; 1 $G_M_MEDIEVAL)) | `mode muts` |
-| `start` | requests a map change to a given map with a specific mode and mutators;<br>depending on privileges, this will force or vote for the map change,<br>mode sets the mode type,<br>muts sets the mutators according to a bitwise sum of mutator values,<br>conveniently set using $G_\U* vars and sums of $G_M_* vars,<br>example: start bath $G_DEATHMATCH (\| (&lt;&lt; 1 $G_M_INSTAGIB) (&lt;&lt; 1 $G_M_MEDIEVAL)) | `map mode muts` |
+| `start` | requests a map change to a given map with a specific mode and mutators;<br>depending on privileges, this will force or vote for the map change,<br>mode sets the mode type,<br>muts sets the mutators according to a bitwise sum of mutator values,<br>conveniently set using $G_\U* vars and sums of $G_M_* vars,<br>example: start bath $G_DEATHMATCH (\| (&lt;&lt; 1 $G_M_INSTAGIB) (&lt;&lt; 1 $G_M_MEDIEVAL)),<br>variant is the map variant to play (0 = random, 1 = default, 2 = alternate),<br>tier, bots and minutes ask for an AI skill, for bots off (0) or on (1), and for a time limit for this match alone along with it, left as they are if not given | `map mode muts variant tier bots minutes` |
+| `forcemap` | changes the map at once without a vote, for those vetolock allows, with the same choices as `map` | `map variant tier bots minutes` |
+| `forcestart` | changes the map, mode and mutators at once without a vote, for those vetolock allows, with the same choices as `start` | `map mode muts variant tier bots minutes` |
+| `voteskill` | votes for an AI skill, leaving any vote for a map as it is | `tier` |
+| `votebots` | votes to turn bots off (0) or on (1), leaving any vote for a map as it is | `value` |
+| `votetime` | votes for a time limit for this match, or the next once this one is over, leaving any vote for a map as it is;<br>0 = none | `minutes` |
+| `forceskill`, `forcebots`, `forcetime` | change the AI skill, bots or time limit at once without a vote, for those vetolock allows | `value` |
+| `clearvote` | takes back your votes, all of them if not given;<br>1 = map, 2 = AI skill, 4 = bots, 8 = time limit, added together for more than one | `value` |
 | `edit` | starts editing on a random map. specifying a file name will create a new map file on a blank map canvas | `map` |
 | `demo` | starts playback of a given demo | `demo` |
 | `deathmatch` | requests a map change to deathmatch on a given map;<br>[muts] optionally adds extra mutators according to bitwise mutator values, conveniently set using a sum of $G_M_* vars,<br>example: deathmatch bath (\| (&lt;&lt; 1 $G_M_INSTAGIB) (&lt;&lt; 1 $G_M_MEDIEVAL)) | `map [muts]` |

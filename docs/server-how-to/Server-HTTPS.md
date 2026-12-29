@@ -57,7 +57,7 @@ These go in your `servinit.cfg` (see `doc/examples/servinit.cfg`):
 
 `httpcertfile` should hold your certificate followed by any intermediate certificates (the "full chain"). Use **absolute paths**: they are read relative to the directory the server was started in, not its home directory.
 
-You don't need to restart the server when the certificate changes. About once a minute the server checks both files and loads them again when either has changed, and it tells the master the new fingerprint the next time it registers, within five minutes. If the new files can't be loaded, the server logs why and keeps serving the old certificate.
+You don't need to restart the server when the certificate changes. About once a minute (`httpcertcheck`) the server checks both files and loads them again when either has changed, and it tells the master the new fingerprint the next time it registers, within five minutes. If the new files can't be loaded, the server logs why and keeps serving the old certificate.
 
 ## Option 1: a self-signed certificate
 

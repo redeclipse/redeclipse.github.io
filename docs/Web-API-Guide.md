@@ -340,7 +340,7 @@ The paths below leave out `/api/v1`. All `GET` routes also answer `HEAD`.
 | `GET /controls` | player | Bans, mutes and the like |
 | `POST /controls` | player | Kick, or add a ban, mute, limit, allow or except |
 | `DELETE /controls/<id>` | player | Remove a Control entry |
-| `POST /map` | player | Change the map and mode |
+| `POST /map` | player | Change the map and mode, or the AI skill, bots and time limit |
 | `POST /say` | player | Send a message to everyone in the game |
 
 The Privileges listed are the minimum to reach the route. Each action then checks the server's own in-game minimum for it, the same as a player in the game would face. For example, banning needs at least the server's `banlock`.
@@ -379,6 +379,10 @@ Operators can add routes of their own outside `/api`, and those appear in the in
     "mode": "Deathmatch",
     "modeid": 2,
     "mutators": 0,
+    "mapvariant": 1,
+    "aiskill": 2,
+    "aibots": 1,
+    "timelimit": 10,
     "players": 6,
     "spectators": 1,
     "bots": 4,
@@ -407,6 +411,10 @@ Operators can add routes of their own outside `/api`, and those appear in the in
 | `reserved` | Player slots the server is keeping for people the [Matchmaking queue](#the-matchmaking-queue) sent there, which nobody else can play in. Older servers don't send it |
 | `connections` | How many more people can connect right now, to play or watch. Older servers don't send it |
 | `modeid`, `mutators` | The mode's number, and its mutators as bit flags (see [Modes and mutators](#modes-and-mutators)) |
+| `mapvariant` | The map variant being played, 1 for Default or 2 for Alternate. Older servers don't send it |
+| `aiskill` | How capable bots and enemies are (see [AI skills](#ai-skills)). Older servers don't send it |
+| `aibots` | 1 when ordinary bots may play, or 0 when they are turned off, which a Coop match ignores and which leaves Onslaught's enemies in. Older servers don't send it |
+| `timelimit` | How many minutes the match lasts before any overtime, or 0 when it has no time limit. Older servers don't send it |
 | `mastermode` | One of `open`, `veto`, `locked`, `private`, `password` |
 | `state` | A [game state](#game-states) |
 | `timeleft` | Seconds left in the match, or -1 with no time limit |
@@ -561,13 +569,18 @@ Removes the entry. The answer is `{"ok": true}`, or 404 when there is no such en
 ### POST /map
 
 ```json
-{"map": "bloodlust", "mode": 2, "mutators": 0}
+{"map": "bloodlust", "mode": 2, "mutators": 0, "mapvariant": 2, "aiskill": 3, "aibots": 0, "timelimit": 15}
 ```
 
 - `mode` and `mutators` are optional and default to what is playing now.
+- `mapvariant` is the map variant to play: 0 or left out for a random one, 1 for Default, 2 for Alternate. Anything else gets 400. The server's `forcemapvariant` still decides when it is set.
+- `aiskill` (a number or name from [AI skills](#ai-skills)) and `aibots` (0 or 1, or a boolean) are optional and stay as they are when left out. An unknown value gets 400.
+- `timelimit` is optional: how many minutes this one match lasts, up to 1440, or 0 for no time limit. When it is left out, a new match has the time limit of its mode.
+- With any of `aiskill`, `aibots` and `timelimit` but no `map`, they change at once and the match goes on. A time limit the match has already gone past gets 400, as does any in overtime.
+- Bots can't be turned off for a Coop match, which gets 400.
 - They are checked as an in-game vote would be: mutators the server forces are added, combinations that can't go together are fixed, and demo playback is refused.
 - The map changes straight away, with no vote, so it needs the server's `httpmaplock` (moderator by default).
-- The server's vote, mode and map locks still apply, as they do to a forced vote in the game: a recently played map, a locked mode, or a map outside the rotation, gets 403 unless your Privilege meets the lock.
+- The server's vote, mode and map locks still apply, as they do to a forced vote in the game: a recently played map, a locked mode, or a map outside the rotation, gets 403 unless your Privilege meets the lock. So does an AI skill, or turning bots off, that the server's `ailock` keeps from you.
 
 ### POST /say
 
@@ -670,7 +683,7 @@ Players in events are described the same way throughout:
 | `suicide` | `victim`, `weapon`, `weaponname`, `flags` | A player died by their own hand or the world |
 | `chat` | `client`, `text` | Public chat, from the game or `POST /say`; team chat and whispers are never sent |
 | `action` | `client`, `text` | A `/me` action |
-| `map` | `map`, `mode`, `modeid`, `mutators` | A new match started |
+| `map` | `map`, `mode`, `modeid`, `mutators`, `mapvariant`, `aiskill`, `aibots`, `timelimit` | A new match started |
 | `result` | `match` | A match ended with a winner; `match` is as in [GET /matches](#get-matches) |
 | `objectives` | `flags`, `points`, `balls` | The objectives changed, as in [GET /objectives](#get-objectives); compared once a second |
 | `score` | `teams`, `players` | Scores changed |
@@ -679,7 +692,7 @@ Players in events are described the same way throughout:
 
 - **`weapon`** is a [weapon](#weapons) name, and missing when none applies, and **`weaponname`** the name the server gives it to players, such as `Sidearm Pistol`, which a game mod can change; show that one, and the `weapon` from servers too old to send it. **`flags`** is the game's own hit flags; treat it as opaque.
 - **`score`** comes at most once a second. `teams` lists every team's score, in team modes only. `players` lists only the players whose `points`, `frags` or `deaths` changed, as `{"cn", "points", "frags", "deaths"}`. The first `score` after you connect lists everyone.
-- **`ping`** comes at most every 30 seconds. `players` lists only the players whose `ping` changed, as `{"cn", "ping"}`, which is nearly everyone each time, as pings shift a little all the time. The first `ping` after a feed that asks for it connects lists everyone. A bot has its owner's ping, as in `/players`.
+- **`ping`** comes at most every 30 seconds, unless the server's `httppingcheck` says otherwise. `players` lists only the players whose `ping` changed, as `{"cn", "ping"}`, which is nearly everyone each time, as pings shift a little all the time. The first `ping` after a feed that asks for it connects lists everyone. A bot has its owner's ping, as in `/players`.
 - **`control`:** `action` is `add` or `remove`. These go only to feeds whose Privilege may see that type of entry, and `ip` and `mask` only to those at the server's `iphostlock` and above (moderator by default).
 - **`client`, `victim`, `killer`** and a flag's or ball's `carrier` are players as in [GET /players](#get-players), with `cn`, `name`, `team`, `bot`, `handle`, `privilege`, `local` and `colour`. So are a match result's `players`, without `cn`.
 - **`chat`** and **`action`** from `POST /say` have a `client` with `cn` -1, the sender's `name` (`from` when it was bridged), the bridged sender's own `account` when it was sent, the account's `handle`, the sender's `privilege` and `local` (the account's own, or for someone bridged the `privilege` sent for them), `"web": true` and `via` (see [Bridging chat](#bridging-chat)).
@@ -740,8 +753,9 @@ For servers linked to the master, `status` is what the server reports about its 
 ```json
 {
     "gameversion": 289, "map": "bloodlust", "maptitle": "Bloodlust", "mapauthor": "someone", "mapcrc": 1324137294,
-    "modeid": 2, "mutators": 0,
+    "modeid": 2, "mutators": 0, "mapvariant": 1,
     "ends": 1762201234, "maxplayers": 16, "playerslots": 16, "reserved": 0, "connections": 4, "mastermode": 0, "gamevars": 0, "gamemods": 0,
+    "aiskill": 2, "aibots": 1, "timelimit": 10,
     "build": [2, 0, 9, 0, 1], "state": 5, "stateends": 1762201234,
     "spectators": 1, "bots": 4,
     "lastmatch": {"ended": 1762200634, "duration": 600, "map": "bloodlust", "maptitle": "Bloodlust", "modeid": 2, "mutators": 0,
@@ -791,7 +805,7 @@ Servers that aren't linked, including older versions of the game, don't report a
 }
 ```
 
-- **Fewer fields.** There is no `spectators` or `bots`, and players have no `cn`, `team` or `spectator`. Spectators are listed as players, as the server doesn't say who is spectating. Players come best score first.
+- **Fewer fields.** There is no `spectators`, `bots`, `mapvariant` or `timelimit`, `aiskill` and `aibots` are there only when the server is new enough to say, and players have no `cn`, `team` or `spectator`. Spectators are listed as players, as the server doesn't say who is spectating. Players come best score first.
 - **Players carry what the game's server browser shows.** That is `name`, `handle` (when signed in), `privilege` and `local`, and two colours as `0xRRGGBB` in a number:
 
 | Field | Meaning |
@@ -905,7 +919,7 @@ Every entry belongs to an **account**, and queuing needs one: there is one entry
 
 So a player who joins without signing in to the server isn't seen there. The game signs in by itself once its auth.cfg holds the account's key.
 
-Every entry lasts **60 minutes** from when it last joined or was renewed, wherever from, whether or not any socket stays open. A renewal adds 30 minutes, up to 90 from now. An entry also ends when its account is deleted.
+Every entry lasts **60 minutes** (the master's `masterqueuetime`) from when it last joined or was renewed, wherever from, whether or not any socket stays open. A renewal adds 30 minutes, up to 90 from now. An entry also ends when its account is deleted.
 
 #### GET /api/v1/queue
 
@@ -1030,7 +1044,7 @@ These are below `/api/v1/signin`, so they take a [remembered sign-in](#remembere
 | Route | Does |
 |---|---|
 | `GET /api/v1/signin/account` | `{"handle", "flags", "email", "steamid", "discord", "displayname"}`, and `newemail` while a change waits |
-| `PATCH /api/v1/signin/account` | `{"displayname": "<name>"}` sets the display name, once an hour (429 sooner). `""` clears it |
+| `PATCH /api/v1/signin/account` | `{"displayname": "<name>"}` sets the display name, once an hour (429 sooner), or as often as the master's `accountdisplaywait` allows. `""` clears it |
 | `POST /api/v1/signin/account/email` | `{"email": "<address>"}` answers 202 whether or not `<address>` already has an account: when free, it mails `<address>` a link to `/account/email#<token>`; when already taken, it notifies `<address>` privately instead; either way, the old address is told with a link to `/account/email-cancel#<token>` that stops it |
 | `DELETE /api/v1/signin/account` | `{"confirm": "<handle>"}` deletes the account and drops its pending links and server-account invitations (204). Its handle is then free to register again. Accounts at moderator and above are removed by an administrator instead (403) |
 
@@ -1084,7 +1098,7 @@ The master has no console, so its administrators manage it here, signed in with 
 | `PATCH /api/v1/signin/admin/shield/modulators/<id>` | Any of `name`, `link`, `body`, `enabled` and `events` |
 | `DELETE /api/v1/signin/admin/shield/modulators/<id>` | Removes one |
 | `POST /api/v1/signin/admin/shield/test` | `{"body": "..."}` runs a body on every listed server without acting on what it says: `{"tested", "results": [{"host", "port", "desc", "map", "action", "text"}]}`, with `duration` in seconds when the body gave one. With `"events": [...]` it runs the body on the Peer events kept of those kinds instead, oldest first, with buckets of its own: `{"tested", "results": [{"id", "kind", "ip", "time", "action", "text"}]}`, with `duration` (grown for the address's offences, with `offences` the count), `range` for a /24 or /16 and `held` (why the master wouldn't act, if it wouldn't) for a ban, block or reap. `action` is `ban`, `flag` or `bad` for a result that's neither, and on Peer events `block` too. Below the master's `masteriplock`, `shieldplayer <index> ip` gives an empty string on listed servers, so a test can't read players' addresses. A body that runs more than 800000 steps on a server, or 20000 on a Peer event, gets 400 naming it |
-| `GET /api/v1/signin/admin/shield/events` | The last 2048 Peer events, newest first: `{"events": [{"id", "kind", "ip", "time", "listed"}], "last"}`, each with `port`, `status`, `what`, `path`, `name`, `detail` and `target` when it has them (see Peer events below). `?since=<id>` gives only those after it, `?kind=` one kind, `?ip=` one address and `?limit=` how many (100 by default). They are kept in memory only, at most `shieldeventrate` a second from one address so one can't push the rest out, and the master notes none while `shieldevents` is 0 |
+| `GET /api/v1/signin/admin/shield/events` | The Peer events kept, newest first, the last 2048 unless the master's `mastershieldeventkeep` says otherwise: `{"events": [{"id", "kind", "ip", "time", "listed"}], "last"}`, each with `port`, `status`, `what`, `path`, `name`, `detail` and `target` when it has them (see Peer events below). `?since=<id>` gives only those after it, `?kind=` one kind, `?ip=` one address and `?limit=` how many (100 by default). They are kept in memory only, at most `shieldeventrate` a second from one address so one can't push the rest out, and the master notes none while `shieldevents` is 0 |
 | `POST /api/v1/signin/admin/shield/decoys` | `{"path": "/.env", "detail": "env file"}` makes a path a decoy, or gives one its detail anew (201, with the decoys as `GET` has them). The path starts with `/`, is up to 120 characters without `:`, `*`, `?`, `#` or spaces, isn't a route and isn't under `/api` or `/relay`; there can be 64 |
 | `DELETE /api/v1/signin/admin/shield/decoys?path=/.env` | Takes a decoy away (204), leaving a path with no route |
 | `GET /api/v1/signin/admin/shield/peers` | The addresses whose buckets or flood aren't empty, or that have offences: `{"peers": [{"ip", "offences", "entries": [{"id", "type"}]}], "ranges": [{"address", "bits", "offences", "lastaction"}]}`, with `lastaction`, `lastseen`, `flood`, `buckets` (`[{"name", "level"}]`, those not empty) and each entry's `left` when there are any. `?sort=recent` (the default) or `offences`, `?limit=` (100 by default) |
@@ -1228,6 +1242,19 @@ The game-specific mutators mean something different in each mode:
 | Defend and Control | Quick | King | |
 | Bomber Ball | Hold | Basket | Assault |
 | Speedrun | Lapped | Endurance | Gauntlet |
+
+### AI skills
+
+The `aiskill` of a match, which each bot and enemy picks its own skill by.
+
+| `aiskill` | Name | Usual range of skill |
+|---|---|---|
+| 0 | Dummy | 1 to 35 |
+| 1 | Rookie | 35 to 55 |
+| 2 | Regular | 55 to 75 |
+| 3 | Veteran | 75 to 90 |
+| 4 | Elite | 90 to 100 |
+| 5 | Aimbot | 101 |
 
 ### Weapons
 

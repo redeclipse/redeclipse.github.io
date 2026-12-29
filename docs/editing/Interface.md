@@ -75,7 +75,7 @@ Right side, the panel buttons, each showing its Tool panel in its [dock](#tool-p
 
 ## View toggles
 
-The five buttons under the selection box switch view modes; each is lit while its mode is on. Hover one for its key.
+The five icon buttons at the bottom left, beside the axis view or above it when there is little room, switch view modes; each is lit while its mode is on. Hover one for its name and key. In order, across and then down:
 
 - **Outline**: click for the Outline mode popup. `F9` cycles the mode without it.
   - Mode: **None**, **Wireframe** (draw geometry as edges, [`wireframe`](../variables/Editing#edit-view)) or **Outline** (draw the edges over the textures, [`outline`](../variables/Editing#edit-view)).
@@ -91,10 +91,31 @@ The five buttons under the selection box switch view modes; each is lit while it
 ## Selection and status
 
 - **Selection** box, bottom left, beside the left dock when one is open: the **Grid** size (`G` + wheel, with its size in metres), the selected **Side** as the axis it faces (such as `+Z (top)`), the selection's **Size** in grid cubes and its **Position**. Under **Material volumes** it lists those in the selection, or None, scrolling when there are more than fit; hover one and click its cross to remove it. The box keeps one size whatever it shows.
-- Left of it, the axis view, as tall as the selection box: the X (red), Y (green) and Z (blue) axes as the camera sees them. When there is little room between the docks, it moves above the selection box and the view toggles wrap into rows.
+- When there is too little room between the docks, the selection box hides and the rest stack in one column, to leave the map in view.
+- Left of it, the [minimap](#minimap).
+- Above the minimap, the axis view: the X (red), Y (green) and Z (blue) axes as the camera sees them. It takes the minimap's place when that is turned off.
 - Next to the cursor: while pushing cubes or faces, the count of cubes changed.
 - Info bar, bottom right: what an action just did, such as "Undo map edit". How long it stays and whether it chimes are in [Editor settings](#editor-settings).
 - Status line, along the bottom, each value named: **Camera** position, **Yaw** and **Pitch**; **Entities** (and how many are selected) and **Waypoints**; map **Triangles** and **Vertices**, each with how much is drawn; **Extra vertices**; **Particles**; and on the right **FPS** and the **Slowest frame**. **Show extended render status** adds octree nodes, vertex arrays, draw calls and occlusion queries.
+
+## Minimap
+
+The whole map from above, always with +Y up, which puts +X to the left. It marks:
+
+- The camera: a white arrow, with a cone for what it sees.
+- The selected cubes: a blue outline to scale.
+- Selected entities: icons, with lines to the entities they link to. When more than 32 are selected ([`editminimapicons`](../variables/Editing#edit-view)) they are dots instead.
+- Hovered entities in yellow, and all others as small grey dots.
+- Other players editing: arrows in their colours.
+
+Use it with the mouse:
+
+- Click or drag to move the camera there, keeping its height and direction. This never changes the selection.
+- Scroll to zoom in. It then follows the camera, and arrows at the edge point to what is selected out of view. It goes back to the whole map when another map loads.
+- Hover a mark for the entity's type and number.
+- The button in its corner, shown while the cursor is on the minimap, redraws the picture. It lights up when the map has changed since the last time. **Minimap redraw delay** in [Editor settings](#editor-settings) does this by itself after each change.
+
+Turn it off with **Editor minimap** in [Editor settings](#editor-settings). The picture's height, colour and edges are in [Map settings](Map#minimap).
 
 ## Action search
 
@@ -157,6 +178,8 @@ Open it with the toolbar's Editor settings button, or the Tools menu.
 - **Edit info length**: how long the info bar stays.
 - **Menu bar delay**: how long the cursor rests on the top edge before the menu bar shows, 0.3 seconds by default.
 - **Menu bar slide**: how long the menu bar takes to slide in and out, 0.15 seconds by default; 0 shows it at once.
+- **Editor minimap**: show the [minimap](#minimap) ([`editminimap`](../variables/Editing#edit-view)).
+- **Minimap redraw delay**: how long after the last change the minimap's picture is drawn again; Off by default, leaving it to its button ([`editminimapredraw`](../variables/Editing#edit-view)).
 - **Edit info notification sound**: chime when the info bar shows.
 - **Show extended render status**: more renderer counts in the status line.
 

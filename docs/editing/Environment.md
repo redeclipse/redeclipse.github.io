@@ -21,7 +21,9 @@ Settings correspond to variables under [World settings](../variables/Editing#wor
 
 - **Skybox texture**: pick a skybox cubemap from the browser.
 - **Blend**: skybox opacity.
-- **Overbright**: brightness multiplier.
+- **Overbright**: brightness multiplier for the bright parts of the skybox (`skyoverbright`).
+- **Overbright min.**: brightness of the parts darker than the threshold (`skyoverbrightmin`).
+- **Overbright threshold**: how bright a part must be before it is brightened towards **Overbright** (`skyoverbrightthreshold`).
 - **Yaw**, **Pitch**, **Roll**: static rotation in degrees.
 - **Spin yaw**, **Spin pitch**, **Spin roll**: continuous rotation speed.
 - **Colour**: skybox colour multiplier.
@@ -72,7 +74,7 @@ Two cylindrical cloud rings around the horizon (**Layer 1** uses `cloudcylinder*
 
 ### Cloud cylinder 1
 
-Same controls as [Cloud layer 1](#cloud-layer-1) (without **Yaw**), plus:
+Same controls as [Cloud layer 1](#cloud-layer-1), plus:
 
 - **Repeats**: number of texture repeats around the ring.
 - **Distance**: ring distance (0 to 1).
@@ -118,6 +120,7 @@ Controls the sun disk drawn by the atmosphere (disabled when **Enable** is off):
 
 - **Cap**: close the top of the fog dome.
 - **Block clouds**: hide clouds behind the fog dome.
+- **Square opacity**: square the opacity, so the dome thins out faster where it is not fully opaque (`fogdomesquare`).
 - **Height**: dome height (-1 to 1).
 - **Min opacity**, **Max opacity**: minimum and maximum fog dome opacity.
 - **Cut-off**: horizon cut-off.
@@ -135,7 +138,20 @@ Controls the sun disk drawn by the atmosphere (disabled when **Enable** is off):
 ### Ambient
 
 - **Skylight**: sky lighting colour for global illumination and ambient shading.
+- **Skylight scale**: brightness of the skylight colour (`skylightscale`).
 - **Ambient**: base ambient light colour.
+- **Ambient scale**: brightness of the ambient colour (`ambientscale`).
+
+### Shadows
+
+- **Near distance**, **Far distance**: distances from the camera between which the sun casts shadows (`csmnearplane`, `csmfarplane`). A higher far distance reaches further but makes shadows coarser.
+- **Colour strength**: how strongly transparent geometry colours the shadows it casts (`alphashadowscale`).
+- **Coloured**: which lights cast coloured shadows through transparent geometry: **Off**, **Sun** (and lights set to cast them) or **All lights** (`alphashadow`, shared across map variants).
+
+### Volumetric lights
+
+- **Colour**: tint of volumetric lights (`volcolour`).
+- **Scale**: brightness of volumetric lights, `0` for none (`volscale`).
 
 ### HDR
 
@@ -155,6 +171,7 @@ Controls the sun disk drawn by the atmosphere (disabled when **Enable** is off):
 - **Scale**: overall GI bounce brightness multiplier.
 - **Skylight**: skylight illumination strength inside GI.
 - **Distance**: bounce distance.
+- **Near range**, **Far range**: distances from the camera between which global illumination is worked out (`rhnearplane`, `rhfarplane`). A higher far range reaches further but makes it coarser.
 
 ### Ambient occlusion
 
@@ -188,6 +205,13 @@ Controls the sun disk drawn by the atmosphere (disabled when **Enable** is off):
 - **Speed**: wind strength.
 - **Direction (yaw)**: wind direction in degrees.
 - **Anim. cutoff bias**: distance bias for stopping wind animation (shared across map variants).
+
+### Emitters and movement
+
+- **Impulse decay**: how many times its length an impulse of wind, such as an explosion's, takes to die away (`windimpulsedecay`).
+- **Movement stir**: how much moving players and objects stir the wind (`winddynentscale`).
+- **Emitter falloff**: how quickly a wind emitter's wind weakens with distance (`windattenscale`).
+- **Max. speed**: the fastest a wind emitter or moving object can blow (`windspeedmax`).
 
 ## Grass
 

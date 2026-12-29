@@ -88,11 +88,15 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `lerpsubdiv` | number of sampling points for linear interpolation,<br>as a power of two | `value` |
 | `lerpsubdivsize` | minimum grid power the linear interpolation will divide | `value` |
 | `maxmerge` | maximum gridpower the remipper can use to simplify geometry | `value` |
+| `minface` | smallest cube, as a grid power, whose faces are cut away where other cubes cover them, 0 = none are | `value` |
+| `farplanescale` | how far can be seen, as a multiple of the size of the map | `value` |
 | `entitysurf` | toggles movement of camera with movement of selected entities | `boolean` |
 | `selectionsurf` | toggles movement of camera with the movement of selection face | `boolean` |
 | `allfaces` | toggles texturing of all six faces of geometry cubes (1)<br>or just the selected face (0) | `boolean` |
 | `gridpower` | sets the cube size (in powers of 2) of the cursor | `value` |
 | `minimapheight` | sets the height (in power 0 cubes) of the minimap above<br>the bottom of the map | `value` |
+| `minimapcolour` | sets the colour of the empty parts of the minimap | `colour` |
+| `minimapclip` | leaves out edges of the map that are solid or filled with clip material | `boolean` |
 | `remip` | recalculate the geometry of the map to reduce amount of<br>level geometry | - |
 | `recalc` | recalculate prerendered level assets, such as the minimap and environment maps | - |
 | `undo` | undoes the last edit command; may require having operated<br>object in the current field of view<br>Return values:<br>1 = world edit<br>2 = entity edit | - |
@@ -158,6 +162,11 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `newmap` | create new map with the specified gridpower and name | `size, name` |
 | `routenames` | sets the routenames for speedrun mode (list of names) | `text` |
 | `routecolours` | sets the routecolours for speedrun mode (list of hexcolours) | `text` |
+| `mapvarapplytime` | how often other players' changes to map variables that take work to apply are applied while editing | `milliseconds` |
+| `triggerduration` | how long a trigger, and whatever it sets off, takes to run on this map | `milliseconds` |
+| `triggerwait` | how long before a trigger, teleport or pusher can be used again on this map | `milliseconds` |
+| `triggerresetscale` | how many times triggerduration before a trigger resets itself on this map | `value` |
+| `pusherduration` | how long a push lasts on this map, during which the next pusher in a chain takes over and bots don't jump | `milliseconds` |
 
 ## Visual settings
 
@@ -178,6 +187,10 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | :--- | :--- | :--- |
 | `envlayer[alt]` | sets the level's env layer to the specified file | `path` |
 | `skycolour[alt]` | changes the colour of the skybox | `hexcolour` |
+| `skytexture[alt]` | draws the sky texture on geometry instead of leaving it transparent | `boolean` |
+| `skyshadow[alt]` | toggles whether sky-textured geometry casts shadows | `boolean` |
+| `skyoverbrightmin[alt]` | brightness of the parts of the skybox darker than skyoverbrightthreshold | `value` |
+| `skyoverbrightthreshold[alt]` | how bright a part of the skybox must be, 0 to 1, before it is brightened towards skyoverbright | `value` |
 | `skybox[alt]` | loads a set of 6 images into the level's skybox associated by name from the specified basepath;<br>e.g. "skyboxes/gradient" will load gradient_{up,dn,lf,rt,bk,ft}.{png,jpg} | `basepath` |
 | `cloudbox[alt]` | loads a set of 6 images into the level's cloudbox associated<br>by name from the specified basepath;<br>e.g. "skyboxes/gradient"<br>will load gradient_{up,dn,lf,rt,bk,ft}.{png,jpg} | `path` |
 | `cloudlayer[alt]` | sets the level's cloud layer to the specified file | `path` |
@@ -203,6 +216,7 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `fogdomeheight[alt]` | sets the height to which the fogdome is centered | `value` |
 | `fogdomemax[alt]` | sets the maximum opacity of the fogdome | `value` |
 | `fogdomemin[alt]` | sets the minimum opacity of the fogdome | `value` |
+| `fogdomesquare[alt]` | squares the opacity of the fogdome, so it thins out faster where it is not fully opaque | `boolean` |
 | `yawsky[alt]` | set yaw angle (horizontal orientation) of the skybox | `angle` |
 | `pitchsky[alt]` | set pitch angle (y axis orientation) of the skybox | `angle` |
 | `rollsky[alt]` | set yaw angle (x axis orientation) of the skybox | `angle` |
@@ -211,6 +225,8 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `pitchclouds[alt]` | set pitch angle (y axis orientation) of the cloudbox layer | `angle` |
 | `rollclouds[alt]` | set yaw angle (x axis orientation) of the cloudbox layer | `angle` |
 | `yawenvlayer[alt]` | set yaw angle (horizontal orientation) of the env layer | `angle` |
+| `yawcloudcylinderlayer[alt]` | set yaw angle (horizontal orientation) of the first cloud cylinder | `angle` |
+| `yawenvcylinderlayer[alt]` | set yaw angle (horizontal orientation) of the second cloud cylinder | `angle` |
 | `envlayerblend[alt]` | sets the opacity of the env layer | `value` |
 | `envlayercolour[alt]` | sets the colour of the env layer | `colour` |
 | `spinsky[alt]` | sets the z axis rotation speed of the skybox, in degrees per second | `value` |
@@ -222,8 +238,17 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `spincloudsroll[alt]` | sets the x axis rotation speed of the cloudbox, in degrees per second | `value` |
 | `spinenvlayer[alt]` | sets the rotation speed of the env layer, in degrees per second | `value` |
 | `ambientscale[alt]` | sets the brightness factor for the ambient colour | `value` |
+| `skylightscale[alt]` | sets the brightness factor for the skylight colour | `value` |
+| `csmnearplane[alt]` | distance from the camera at which the sun starts casting shadows | `distance` |
+| `csmfarplane[alt]` | distance from the camera up to which the sun casts shadows; higher reaches further but makes shadows coarser | `distance` |
+| `alphashadow` | which lights cast coloured shadows through transparent geometry:<br>0 = none<br>1 = the sun, and lights set to cast them<br>2 = all lights | `value` |
+| `alphashadowscale[alt]` | how strongly transparent geometry colours the shadows it casts | `value` |
+| `volcolour[alt]` | sets the colour of volumetric lights | `colour` |
+| `volscale[alt]` | sets the brightness of volumetric lights, 0 = none | `value` |
 | `gidist[alt]` | sets the global illumination distance for the map | `value` |
 | `giscale[alt]` | sets the global illumination scale for the map | `value` |
+| `rhnearplane[alt]` | distance from the camera at which global illumination starts | `distance` |
+| `rhfarplane[alt]` | distance from the camera up to which global illumination is worked out; higher reaches further but makes it coarser | `distance` |
 | `aodark[alt]` | sets the darkness of ambient obscurance (corner darkening)<br>for the map | `value` |
 | `aomin[alt]` | sets the floor for ambient obscurance darkness (1 = no AO) | `value` |
 | `aoradius[alt]` | sets the radius for ambient obscurance disk area | `value` |
@@ -253,6 +278,10 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `windyaw[alt]` | sets yaw angle (horizontal orientation) of the global wind | `angle` |
 | `windspeed[alt]` | sets the strength of the global wind | `value` |
 | `windinterval[alt]` | sets the period interval of the global wind | `milliseconds` |
+| `windimpulsedecay[alt]` | how many times its length an impulse of wind, such as an explosion's, takes to die away | `value` |
+| `winddynentscale[alt]` | how much moving players and objects stir the wind | `value` |
+| `windattenscale[alt]` | how quickly a wind emitter's wind weakens with distance | `value` |
+| `windspeedmax[alt]` | the fastest a wind emitter or moving object can blow | `value` |
 | `windanimdistbias` | adds to windanimdist on this map, so wind animations are drawn further away | `value` |
 
 ## Edit view
@@ -266,6 +295,23 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `outlinecolour` | colour to render the geometry outline with | `colour` |
 | `changeoutline` | changes the outline colour by moving through the<br>outlinecolours list 'index' number of times:<br>Entries:<br>255 255 255 white<br>000 000 000 black<br>000 127 255 teal<br>255 080 080 salmon<br>255 000 255 magenta<br>080 255 080 green<br>255 255 080 yellow<br>off | `index` |
 | `blankgeom` | renders geometry with the average colour of each texture instead of the texture itself if enabled | `boolean` |
+| `editminimap` | while editing, show an overview of the map below the axis view, marking the camera, the selection, entities and other players editing | `boolean` |
+| `editminimappointed` | read-only number of the entity whose mark the cursor is on in the editor's minimap, -1 = none | `value` |
+| `minimapstale` | read-only, whether the map has been edited since the minimap was last drawn | `boolean` |
+| `editminimapredraw` | how long after the last change to the map the editor's minimap is drawn again, 0 = only when asked to | `milliseconds` |
+| `editminimapicons` | how many selected entities can show as icons on the editor's minimap, any more than this are all dots | `count` |
+| `editminimapzoommax` | how far the wheel zooms the editor's minimap in | `value` |
+| `editminimapzoomstep` | how much each turn of the wheel zooms the editor's minimap | `value` |
+| `editminimapdotsize` | size of the dots entities show as on the editor's minimap, as a share of its width | `value` |
+| `editminimapiconsize` | size of selected entities' icons on the editor's minimap, as a share of its width | `value` |
+| `editminimapmarkersize` | size of the arrows for the camera and other players on the editor's minimap, as a share of its width | `value` |
+| `editminimapconesize` | length of the cone showing what the camera sees on the editor's minimap, as a share of its width, 0 = none | `value` |
+| `editminimapentcolour` | colour of entities that aren't selected on the editor's minimap | `colour` |
+| `editminimapselcolour` | colour of selected entities and their links on the editor's minimap | `colour` |
+| `editminimaphovercolour` | colour of hovered entities on the editor's minimap | `colour` |
+| `editminimapcubecolour` | colour of the outline around the selected cubes on the editor's minimap | `colour` |
+| `editminimapcameracolour` | colour of the camera on the editor's minimap | `colour` |
+| `redrawminimap` | draws the minimap again without a loading screen | - |
 | `crosshairdistance` | shows distance to geometry at cursor (in metres) if enabled | `boolean` |
 | `crosshairdistancex` | x offset for crosshair distance readout | `value` |
 | `crosshairdistancey` | y offset for crosshair distance readout | `value` |
@@ -369,13 +415,25 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `hurtcorrodedamage` | hurt's corrode residual (when enabled) damages players this much<br>(note that player HP is out of 1000) | `value` |
 | `hurtcorrodedelay` | hurt's corrode residual (when enabled) damages players this often<br>(in milliseconds) | `value` |
 | `hurtcorrodetime` | hurt's corrode residual (when enabled) lasts this long<br>(in milliseconds) | `value` |
+| `waterfaces[alt]` | sides drawn of water volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `water2faces[alt]` | sides drawn of water2 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `water3faces[alt]` | sides drawn of water3 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `water4faces[alt]` | sides drawn of water4 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `lavafaces[alt]` | sides drawn of lava volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `lava2faces[alt]` | sides drawn of lava2 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `lava3faces[alt]` | sides drawn of lava3 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `lava4faces[alt]` | sides drawn of lava4 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 32 = top | `value` |
+| `glassfaces[alt]` | sides drawn of glass volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 16 = bottom, 32 = top | `value` |
+| `glass2faces[alt]` | sides drawn of glass2 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 16 = bottom, 32 = top | `value` |
+| `glass3faces[alt]` | sides drawn of glass3 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 16 = bottom, 32 = top | `value` |
+| `glass4faces[alt]` | sides drawn of glass4 volumes, added together:<br>1 = -x, 2 = +x, 4 = -y, 8 = +y, 16 = bottom, 32 = top | `value` |
 
 ## Map obituaries
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
 | `obitdeath` | determines death message caused by deathmat<br>(map setting) | `string` |
-| `obitfall` | one of the unused obits<br>(should not see in normal gameplay) | `string` |
+| `obitfall` | determines death message caused by falling out of the map,<br>or by a lost bot giving up (map setting) | `string` |
 | `obithurt` | determines death message caused by entering<br>hurt material (map setting) | `string` |
 | `obitlava` | determines death message caused by entering<br>lava1 (map setting) | `string` |
 | `obitlava2` | determines death message caused by entering<br>lava2 (map setting) | `string` |
@@ -385,6 +443,9 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `obitwater2` | determines death message caused by entering<br>deathmat water2 (map setting) | `string` |
 | `obitwater3` | determines death message caused by entering<br>deathmat water3 (map setting) | `string` |
 | `obitwater4` | determines death message caused by entering<br>deathmat water4 (map setting) | `string` |
+| `obitcheckpoint` | determines death message caused by reaching a<br>checkpoint out of turn (map setting) | `string` |
+| `obittouch` | determines death message caused by touching a<br>model set to kill (map setting) | `string` |
+| `obitcrush` | determines death message caused by being crushed<br>by a moving object (map setting) | `string` |
 
 ## Map values
 

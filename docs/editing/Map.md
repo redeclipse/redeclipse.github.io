@@ -27,7 +27,26 @@ Below the map preview thumbnail:
 ## Gameplay
 
 - **Number of players**: recommended player count (`numplayers`).
+- **Maximum players**: most players the map is meant for, `0` for three times the number of players ([`maxplayers`](../variables/Gameplay)).
 - **Team auto-swap**: swap teams at half time — **Don't swap** (`0`), **Swap on CTF/DAC/BB** (`1`, affinity modes) or **Swap on all team modes** (`2`, modes with team spawns; `3` forces swapping in the console) (`mapbalance`).
+- **Route names**, **Route colours**: a name and a hex colour for each speedrun route, in order ([`routenames`, `routecolours`](../variables/Editing#map-settings)).
+
+## Obituaries
+
+Death messages, each empty for the usual one. Those of materials are in [Material volumes](Materials), and all of them are under [Map obituaries](../variables/Editing#map-obituaries).
+
+- **Fell or lost**: falling out of the map, or a lost bot giving up (`obitfall`).
+- **Wrong checkpoint**: reaching a checkpoint out of turn (`obitcheckpoint`).
+- **Deadly object**: touching a model set to kill (`obittouch`).
+- **Crushed**: being crushed by a moving object (`obitcrush`).
+
+## Minimap
+
+Click **Redraw minimap** to see changes to these.
+
+- **Height**: height the minimap is seen from, hiding what is above it, `0` for above everything (`minimapheight`).
+- **Colour**: colour of the empty parts of the minimap (`minimapcolour`).
+- **Leave out clipped edges**: leave out edges of the map that are solid or filled with clip material (`minimapclip`).
 
 ## Map variant
 
@@ -41,10 +60,11 @@ Many environment, material and deathplane variables have a matching `alt` varian
 
 ## Advanced
 
-Expand **Advanced** for:
+Expand **Advanced** for these. Changes to **Normal smoothing**, **Environment maps**, **Max. grid merge size** and **Min. face clip size** show once the map is recalculated (`F8`, legacy `F4`):
 
 - **Normal smoothing**: **Angle** (`lerpangle`), **Subdivision** (`lerpsubdiv`) and **Min. grid** (`lerpsubdivsize`).
-- **Other**: **Water LOD** (`waterlod`), **Max. grid merge size** (`maxmerge`), **Sky texture on geometry** (**Transparent** or **Sky**, `skytexture`) and **Sky-textured geometry shadow** (`skyshadow`).
+- **Environment maps**: **Radius** of `envmap` entities that don't set their own (`envmapradius`) and **Shape** of the area each covers, **Sphere** or **Box** (`envmapbb`).
+- **Other**: **Water LOD** (`waterlod`), **Max. grid merge size** (`maxmerge`), **Min. face clip size** (smallest cube whose faces are cut away where other cubes cover them, `minface`), **View distance scale** (how far can be seen as a multiple of the size of the map, `farplanescale`), **Sky texture on geometry** (**Transparent** or **Sky**, `skytexture`) and **Sky-textured geometry shadow** (`skyshadow`), the last two with an **(Alternate)** control for that map variant.
 
 ## Map actions
 

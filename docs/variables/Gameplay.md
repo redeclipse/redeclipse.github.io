@@ -40,6 +40,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `itemspawntime` | time in milliseconds before items (re)spawn | `milliseconds` |
 | `itemspawndelay` | time in milliseconds after map start items first spawn | `milliseconds` |
 | `itemspawnstyle` | determines the timing of item spawning at map start;<br>0 = all at once, 1 = staggered, 2 = random, 3 = randomise between both | `value` |
+| `matchtimelimit` | time in minutes before this match ends, back to -1 when the map changes;<br>0 = off, -1 = the time limit of the mode | `time` |
 | `timelimit` | time in minutes before round ends, for modes without an explicit timelimit;<br>0 = off | `time` |
 | `timelimitbomber` | time in minutes before a bomber-ball match ends;<br>0 = off | `time` |
 | `timelimitbomberhold` | time in minutes before a hold bomber-ball match ends;<br>0 = off | `time` |
@@ -91,22 +92,18 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `mutslockfilter` | determines the mutators which are allowed to be used as dictated by modelock,<br>convenient to set using a sum of $G_M_* vars | - |
 | `gamespeed` | percentage of default gameplay speed | `value` |
 | `gamepaused` | pauses the game, automatically unset by server | `value` |
-| `botskillmin` | minimum randomly assigned AI skill level | `value` |
-| `botskillmax` | maximum randomly assigned AI skill level | `value` |
-| `coopskillmin` | minimum randomly assigned AI skill level in coop | `value` |
-| `coopskillmax` | maximum randomly assigned AI skill level in coop | `value` |
-| `enemyskillmin` | minimum randomly assigned skill level for neutral actors in onslaught | `value` |
-| `enemyskillmax` | maximum randomly assigned skill level for neutral actors in onslaught | `value` |
+| `aiskill` | how capable bots and enemies are, each picking its skill from the range its aiskill variables give the tier, but always 101 for aimbot;<br>0 = dummy, 1 = rookie, 2 = regular, 3 = veteran, 4 = elite, 5 = aimbot | `value` |
+| `aibots` | whether ordinary bots play, not counting enemies and janitors, ignored in co-op;<br>0 = no bots, 1 = as many as botlimit, botbalance and botoffset say | `value` |
 | `botlimit` | maximum number of bots allowed, regardless of any other variable/setting | `value` |
 | `botbalance` | determines bot balancing method;<br>-1 = always use numplayers, 0 = don't balance, 1 or more = fill to at least this many players | `value` |
 
-`<actor>` is one of: `player`, `bot`, `turret`, `grunt`, `drone`, `roller`, `hazard`, `janitor`.
+`<actor>` is one of: `player`, `bot`, `turret`, `grunt`, `drone`, `roller`, `dancer`, `hazard`, `janitor`.
 
-`<ai>` is one of the actors the AI controls: `bot`, `turret`, `grunt`, `drone`, `roller`, `hazard`, `janitor`.
+`<ai>` is one of the actors the AI controls: `bot`, `turret`, `grunt`, `drone`, `roller`, `dancer`, `hazard`, `janitor`.
 
 | Variable / Command | Description | Arguments / Fields |
 | :--- | :--- | :--- |
-| `<actor>abilities` | allowed actions for `<actor>s`. | `move jump crouch melee primary secondary pushable affinity regen kamikaze living damage ammo float` |
+| `<actor>abilities` | allowed actions for `<actor>s`. | `move jump crouch melee primary secondary pushable affinity regen kamikaze living damage ammo float dropkick` |
 | `<actor>collide` | determines which targets can be attacked | `players bots enemies` |
 | `<actor>teamdamage` | determines which targets can take team damage; shots pass through the others, except to put out a residual effect the shot extinguishes (see residualundo) | `players bots enemies ghosts` |
 | `<actor>health` | spawn health | `value` |
@@ -123,9 +120,17 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<actor>weightextra` | weight added in single weapon modes | `value` |
 | `<actor>buoyancyextra` | buoyancy added in single weapon modes | `value` |
 | `<actor>speedprize` | movement speed multiplier while carrying a prize | `value` |
+| `<actor>walkscale` | multiplier of movement speed while walking rather than running | `value` |
 | `<actor>sprinttime` | time spent running before the actor starts sprinting | `milliseconds` |
 | `<actor>airtolerance` | time after leaving the ground that the actor is still treated as on the floor | `milliseconds` |
 | `<actor>liquidboost` | upward velocity given when surfacing from liquid | `value` |
+| `<actor>dropkickdelay` | least time a dropkicking actor stays on its feet between dropkicks | `milliseconds` |
+| `<actor>dropkickfloor` | time an actor lies on the floor after a dropkick before it gets up, longer if there is no room | `milliseconds` |
+| `<actor>dropkicklift` | upward speed an actor leaves the ground with when it dropkicks | `value` |
+| `<actor>dropkickrange` | distance within which an actor dropkicks its target | `value` |
+| `<actor>dropkickrise` | time an actor takes to get up after a dropkick | `milliseconds` |
+| `<actor>dropkickspeed` | forward speed an actor leaves the ground with when it dropkicks | `value` |
+| `<actor>dropkickwindup` | time between an actor starting a dropkick and leaving the ground, during which it runs on and turns to its target | `milliseconds` |
 | `<actor>evadedelay` | time an actor waits after evading before it can evade again when hit, 0 = never evade | `milliseconds` |
 | `<actor>evadespeed` | speed of the sideways burst an actor makes when it evades | `value` |
 | `<actor>lockdelay` | time an actor warns its target with a beam and a rising tone before it opens fire, 0 = fire without warning | `milliseconds` |
@@ -137,6 +142,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<actor>fuseflashtime` | how long each flash of an armed kamikaze actor lasts | `milliseconds` |
 | `<actor>fusepulsefast` | time between an armed kamikaze actor's flashes and beeps as its fuse runs out | `milliseconds` |
 | `<actor>fusepulseslow` | time between an armed kamikaze actor's flashes and beeps when its fuse starts | `milliseconds` |
+| `<actor>hitpush` | multiplier of how hard the shots and kicks of an actor push others | `value` |
 | `<actor>hurtstop` | time an AI actor stops moving after being hurt, 0 = never | `milliseconds` |
 | `<actor>maxcarry` | maximum number of weapons carried | `value` |
 | `<actor>weapondeploy` | weapon selected on spawn and used by AI when deploying, -1 = none | `value` |
@@ -224,6 +230,18 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aiseeslow` | how far behind an enemy's real movement a skill 0 AI sees it | `milliseconds` |
 | `<ai>aisightmax` | how far a skill 100 AI can see, never beyond the fog | `distance` |
 | `<ai>aisightmin` | how far a skill 0 AI can see, never beyond the fog | `distance` |
+| `<ai>aiskilldummymax` | highest skill an AI gets when aiskill is dummy, before aiskillscale | `value` |
+| `<ai>aiskilldummymin` | lowest skill an AI gets when aiskill is dummy, before aiskillscale | `value` |
+| `<ai>aiskillrookiemax` | highest skill an AI gets when aiskill is rookie, before aiskillscale | `value` |
+| `<ai>aiskillrookiemin` | lowest skill an AI gets when aiskill is rookie, before aiskillscale | `value` |
+| `<ai>aiskillregularmax` | highest skill an AI gets when aiskill is regular, before aiskillscale | `value` |
+| `<ai>aiskillregularmin` | lowest skill an AI gets when aiskill is regular, before aiskillscale | `value` |
+| `<ai>aiskillveteranmax` | highest skill an AI gets when aiskill is veteran, before aiskillscale | `value` |
+| `<ai>aiskillveteranmin` | lowest skill an AI gets when aiskill is veteran, before aiskillscale | `value` |
+| `<ai>aiskillelitemax` | highest skill an AI gets when aiskill is elite, before aiskillscale | `value` |
+| `<ai>aiskillelitemin` | lowest skill an AI gets when aiskill is elite, before aiskillscale | `value` |
+| `<ai>aiskillenemy` | multiplier of the AI's skill on top of aiskillscale when it is an enemy, or a bot in co-op | `value` |
+| `<ai>aiskillscale` | multiplier of the AI's skill, never above 100, and not used when aiskill is aimbot | `value` |
 | `<ai>aispawnlookfast` | how long a skill 100 AI looks around after spawning before it sets off | `milliseconds` |
 | `<ai>aispawnlookslow` | how long a skill 0 AI looks around after spawning before it sets off | `milliseconds` |
 | `<ai>aisteer` | how far along its route a walking AI steers towards, cutting corners where the way is clear, 0 = from waypoint to waypoint | `distance` |
@@ -233,6 +251,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `<ai>aisweepfast` | how far off a skill 100 AI's correction of its aim lands for each degree a second its target crosses its view, less the longer the target keeps its course, none at 101 | `degrees` |
 | `<ai>aisweepslow` | how far off a skill 0 AI's correction of its aim lands for each degree a second its target crosses its view, less the longer the target keeps its course | `degrees` |
 | `<ai>aitargetcarrier` | multiplier of how far away an AI treats an enemy carrying an objective | `value` |
+| `<ai>aitargetfloored` | scale for how far away an enemy lying on the floor after a dropkick seems when an AI picks a target, lower = preferred more | `scale` |
 | `<ai>aitargethurt` | multiplier of how far away an AI treats the enemy that last hurt it within aitargethurttime | `value` |
 | `<ai>aitargethurttime` | how long an AI remembers who last hurt it when choosing whom to fight | `milliseconds` |
 | `<ai>aitargetrevenge` | multiplier of how far away an AI treats an enemy dominating it | `value` |
@@ -280,6 +299,13 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `damagescale` | multiply all damage by this much | `value` |
 | `kickpushscale` | multiply kick pushes from weapons by this much | `value` |
 | `kickpushcrouch` | multiply kick pushes from weapons by this much when crouching | `value` |
+| `affinityfadetime` | how long a bomb or its goal, and the marker of a flag or bomb, takes to fade in once it's shown | `milliseconds` |
+| `affinityinterptime` | how long a flag or bomb takes to glide to where it was reset | `milliseconds` |
+| `entityspawntime` | how long an item takes to drop in when it spawns | `milliseconds` |
+| `entityspawnheight` | how far above its place an item starts when it spawns | `distance` |
+| `entityfadetime` | how long an item takes to shrink away once it's taken | `milliseconds` |
+| `playerpaintime` | how long an idle player shows the pain animation after being hurt | `milliseconds` |
+| `guardradius` | how much bigger players count as when projectiles and the crosshair are checked against them | `distance` |
 | `kickpushsway` | multiply kick push effect on hud gun sway by this much | `value` |
 | `kickpushzoom` | multiply kick pushes from weapons by this much when zoomed | `value` |
 | `lasthitdelay` | time in milliseconds before a hit no longer is counted as a last hit | `value` |
@@ -418,6 +444,73 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `aifleeradius` | live explosives with a smaller blast than this are not worth bots running from | `distance` |
 | `aitimeout` | how long a stuck bot, blocked or making no progress towards its next waypoint, waits before each harder step to get unstuck, from finding another way to, in the end, killing itself to respawn; each step waits this much longer than the last | `milliseconds` |
 | `aihunttime` | how long bots chase or escort in objective modes before re-evaluating | `milliseconds` |
+| `aistresspaintime` | how long being hit adds to a bot's stress | `milliseconds` |
+| `aistresspain` | how much stress being hit adds to a bot | `value` |
+| `aienemymemory` | how long a bot sticks with an enemy that has gone out of sight, before aienemymemoryskill | `milliseconds` |
+| `aienemymemoryskill` | how much longer than aienemymemory for each point of a bot's skill | `milliseconds` |
+| `aipursuememory` | how long a bot pursuing an enemy keeps after them once they're out of sight, before aipursuememoryskill | `milliseconds` |
+| `aipursuememoryskill` | how much longer than aipursuememory for each point of a bot's skill | `milliseconds` |
+| `aienemyswitch` | how long after choosing an enemy a bot still looks for a better one, for each point of skill short of 111 | `milliseconds` |
+| `aiitemgoalslow` | wait between a bot's goals to fetch an item at skill 0 | `milliseconds` |
+| `aiitemgoalfast` | wait between a bot's goals to fetch an item at skill 100 | `milliseconds` |
+| `ailookpaintime` | how recently a bot must be hit to look round for who did it | `milliseconds` |
+| `ailookshottime` | how recent an enemy's shot must be for a bot to turn towards it | `milliseconds` |
+| `aikickunskilled` | the share of the usual chance to kick an actor has at skill 0 | `value` |
+| `aithrowfighting` | how recently an enemy must be seen for a bot to count as fighting when it thinks of throwing a grenade or mine | `milliseconds` |
+| `aithrowmemory` | how long after losing sight of an enemy a bot still throws a grenade to where they were | `milliseconds` |
+| `aithrowpress` | how long a bot holds a throw before giving up | `milliseconds` |
+| `aitoolpress` | how long a bot holds the attack of a weapon used as a tool before giving up | `milliseconds` |
+| `aiwatercheck` | how often a burning bot looks for water | `milliseconds` |
+| `aibackupcheck` | how often a bot looks for team mates to back up, plus up to as long again | `milliseconds` |
+| `aibackupbusy` | how recently seeing an enemy keeps a bot from backing up others | `milliseconds` |
+| `aibackupmemory` | how recently a team mate must have fought to be backed up | `milliseconds` |
+| `aiidleturn` | how often a bot with nowhere to go turns | `milliseconds` |
+| `aiswitchdelay` | how long a bot waits to change to a better weapon at skill 0 | `milliseconds` |
+| `aiswitchdelayskill` | how much sooner than aiswitchdelay for each point of a bot's skill | `milliseconds` |
+| `aitopupchance` | percent chance a bot at skill 0 reloads after a fight, rising by half a percent for each point of skill | `value` |
+| `dropkickchancemin` | percent chance of dropkicking at each check at skill 0 | `value` |
+| `dropkickchancemax` | percent chance of dropkicking at each check at skill 100 | `value` |
+| `aigoalroutes` | how many of a bot's best goals it weighs by their routes | `value` |
+| `aigoalfails` | how many goals it can't find a way to a bot tries before it settles for what it has, so a pile of them can't stall a frame | `value` |
+| `ailostlooks` | how many of the closest waypoints a bot off the waypoints looks for | `value` |
+| `aithrowwait` | how long a bot keeps trying to get a planned grenade or mine into its hand and thrown before giving up | `milliseconds` |
+| `aicoverretry` | how long a bot that found no cover waits before looking again | `milliseconds` |
+| `aisteertime` | how long a bot keeps the point it steers for before checking the way again, while heading for the same waypoint | `milliseconds` |
+| `aisettletime` | how long an actor waits beside someone standing where it was headed before taking itself to have arrived | `milliseconds` |
+| `aiitemstart` | how long after play starts bots take every weapon to be waiting, as players know they all spawn then | `milliseconds` |
+| `aidashreach` | about how far a dash or a running jump carries an actor before it's running again, which is how far ahead it checks the floor before one | `distance` |
+| `ailandstep` | how far apart the spots are along a dash, step or shortcut that an actor checks the floor under | `distance` |
+| `ailanddrop` | the furthest drop onto safe floor an actor will dash, jump or step off | `distance` |
+| `aitoolcheck` | how often a bot looks for a purpose to use a weapon as a tool for | `milliseconds` |
+| `aitoolwait` | how long a bot keeps trying to bring a weapon as a tool to bear before giving up | `milliseconds` |
+| `aishovereach` | about how far a tool's push carries someone, which is how far a bot checks the floor behind them | `distance` |
+| `aidousewall` | how close a wall must be for a bot in the air to bounce a tool off it back at itself | `distance` |
+| `aiclosecheck` | how often a bot holding a weapon as a tool tries again to close in on an enemy past its reach | `milliseconds` |
+| `aiclearahead` | how many seconds of flight away a bot watches an incoming projectile it could clear | `seconds` |
+| `aistickysafe` | how many times the radius of its blast, or the shot's, a stuck explosive must be from the bot's side before the bot sets it off | `value` |
+| `aiwatertries` | how many of the nearest deep enough waypoints a burning bot weighs by their routes | `value` |
+| `aikicktime` | how long after hopping up an actor keeps trying to land the kick | `milliseconds` |
+| `aikickpress` | how long an actor holds jump for the hop before a kick if it doesn't leave the floor sooner | `milliseconds` |
+| `aiclimbup` | how far up an actor looks to climb a ladder | `degrees` |
+| `aiclimbhold` | how far up an actor looks to hold on to a ladder while climbing down or getting off, clear of level so an overshoot doesn't let go | `degrees` |
+| `aiclimbaim` | how far up an enemy must be for an actor on a ladder to aim at them | `degrees` |
+| `aidriftangle` | how far its keys may move an actor off its way before it checks the floor along where they take it | `degrees` |
+| `dropkickair` | least time a dropkick is in the air before it can come down | `milliseconds` |
+| `dropkickangle` | how far off its aim an enemy can be for an actor to dropkick, or for a dropkick to be coming their way | `degrees` |
+| `dropkickcheck` | how often an actor in reach thinks about dropkicking | `milliseconds` |
+| `dropkickmax` | a dropkick still in the air after this long is over | `milliseconds` |
+| `dropkickstuck` | an actor with no room to get up after a dropkick for this long is lost | `milliseconds` |
+| `dropkickturn` | degrees a second an actor turns while it winds up a dropkick | `value` |
+| `aisightfloor` | least distance fog can cut a bot's sight to | `distance` |
+| `aiavoidteamdist` | how far in front of team mates aiavoidteam looks for waypoints to steer clear of | `distance` |
+| `aisweepmax` | most degrees a second a target crossing the view adds to how far off a correction of a bot's aim lands | `value` |
+| `aisweepsettle` | the share of aisweepmax gone once the target has kept its course for aisweeptime | `value` |
+| `aisweeptime` | how long a target must keep its course for a bot to settle on it, see aisweepsettle | `milliseconds` |
+| `aiseengap` | how long out of sight before what a bot saw of an enemy no longer counts | `milliseconds` |
+| `aiavoiddelay` | how often the list of things bots steer clear of is rebuilt | `milliseconds` |
+| `aileadmax` | most seconds of flight a bot leads a target by, so a slow shot doesn't send its aim far off | `seconds` |
+| `aileadsolve` | passes a bot makes at solving where a moving target and its shot meet | `value` |
+| `aileadmove` | speed below which a target counts as standing still when a bot judges its lead | `value` |
 | `aigoalweapon` | how far away bots without a loadout weapon with ammo treat one they want, as a multiplier of its distance | `value` |
 | `aigoalrestock` | how far away armed bots treat a loadout weapon they want back, as a multiplier of its distance | `value` |
 | `aigoaltrident` | multiplier of how far away bots treat the trident they threw, against other weapons they want | `value` |
@@ -436,7 +529,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `botfemalevanities` | list of vanity items for female bots | `list` |
 | `botmalemixers` | list of mixers for male bots | `list` |
 | `botfemalemixers` | list of mixers for female bots | `list` |
-| `botcolourseed` | random bot properties determined by colour as a seed (bitwise OR) | `skill name model loadout personality` |
+| `botcolourseed` | random bot properties determined by colour as a seed (bitwise OR) | `name skill model loadout personality` |
 | `botrandomcase` | bots randomise the case of the first letter of their name if rnd(botrandomcase) > 0 | `value` |
 | `enemylimit` | maximum number of enemies | `value` |
 | `prizegrenade` | relative chance of a random prize being a grenade | `value` |
@@ -482,6 +575,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `obitkilled` | death message for kills that match no other obituary | `string` |
 | `obitsplat` | death message for touching a lethal map model | `string` |
 | `obitsquish` | death message for being crushed by moving geometry | `string` |
+| `obitdropkick` | death message for being killed by a dropkick | `string` |
 | `obitjanitor` | death message for being disposed of as trash by a janitor | `string` |
 
 ## Gameplay values

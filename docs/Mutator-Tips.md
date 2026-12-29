@@ -25,7 +25,7 @@ For those mutators specific to certain game modes, see the corresponding [mode p
 ## Coop
 <img src="images/modes/coop.png" width="64px"/>
 
-- Note that there are separate vars for the balancing and skill range of bots in Co-op games. For an extra challenge, adjust `/botskillmin`, `/botskillmax`, `/coopskillmin`, `/coopskillmax`, or `/botlimit`.
+- For more of a challenge, vote for a higher AI skill or use `/voteskill`, from Dummy through Rookie, Regular, Veteran and Elite to Aimbot. Co-op always has bots, even on a server where they are turned off. Server operators can also make bots better or worse in Co-op alone with `/botaiskillenemy`, or change how many there are with `/coopbalance`.
 - In addition to A.I. skill, each weapon has a skew variable according to it's name that affects A.I. accuracy. For example, `/shotgunaiskew1`.
 - Bots may be formidable opponents in Deathmatch games, but the A.I. has problems keeping up with players in more complex modes.
 - To make a Co-op match more interesting, enable the Survivor and/or Vampire Mutators.
@@ -95,6 +95,7 @@ For those mutators specific to certain game modes, see the corresponding [mode p
 - On some maps there are enemy gun turrets than spawn only when the Onslaught mutator is enabled.
 - More targets to hit make weapons with a wider spread more rewarding to use. Now, where is that rocket?
 - When critically wounded during Onslaught, keep your distance from annoying drones to avoid being picked off quickly.
+- Dancers walk about until they notice you, then run at you and dropkick you for heavy damage. The kick goes straight, so listen for the footsteps and the cry, and step aside. A dancer that has kicked lies on the floor for a second and takes another to get up, which is the time to shoot it.
 - Drone enemies travel at a slower default speed than normal bots, and utilize only 1 weapon (with added A.I. stupidity).
 
 ## Vampire

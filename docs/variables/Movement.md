@@ -20,6 +20,9 @@ How players move: speeds, jumping and the other impulse moves, gravity, and movi
 | `floorcoastscale` | multiply floorcoast by this much | `value` |
 | `aircoastscale` | multiply aircoast by this much | `value` |
 | `slidecoastscale` | multiply slidecoast by this much | `value` |
+| `crouchheight` | height of players crouching and still or sliding, as a share of their standing height | `value` |
+| `crouchheightmoving` | height of players crouching on the move, as a share of their standing height | `value` |
+| `flooredheight` | height of an actor lying on the floor after a dropkick, as a share of its standing height | `value` |
 | `movespeed` | baseline movement speed | `value` |
 | `movecrawl` | multiplier of speed when crawling | `value` |
 | `movestraight` | multiplier of speed when only moving forward | `value` |

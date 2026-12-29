@@ -63,6 +63,11 @@ Running a server: its settings, the privileges needed for each action, moderatio
 | `kingmaps` | king-of-the-hill maps | `list` |
 | `modelock` | determines at which privilege level modes are locked, according to modelocktype;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
 | `modelocktype` | determines the mode locking type;<br>0 = off, 1 = lock level only, 2 = lock level can set limited mode and higher | `value` |
+| `timelimitlock` | determines at which privilege level players can vote for a time limit;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
+| `timelimitvotes` | the time limits players can vote for, any other or none at all has to be suggested by someone vetolock allows | `minutes` |
+| `ailock` | determines at which privilege level the AI skill and turning bots on or off are locked, according to ailocktype;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
+| `ailocktype` | determines the AI locking type;<br>0 = off, 1 = lock level only, 2 = lock level can choose what ailockfilter leaves out | `value` |
+| `ailockfilter` | determines the AI skills anyone may choose, and whether they may turn bots off, as dictated by ailock,<br>convenient to set using a sum of bit shifted (&lt;&lt; 1 $SKILL_*) vars and (&lt;&lt; 1 $AI_BOTSOFF),<br>example: (- $AI_ALL (&lt;&lt; 1 $SKILL_AIMBOT)) | `value` |
 | `mapsfilter` | 0 = off, 1 = filter based on mutators, 2 = also filter based on players | `value` |
 | `mapslock` | determines at which privilege level maps are locked, according to mapslocktype;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
 | `mapslocktype` | determines the maps locking type;<br>0 = off, 1 = lock level needed for maps not in allowmaps, 2 = lock level needed for maps not in the rotation | `value` |
@@ -139,8 +144,37 @@ Running a server: its settings, the privileges needed for each action, moderatio
 | `resetvars` | resets game variables to their defaults; map variables are only reset if all is true | `all` |
 | `savevars` | saves the current game variables to the server's config | - |
 | `resetconfig` | reloads the server configuration | - |
+| `httpsessionreport` | how often a server says in its log that it is refusing sessions past httpsessionmax | `milliseconds` |
+| `httppingcheck` | how often players' pings are sent to viewers of the Event feed who asked for them | `milliseconds` |
+| `snapshotstalls` | times a player may stop sending the map before they're no longer asked to, when others join an edited map | `value` |
+| `serverstatusinterval` | how often a server prints its status, whose averages are worked out over the same time | `milliseconds` |
+| `servermasterlinkretry` | how long after the web link to the master fails before it is tried again, the plain connection being used meanwhile | `milliseconds` |
+| `servermastertimeout` | how long connecting to the master can take | `milliseconds` |
+| `servermasterretry` | how long between tries to connect to the master | `milliseconds` |
+| `httpcertcheck` | how often the HTTPS certificate's files are checked for a renewed one | `milliseconds` |
 | `botoverridelock` | determines who may override bots aiming at them on another team;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
 | `botoverrideffalock` | determines who may command bots in free-for-all games;<br>0 = off, 1 = player, 2 = supporter, 3 = moderator, 4 = administrator, 5 = developer, 6 = founder, 7 = nobody | `value` |
+
+## Master settings
+
+| Variable / Command | Description | Arguments / Fields |
+| :--- | :--- | :--- |
+| `masterpollmisses` | polls in a row a server can leave unanswered before its polled status is dropped | `value` |
+| `masterfileprunedays` | how far back past masterfilebackups old dated copies are looked for to remove | `days` |
+| `accountlinktime` | how long linking an account to Steam or Discord can take | `seconds` |
+| `mailmaxqueue` | the most mail waiting to be sent, past which more is refused | `value` |
+| `mailretrymax` | the longest wait between tries to send mail | `seconds` |
+| `masterqueuetime` | how long an entry in the Matchmaking queue lasts from joining | `seconds` |
+| `masterhistorydefaultdays` | days of player history sent when a request doesn't say how many | `days` |
+| `masternoticekeep` | Admin notices kept for administrators who were away | `value` |
+| `mastershieldeventkeep` | Peer events kept for administrators to look back over | `value` |
+| `mastersigninchaltime` | how long a sign-in's challenge lasts | `milliseconds` |
+| `mastersigninexchangetime` | how long a server has to answer the master about a sign-in | `milliseconds` |
+| `masterclienttime` | how long a connection to the master that isn't a server's can stay idle | `milliseconds` |
+| `masterservertime` | how long a server stays listed without registering again; servers register every masterinterval, 5 minutes by default | `milliseconds` |
+| `masterauthtime` | how long an authentication challenge lasts | `milliseconds` |
+| `accountdisplaywait` | how long before the owner of an account can change its display name again | `seconds` |
+| `masterfilesavedelay` | the least time between saves of the master's files as they change | `milliseconds` |
 
 ## IRC
 
