@@ -45,6 +45,11 @@ The engine's own settings, and the values it reports.
 | `loadwaittime` | how often the loading screen is updated while waiting for assets | `milliseconds` |
 | `loadmodeltime` | how often the loading screen is updated while loading models | `milliseconds` |
 | `progressapplytime` | time given to finished textures each time the loading screen is drawn, so they don't pile up | `milliseconds` |
+| `compositesize` | how large composites are drawn, the textures the game draws itself such as fire, scoreboards and signs; those with a size of their own stay at it | `pixels` |
+| `compositemindelay` | the shortest time between updates of an animated composite; higher costs less but moves less smoothly, and those with a fixed rate ignore it | `milliseconds` |
+| `compositemaxtime` | time each frame may spend drawing composites, though at least one that is due is always drawn; 0 = no limit | `milliseconds` |
+| `compositepause` | how long an animated composite can go without being shown before it stops updating; 0 = never stops | `milliseconds` |
+| `compositedebug` | prints composites to the console as they are made, and why any fail; only useful for troubleshooting, and not saved | `boolean` |
 | `texturerequesttime` | time each frame may spend finding the files of textures that aren't on screen yet | `milliseconds` |
 | `assetrequesttime` | how often the game looks at what's likely to be drawn soon, to load it ahead | `milliseconds` |
 | `texturefadetime` | how long textures that arrive during play take to fade in | `milliseconds` |

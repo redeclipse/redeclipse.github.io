@@ -131,6 +131,7 @@ Menus, the HUD and the field of view.
 | `showhud` | toggle heads up display visibility | `boolean` |
 | `spectvpace` | how quickly SpecTV cuts between shots and changes who it watches;<br>1 = calm, 2 = normal, 3 = busy | `value` |
 | `spectvhud` | what SpecTV shows over the view;<br>0 = the followed player's own HUD, 1 = a broadcast HUD of a score bug, name straps and a ticker of frags and events | `value` |
+| `spectvhudscale` | size of SpecTV's broadcast HUD, separate from gamehudscale, which sizes the player's own | `value` |
 | `spectvsmooth` | how gently SpecTV turns, moves and zooms, as a multiple of its usual settling times; higher is gentler but slower to keep up | `value` |
 | `spectvfollowself` | while you wait to respawn, SpecTV shows your killer, then your team;<br>0 = off, 1 = not in duel or survivor, 2 = always | `value` |
 | `spectvfollow` | keeps this player as the one SpecTV watches, or lets SpecTV choose again when given none | `cn` |

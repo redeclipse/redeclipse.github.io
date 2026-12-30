@@ -302,6 +302,7 @@ Add `alt` to the end of these for the alternate map variant (`mapvariant 2`). An
 | `editminimapicons` | how many selected entities can show as icons on the editor's minimap, any more than this are all dots | `count` |
 | `editminimapzoommax` | how far the wheel zooms the editor's minimap in | `value` |
 | `editminimapzoomstep` | how much each turn of the wheel zooms the editor's minimap | `value` |
+| `editminimapheightstep` | how far each turn of the wheel moves the camera up or down while right-dragging the editor's minimap, as a share of the width it shows | `value` |
 | `editminimapdotsize` | size of the dots entities show as on the editor's minimap, as a share of its width | `value` |
 | `editminimapiconsize` | size of selected entities' icons on the editor's minimap, as a share of its width | `value` |
 | `editminimapmarkersize` | size of the arrows for the camera and other players on the editor's minimap, as a share of its width | `value` |
