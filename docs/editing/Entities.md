@@ -105,6 +105,26 @@ Two attributes set the timing of a mapmodel linked to a [trigger](#trigger), suc
 - `duration`: how long it takes to open or close, where `0` uses the trigger's `duration`, or the map's `triggerduration` if that isn't set either. Its animation speeds up or slows down to fit, unless a [rail](#rail) sets one.
 - `wait`: how long after it starts to open or close before its collision goes or comes back, where `0` uses the map's `triggerwait`. Give a slow door a longer `wait`, or players can walk through it while it still looks shut.
 
+The **Transform** group of the entities panel has two switches that mirror a mapmodel, so one model can be used in more places:
+
+- **Flip horizontally**: swaps its left and right.
+- **Flip vertically**: swaps its top and bottom, turning it over where it stands so it still fills the same height.
+
+Both work before its yaw, pitch and roll, and its collision, shadow and bullet marks flip with it. Any writing on a flipped model reads backwards. A flipped model still spins the way its spin attributes say.
+
+Its animations are mirrored too. A door that swings on its left side swings on its right when flipped horizontally, still towards the same face. To keep the hinge where it is and have the door open the other way, flip it and add 180 to its yaw. Flipped vertically, a door that slides up to open slides down instead, and so does a lift.
+
+Its other flags are in the **Flags** group:
+
+- **Hide on trigger**: disappears while the [trigger](#trigger) it's linked to is on, instead of only losing its collision.
+- **No collision**: players and shots go through it.
+- **No shadow**: doesn't cast a shadow.
+- **No trigger collision**: keeps its collision whatever the trigger it's linked to does.
+- **Fullbright**: draws at full brightness, ignoring the lighting.
+- **No LOD**: always draws the full detail model, at any distance.
+- **Only shadow**: casts a shadow without drawing the model, which still shows in edit mode.
+- **Static shadow**: lights keep a cached shadow of it when it's far from the camera, for a model that never moves.
+
 ## Map UI
 
 `/newent mapui`

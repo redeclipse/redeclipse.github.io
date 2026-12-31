@@ -64,10 +64,18 @@ A push that would bend a cube out of shape is left out, or only the part that ke
 
 ## Rotating and flipping
 
-Both turn the contents of the selection around the axis of its selected side, and turn and flip the selected entities with them.
+Both turn the contents of the selection around the axis of its selected side, and turn and flip the selected entities with them, so you can copy part of a map and flip or rotate the copy.
 
 - `R` + wheel: rotate the selection a quarter turn per notch ([`rotate`](../variables/Editing)). A selection that isn't square is made square first, taking in more cubes on its shorter side. The toolbar's **Rotate 90°** button and the **Edit** menu do a single quarter turn.
 - `Ctrl+X`: flip the selection, mirroring it across its selected side ([`flip`](../variables/Editing)). Legacy `X`. The toolbar's **Flip** button and the **Edit** menu do the same.
+
+What happens to the entities:
+
+- Flipping mirrors [mapmodels](Entities#mapmodel), using their **Flip horizontally** and **Flip vertically** switches. If the writing on one has to stay readable, turn its switch off again afterwards.
+- Flipping turns everything else that faces a direction, such as decals, player starts, pushers, teleports and rails, to face the mirrored way. The picture on a decal isn't mirrored. Particles only move.
+- Rotating turns the same entities when the selected side is the top or bottom. On any other side they move with the selection but keep facing as they were. The boxes of [physics](Entities#physics) and [sound environment](Entities#sound-env) entities turn on every side.
+- With entities selected and no cubes, they flip or rotate about their own middle and the cubes stay as they are, so a single mapmodel is mirrored or turned where it stands. With a key, the side you point at sets the direction. The toolbar and menu flip across the side you're facing, and rotate about the vertical axis.
+- A mapmodel on a [rail](Entities#rail) that changes its pitch won't follow the mirrored path exactly after a flip across the top or bottom.
 
 ## Copy and paste
 

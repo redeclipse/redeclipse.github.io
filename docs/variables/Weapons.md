@@ -112,7 +112,7 @@ Every weapon's settings, one set for each weapon named by its prefix, such as pi
 | `<weapon>fragrays[1\|2]` | when creating flak, create this many projectiles for it | `value` |
 | `<weapon>fragtime[1\|2]` | flak projectiles from this weapon last this long | `milliseconds` |
 | `<weapon>fragspeed[1\|2]` | flak projectiles from this weapon start with this much speed (may be influenced by fragspread/fragskew and fragrel) | `value` |
-| `<weapon>fullauto[1\|2]` | determines if each firing action is fully automatic (click-and-hold) or not (click-and-click) | `bool` |
+| `<weapon>fullauto[1\|2]` | determines how each firing action goes on firing;<br>0 = once per press, 1 = for as long as it's held, 2 = until empty once begun, with no switching, dropping or picking up weapons until then (a zoomed shot fires once) | `value` |
 | `<weapon>relativity[1\|2]` | multiplier of player velocity added to a projectile of each firing action | `value` |
 | `<weapon>kickpush[1\|2]` | determines the amount of pushback from shooting each firing action | `value` |
 | `<weapon>fragscale[1\|2]` | flak created by this firing action is scaled by this much | `value` |

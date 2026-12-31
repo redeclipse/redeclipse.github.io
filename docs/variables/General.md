@@ -30,7 +30,7 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `spectate` | toggles spectator status | `boolean` |
 | `team` | requests team change to the specified team | `team` |
 | `thirdpersonswitch` | change from first to third person point of view or vise-versa | - |
-| `playermodel` | toggles between male (0) and female (1) player models | `boolean` |
+| `playermodel` | your player model, male (0) or female (1), plus 256 to be left-handed, which mirrors your whole character from your next spawn (at once while editing) | `value` |
 | `playercolourbody` | sets the player model's body colour and chat icon colour | `colour` |
 | `playercolouraccent` | sets the player model's accent colour | `colour` |
 | `colour` | sets the player model's body colour and chat icon colour | `colour` |
@@ -141,7 +141,8 @@ Joining and leaving games, your player, recording movies and demos, and the clie
 | `getclienthandle` | returns the auth handle of a player | `name/cn` |
 | `getclientip` | returns the ip address of a player | `name/cn` |
 | `getclienthost` | returns the hostmask of a player | `name/cn` |
-| `getclientmodel` | returns the model number of a player's chosen player model | `name/cn` |
+| `getclientmodel` | returns the body of a player's chosen player model, male (0) or female (1) | `name/cn` |
+| `getclientlefthanded` | returns whether a player is left-handed at the moment, whatever they have chosen for their next spawn | `name/cn` |
 | `getclientname` | returns the name of the player given a cn, with toggles for color, icon display, and deduplication number display | `name/cn colour icon/color-display append-dedup-#` |
 | `getclientversion` | returns specific information of a player<br>id: 0 = major version, 1 = minor version, 2 = patch version, 3 = game version, 4 = platform (0 = Windows, 1 = OS X, 2 = Unix-like), 5 = architecture<br>6 = OpenGL version, 7 = OpenGL shader version, 8 = CRC checksum, 9 = GPU vendor, 10 = GPU, 11 = GPU version, 12 = platform short form<br>13 = game version, platform, architecture | `name/cn id` |
 | `getclientvanity` | returns the vanities of a player | `name/cn` |

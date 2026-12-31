@@ -486,6 +486,8 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `aishovereach` | about how far a tool's push carries someone, which is how far a bot checks the floor behind them | `distance` |
 | `aidousewall` | how close a wall must be for a bot in the air to bounce a tool off it back at itself | `distance` |
 | `aiclosecheck` | how often a bot holding a weapon as a tool tries again to close in on an enemy past its reach | `milliseconds` |
+| `aifirelockrange` | how much of a weapon's reach an enemy must be within before a bot begins firing it if it can't stop until it's empty | `value` |
+| `aifirelockspare` | how many degrees to the side of a teammate a bot aims while it can't stop firing | `degrees` |
 | `aiclearahead` | how many seconds of flight away a bot watches an incoming projectile it could clear | `seconds` |
 | `aistickysafe` | how many times the radius of its blast, or the shot's, a stuck explosive must be from the bot's side before the bot sets it off | `value` |
 | `aiwatertries` | how many of the nearest deep enough waypoints a burning bot weighs by their routes | `value` |
@@ -530,6 +532,7 @@ The rules of a match: health, damage, spawning, items, teams and scoring.
 | `botmalemixers` | list of mixers for male bots | `list` |
 | `botfemalemixers` | list of mixers for female bots | `list` |
 | `botcolourseed` | random bot properties determined by colour as a seed (bitwise OR) | `name skill model loadout personality` |
+| `botlefthanded` | percentage of bots that are left-handed, decided as each one joins | `percent` |
 | `botrandomcase` | bots randomise the case of the first letter of their name if rnd(botrandomcase) > 0 | `value` |
 | `enemylimit` | maximum number of enemies | `value` |
 | `prizegrenade` | relative chance of a random prize being a grenade | `value` |

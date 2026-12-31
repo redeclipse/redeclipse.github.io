@@ -43,7 +43,7 @@ From easiest to hardest, here are the weapons you can master in Red Eclipse:
 | Weapon | Explanation |
 |-|-|
 | <img src="../images/weapons/rocket.png" width="128px"/> | It takes a person with broken fingers to not use this weapon well. Wouldn't use its alt fire in most cases, though. |
-| <img src="../images/weapons/minigun.png" width="128px"/> | Super weapon with huge rapid-fire output at close-to-mid range and a shrapnel-orb alt fire, balanced by heavy recoil and the sharpest movement speed penalty in the game. |
+| <img src="../images/weapons/minigun.png" width="128px"/> | Super weapon with huge rapid-fire output at close-to-mid range and a shrapnel-orb alt fire, which can't stop firing once it starts until it's empty, and has the sharpest movement speed penalty in the game. |
 | <img src="../images/weapons/eclipse.png" width="128px"/> | Super weapon shooting cursor-guided dark beams that fragment mid-flight, plus a charged antiparticle blast alt fire that ignites targets. |
 | <img src="../images/weapons/jetsaw.png" width="128px"/> | Super weapon chainsaw that shreds targets in melee while propelling you forward on every swing or charged lunge. Currently disabled by default. |
 | <img src="../images/weapons/mine.png" width="128px"/> | A weapon that you set down and forget about, it's this easy to use it. You can also throw it at people with some skill and end up murdering them in the funniest way possible. |
