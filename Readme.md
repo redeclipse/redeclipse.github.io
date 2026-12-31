@@ -129,33 +129,3 @@ To launch the local development server, run:
     bundle exec jekyll serve --watch
 
 By default, the web UI will be available at `http://localhost:4000`. Jekyll will automatically watch for file changes and regenerate the site.
-
----
-
-# Running the Server Browser (Python poller)
-
-The data poller is a **Python** application. Ensure **Python 3.8+** is installed.
-
-## Installing
-
-Clone the repository containing the poller and install the necessary Python packages:
-
-    pip install -r requirements.txt
-
-## Running
-
-The poller communicates with the master server via UDP and generates the JSON data used by the frontend. Run it with:
-
-    python3 getservers.py
-
-### Advanced Usage
-
-To enable the legacy notification mode (watching for player thresholds) and debug output:
-
-    python3 getservers.py [-h] [-d]
-    
-    options:
-    -h, --help   show this help message and exit
-    -d, --debug
-
-By default, the script writes its JSON output to the directory used by the homepage. Edit the configuration variables at the top of `getservers.py` or provide command-line arguments to change paths and notification thresholds.
