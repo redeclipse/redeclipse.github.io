@@ -4,6 +4,21 @@ This repository is automatically deployed by [GitHub Pages](https://pages.github
 
 When editing pages here, there are a few guidelines you should follow. It is also important to understand how the pre-processors work, like [Jekyll](https://jekyllrb.com/docs/home/) and [Kramdown](https://kramdown.gettalong.org/documentation.html). The configuration for everything is held in [_config.yml](https://github.com/redeclipse/redeclipse.github.io/blob/master/_config.yml).
 
+## Running the Website Locally
+The website is built with [Jekyll](https://jekyllrb.com/docs/home/), which needs [Ruby](https://www.ruby-lang.org/) and [Bundler](https://bundler.io/) (`gem install bundler`). From the top directory of this repository, install what it uses:
+
+```
+bundle install
+```
+
+Then build and serve it:
+
+```
+bundle exec jekyll serve
+```
+
+The website is then at `http://localhost:4000`, and is rebuilt whenever you change a file. Changes to `_config.yml` only apply after you restart it.
+
 ## Server Browser
 The [server browser](https://redeclipse.net/servers) is the page in `servers.md`, built in the visitor's browser by `bits/js/servers.js`. It gets the list of servers live from the master server's Web API, and the details of a match through the master server's relay to the game server. The [Web API Guide](https://redeclipse.net/docs/Web-API-Guide) describes the API it uses.
 
@@ -78,23 +93,3 @@ All paths need to be relative to each other. The docs repository is converted to
 
 ### Table of Contents
 Kramdown supports the automatic generation of these, and the pages are automatically generated to include them. You do **not** need to create your own at the top of your pages.
-
-# Running the Homepage (Jekyll)
-
-The website is built using **Jekyll**, a Ruby-based static site generator. Ensure **Ruby** and **RubyGems** are installed on your system.
-
-## Installing
-
-Clone the git repository and navigate to the top-level directory. Install the dependencies using Bundler:
-
-    bundle install
-
-*Note: If you don't have Bundler, install it first with `gem install bundler`.*
-
-## Running
-
-To launch the local development server, run:
-
-    bundle exec jekyll serve --watch
-
-By default, the web UI will be available at `http://localhost:4000`. Jekyll will automatically watch for file changes and regenerate the site.
