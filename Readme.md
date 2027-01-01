@@ -1,4 +1,4 @@
-Welcome to the Red Eclipse Website repository. This is a work in progress to update the website in preparation for v2.1.
+Welcome to the Red Eclipse Website repository.
 
 This repository is automatically deployed by [GitHub Pages](https://pages.github.com/) to our [Website](https://redeclipse.net/) and includes pages built from the [Documentation Repository](https://github.com/redeclipse/docs).
 
@@ -42,7 +42,7 @@ Layouts are generally HTML templates that are used by inserting content and gene
 You should use markdown when possible to create pages, and use HTML pages only if the situation merits it.
 
 ## The Style
-I didn't set a style guide to begin with because I was unsure of what to expect and unaware of any cross-compatibility issues. As I mentioned, the documentation will be automatically deployed to the Beta Website, and this involves going through a few steps using 
+I didn't set a style guide to begin with because I was unsure of what to expect and unaware of any cross-compatibility issues. As I mentioned, the documentation will be automatically deployed to the website, and this involves going through a few steps using 
 GitHub Pages. Basically there are two "pre-processors", [Jekyll](https://jekyllrb.com/docs/home/), and [Kramdown](https://kramdown.gettalong.org/syntax.html). It is necessary to understand the unique syntax of each when crafting your markdown pages.
 
 ### Headers
