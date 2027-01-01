@@ -1,0 +1,112 @@
+{% assign cur = include.current | default: "" %}
+{% assign docpages = include.pages %}
+
+{% assign general_open = false %}
+{% unless cur contains "/" %}{% assign general_open = true %}{% endunless %}
+<details class="docsgroup"{% if general_open %} open{% endif %}>
+    <summary><a href="/docs/"{% if cur == "Index.md" %} class="active"{% endif %}>General</a></summary>
+    <ul>
+    {% for p in docpages %}
+        {% if p.origfile %}
+            {% unless p.origfile contains "/" %}
+                {% unless p.origfile == "Index.md" or p.origfile == "Readme.md" or p.origfile == "README.md" %}
+                    {% assign lbl = p.origfile | remove: ".md" | replace: "-", " " | replace: "_", " " %}
+                    <li><a href="{{ p.url }}"{% if p.origfile == cur %} class="active"{% endif %}>{{ lbl }}</a></li>
+                {% endunless %}
+            {% endunless %}
+        {% endif %}
+    {% endfor %}
+    </ul>
+</details>
+
+{% assign seen_d1 = "|" %}
+{% for p in docpages %}
+    {% if p.origfile and p.origfile contains "/" %}
+        {% assign seg1 = p.origfile | split: "/" | first %}
+        {% assign tok1 = "|" | append: seg1 | append: "|" %}
+        {% unless seen_d1 contains tok1 %}
+            {% assign seen_d1 = seen_d1 | append: seg1 | append: "|" %}
+        {% endunless %}
+    {% endif %}
+{% endfor %}
+{% assign list_d1 = seen_d1 | split: "|" | sort %}
+
+{% for d1 in list_d1 %}
+    {% if d1 != "" %}
+        {% assign pre1 = d1 | append: "/" %}
+        {% assign cur_h1 = cur | slice: 0, pre1.size %}
+        {% assign open1 = false %}
+        {% if cur_h1 == pre1 %}{% assign open1 = true %}{% endif %}
+        {% assign idx1 = d1 | append: "/Index.md" %}
+        {% assign w1 = d1 | replace: "-", " " | replace: "_", " " | split: " " %}
+        {% capture lbl1 %}{% for w in w1 %}{{ w | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor %}{% endcapture %}
+        <details class="docsgroup"{% if open1 %} open{% endif %}>
+            <summary><a href="/docs/{{ d1 }}/"{% if cur == idx1 %} class="active"{% endif %}>{{ lbl1 }}</a></summary>
+
+            {% assign seen_d2 = "|" %}
+            {% for p in docpages %}
+                {% if p.origfile %}
+                    {% assign ph1 = p.origfile | slice: 0, pre1.size %}
+                    {% if ph1 == pre1 %}
+                        {% assign r1 = p.origfile | remove_first: pre1 %}
+                        {% if r1 contains "/" %}
+                            {% assign seg2 = r1 | split: "/" | first %}
+                            {% assign tok2 = "|" | append: seg2 | append: "|" %}
+                            {% unless seen_d2 contains tok2 %}
+                                {% assign seen_d2 = seen_d2 | append: seg2 | append: "|" %}
+                            {% endunless %}
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            {% assign list_d2 = seen_d2 | split: "|" | sort %}
+
+            {% for d2 in list_d2 %}
+                {% if d2 != "" %}
+                    {% assign full2 = pre1 | append: d2 %}
+                    {% assign pre2 = full2 | append: "/" %}
+                    {% assign cur_h2 = cur | slice: 0, pre2.size %}
+                    {% assign open2 = false %}
+                    {% if cur_h2 == pre2 %}{% assign open2 = true %}{% endif %}
+                    {% assign idx2 = full2 | append: "/Index.md" %}
+                    {% assign w2 = d2 | replace: "-", " " | replace: "_", " " | split: " " %}
+                    {% capture lbl2 %}{% for w in w2 %}{{ w | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor %}{% endcapture %}
+                    <details class="docsgroup docsgroup-sub"{% if open2 %} open{% endif %}>
+                        <summary><a href="/docs/{{ full2 }}/"{% if cur == idx2 %} class="active"{% endif %}>{{ lbl2 }}</a></summary>
+                        <ul>
+                        {% for p in docpages %}
+                            {% if p.origfile %}
+                                {% assign ph2 = p.origfile | slice: 0, pre2.size %}
+                                {% if ph2 == pre2 %}
+                                    {% assign r2 = p.origfile | remove_first: pre2 %}
+                                    {% unless r2 == "Index.md" %}
+                                        {% assign lblp2 = r2 | remove: ".md" | replace: "/", " - " | replace: "-", " " | replace: "_", " " %}
+                                        <li><a href="{{ p.url }}"{% if p.origfile == cur %} class="active"{% endif %}>{{ lblp2 }}</a></li>
+                                    {% endunless %}
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        </ul>
+                    </details>
+                {% endif %}
+            {% endfor %}
+
+            <ul>
+            {% for p in docpages %}
+                {% if p.origfile %}
+                    {% assign ph1 = p.origfile | slice: 0, pre1.size %}
+                    {% if ph1 == pre1 %}
+                        {% assign r1 = p.origfile | remove_first: pre1 %}
+                        {% unless r1 contains "/" %}
+                            {% unless r1 == "Index.md" %}
+                                {% assign lblp1 = r1 | remove: ".md" | replace: "-", " " | replace: "_", " " %}
+                                <li><a href="{{ p.url }}"{% if p.origfile == cur %} class="active"{% endif %}>{{ lblp1 }}</a></li>
+                            {% endunless %}
+                        {% endunless %}
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+            </ul>
+        </details>
+    {% endif %}
+{% endfor %}

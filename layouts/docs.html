@@ -7,13 +7,53 @@
     </head>
     <body>
         {% include nav.html %}
+        {% assign all_docs = site.pages | where: "layout", "docs" | sort: "origfile" %}
         <div class="container pagecontent">
-            <div class="sidebar pagesidebar">
-                <a href="https://github.com/redeclipse/docs/edit/master/{{ page.origfile }}" target="_blank">Edit on GitHub</a>
-            </div>
-            <div class="main pagecontainer">
-                <h1>Documentation - {{ page.title | default: page.path }}</h1>
-                {{ content }}
+            <div class="docslayout">
+                <aside class="docssidebar" aria-label="Documentation navigation">
+                    <details class="docsnavwrap" open>
+                        <summary class="docsnavheader">Documentation</summary>
+                        <nav class="docsnav">
+                            {% include docstree.html pages=all_docs current=page.origfile %}
+                        </nav>
+                        {% if page.origfile %}
+                        <div class="docsedit">
+                            <a href="https://github.com/redeclipse/docs/edit/master/{{ page.origfile }}" target="_blank" rel="noopener">Edit on GitHub</a>
+                        </div>
+                        {% endif %}
+                    </details>
+                </aside>
+                <div class="main pagecontainer docsmain">
+                    <nav class="docsbreadcrumbs" aria-label="Breadcrumb">
+                        <a href="/docs/">Docs</a>
+                        {% if page.origfile and page.origfile != "Index.md" %}
+                            {% assign parts = page.origfile | split: "/" %}
+                            {% assign accum = "" %}
+                            {% for part in parts %}
+                                {% if forloop.last %}
+                                    {% unless part == "Index.md" %}
+                                        <span class="docssep">/</span>
+                                        <span>{{ part | remove: ".md" | replace: "-", " " | replace: "_", " " }}</span>
+                                    {% endunless %}
+                                {% else %}
+                                    {% if accum != "" %}{% assign accum = accum | append: "/" %}{% endif %}
+                                    {% assign accum = accum | append: part %}
+                                    {% assign words = part | replace: "-", " " | replace: "_", " " | split: " " %}
+                                    {% capture plbl %}{% for w in words %}{{ w | capitalize }}{% unless forloop.last %} {% endunless %}{% endfor %}{% endcapture %}
+                                    <span class="docssep">/</span>
+                                    {% assign next_idx = forloop.index %}
+                                    {% if parts[next_idx] == "Index.md" %}
+                                        <span>{{ plbl }}</span>
+                                    {% else %}
+                                        <a href="/docs/{{ accum }}/">{{ plbl }}</a>
+                                    {% endif %}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </nav>
+                    <h1>Documentation - {{ page.title | default: page.path }}</h1>
+                    {{ content }}
+                </div>
             </div>
             {% include footer.html %}
         </div>

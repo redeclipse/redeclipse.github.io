@@ -204,6 +204,101 @@ footer {
     position: fixed;
     bottom: 50px;
 }
+.docslayout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 0px 24px 8px 24px;
+}
+.docssidebar {
+    flex: 0 0 210px;
+    width: 210px;
+    margin-top: 16px;
+    padding: 8px 10px;
+    color: rgb(255, 255, 255);
+    border-radius: 4px;
+    border: 1px solid rgb(255, 232, 232);
+    background: rgb(8, 8, 8);
+    font-size: 13px;
+    line-height: 1.45em;
+    text-align: left;
+}
+.docsnavheader {
+    font-weight: 700;
+    font-size: 14px;
+    color: rgb(240, 200, 200);
+    cursor: pointer;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 232, 232, 0.3);
+}
+.docsgroup {
+    margin: 2px 0;
+}
+.docsgroup > summary {
+    cursor: pointer;
+    padding: 2px 0;
+    font-weight: 600;
+    color: rgb(230, 230, 230);
+}
+.docsgroup > summary a {
+    color: inherit;
+}
+.docsgroup > ul {
+    list-style: none;
+    margin: 2px 0 6px 0;
+    padding-left: 16px;
+}
+.docsgroup > ul li {
+    padding: 1px 0;
+}
+.docsgroup-sub {
+    padding-left: 12px;
+}
+.docssidebar a.active {
+    color: rgb(255, 255, 255);
+    font-weight: 700;
+    text-decoration: underline;
+}
+.docsedit {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 232, 232, 0.3);
+    text-align: center;
+}
+.docsmain {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+}
+.docsbreadcrumbs {
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgb(180, 180, 180);
+}
+.docsbreadcrumbs .docssep {
+    margin: 0 5px;
+    color: rgb(120, 120, 120);
+}
+.docsmain #markdown-toc {
+    float: none;
+    width: auto;
+    margin: 12px 0 16px 0;
+    padding: 8px 16px 8px 32px;
+    max-width: 100ch;
+}
+@media screen and (max-width: 900px) {
+    .docslayout {
+        flex-direction: column;
+        margin: 0px 12px 8px 12px;
+        gap: 12px;
+    }
+    .docssidebar {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
 @media screen and (max-width: 800px) {
     #markdown-toc {
         width: 100%;
