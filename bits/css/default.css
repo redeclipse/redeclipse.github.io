@@ -249,6 +249,9 @@ footer {
     margin: 2px 0 6px 0;
     padding-left: 16px;
 }
+.docsgroup > ul:empty {
+    display: none;
+}
 .docsgroup > ul li {
     padding: 1px 0;
 }
@@ -307,6 +310,9 @@ footer {
 @media screen and (max-width: 432px) {
     .pagecontainer {
         margin: 0px 8px 8px 8px;
+    }
+    .docsmain {
+        margin: 0;
     }
     h1 {
         font-size: 24px;
