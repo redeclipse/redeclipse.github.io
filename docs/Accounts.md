@@ -57,4 +57,4 @@ Linked Steam and Discord accounts are only shown to you, the master server's adm
 
 ## Standing
 
-New accounts are players. Supporters, moderators and administrators are given their standing by the Red Eclipse Team; see [Privilege Levels](server-how-to/Privileges). Server operators can also give accounts a standing on their own servers.
+New accounts are players. Supporters, moderators and administrators are given their standing by the Red Eclipse Team; see [Privilege Levels](server/Privileges). Server operators can also give accounts a standing on their own servers.

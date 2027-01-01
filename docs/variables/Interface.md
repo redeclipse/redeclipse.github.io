@@ -76,6 +76,9 @@ Menus, the HUD and the field of view.
 | `worlduibackblend` | how solid the dark backings behind the labels over players, items and objectives are | `value` |
 | `hudoutline` | width of the dark edge around icons that have outline copies, on the hud and over players, items and objectives, in the pie menu and on the scoreboard, 0 = none, drawn as they are | `value` |
 | `hudstreak` | sweep a line of light across your icon, objective icons and a weapon you pick up, as it sweeps across what they stand for | `boolean` |
+| `hudglow` | how much light spreads onto the world around everything drawn over it: the hud, menus, the crosshair and the labels over players, items and objectives, 0 = none, there is never any while editing or in SpecTV | `value` |
+| `hudglowsize` | how far the light around the hud and menus spreads, as a fraction of the view height | `value` |
+| `hudglowfade` | how much the light around the hud and menus fades where they are dense up close, like between and inside letters | `value` |
 | `radarblipsize` | size player blips are drawn on the radar, in terms of screen size, their shapes about two thirds of it, leaving room for the outline | `value` |
 | `radarblipsizelarge` | size objective and weapon blips are drawn on the radar, in terms of screen size, their shapes about two thirds of it, leaving room for the outline | `value` |
 | `radaroutline` | width of the dark outline around blips on the radar, which a player's low health, burning, bleeding or other status effect tints, 0 = no outline | `value` |
@@ -184,6 +187,7 @@ Menus, the HUD and the field of view.
 | `specmode` | 0 = float, 1 = tv | `value` |
 | `waitmode` | camera while waiting to respawn;<br>0 = float, 1 = tv | `value` |
 | `deathcamstyle` | 0 = no follow, 1 = follow attacker, 2 = follow self | `value` |
+| `deathcamfollow` | how long the death camera takes to catch up with your body, or your head once you are blown apart, in milliseconds;<br>0 = stays where you died | `value` |
 | `zoomdefault` | -1 = last used, else defines default level | `value` |
 | `zoomscroll` | 0 = stop at min/max, 1 = go to opposite end | `value` |
 | `showpresence` | 0 = never show join/leave, 1 = show only during game, 2 = show when connecting/disconnecting | `value` |
@@ -192,13 +196,25 @@ Menus, the HUD and the field of view.
 | `showtimestyle` | determines display style of remaining game time; 0 = seconds only, 1 = (minutes):(seconds to the thousandths place), 2 = (minutes):(seconds to the tenths place), 3 = (minutes):(seconds), no decimals, 4 = (minutes)m(seconds)s | `value` |
 | `showrealtime` | toggles display of local real time beneath gameplay time | `boolean` |
 | `deathanim` | 0 = hide player when dead, 1 = old death animation, 2 = ragdolls, 3 = ragdolls, but hide in duel/survivor | `value` |
-| `deathfade` | 0 = don't fade out dead players, 1 = fade them out | `value` |
+| `corpselimit` | how many dead bodies can stay behind after their owners respawn or leave, the oldest going first; 0 = none, so a body goes when its owner respawns | `value` |
+| `deathfade` | whether dead players and their bodies dissolve as they go; 0 = they vanish all at once, 1 = they dissolve | `value` |
 | `bloodsize` | sets the size of blood splatter | `value` |
 | `bloodfade` | determines the time (in milliseconds) for blood stains to disappear | `value` |
 | `bloodscale` | determines the multiplier for blood droplets shed when taking damage | `value` |
 | `bloodsparks` | adds bubble like blood droplets, use with nogore = 1 | `value` |
 | `nogore` | 0 = gore is present, 1 = no blood | `value` |
 | `gibfade` | determines the time (in milliseconds) for giblets (body parts) to disappear | `value` |
+| `corpsefade` | how long a dead body stays, counted from the death; 0 = until its owner respawns | `milliseconds` |
+| `corpsehealth` | how much damage from shots and explosions breaks a dead body up into pieces, 0 = none does | `value` |
+| `corpseblastscale` | multiplier of the damage explosions do to dead bodies, apart from those smaller than the body | `value` |
+| `corpsegrace` | how long after the death a body takes no damage, so that what killed someone doesn't break up their body too | `milliseconds` |
+| `corpsepushscale` | multiplier of how hard shots and explosions push dead bodies, 0 = not at all | `value` |
+| `gibpushscale` | multiplier of how hard shots and explosions push giblets, debris, and the pieces and vanities that came off someone, 0 = not at all | `value` |
+| `gibpushlift` | how fast a push lifts a giblet or other loose part that is lying on something, as a multiple of the push itself | `value` |
+| `ragdolltouch` | how far outside the points of a ragdoll a shot still counts as touching it | `distance` |
+| `ragdollpushrange` | how far from where a ragdoll is pushed the push is half as strong as it is there | `distance` |
+| `ragdollpushmax` | the fastest a push can get a ragdoll moving | `speed` |
+| `ragdollrigidelasticity` | how much of its speed a body that's all in one piece, such as a turret's, keeps as it bounces | `value` |
 | `gibelasticity` | determines the coefficient of restituition for giblets (body parts) hitting walls or other surfaces | `value` |
 | `gibrelativity` | determines the factor by which player velocity is transfered to giblets (body parts) upon death | `value` |
 | `gibliquidcoast` | determines the speed at which giblets (body parts) can coast through liquids | `value` |

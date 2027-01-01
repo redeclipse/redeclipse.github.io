@@ -23,7 +23,7 @@ The best way to play Red Eclipse is by downloading it through <span class="fab f
 Red Eclipse is available for download at no cost.
 
 - The [latest release](/download) can be downloaded for all supported operating systems.
-- GNU/Linux users can also use the [AppImage](AppImages).
+- GNU/Linux users can also use the [AppImage](Install-Guide#appimage).
 - Or [build from source](Install-Guide#building-from-source) using the developmental [Git version](/devel), which is hosted by [GitHub](https://github.com/redeclipse/base).
 
 These are the only official sources. Packages from Linux distributions, the AUR, BSD ports and other third parties are not maintained or supported by the Red Eclipse development team, see the [Install Guide](Install-Guide#important-notice-about-unofficial-packages).
@@ -97,7 +97,7 @@ L %t/discord-ipc-0 - - - - app/com.discordapp.Discord/discord-ipc-0
 
 Join the **Matchmaking queue**. Say how small a match you'd play, 2+, 4+, 6+ or 8+, then carry on with whatever you're doing. Once enough people are waiting, everyone is sent to the same server together, and anyone already on that server counts towards the match, so a server with a couple of players on it fills first.
 
-The queue needs a Red Eclipse account, which only takes an email: register one on the Account page of the game's Player menu, or on the [website](/account/register). Your place is your account's, so you can join from one place and leave or renew from another, and everyone can see who's waiting.
+The queue needs a Red Eclipse account, which only takes an email: register one on the Account page of **Player Setup** in the main menu, or on the [website](/account/register). Your place is your account's, so you can join from one place and leave or renew from another, and everyone can see who's waiting.
 
 You can wait from three places, and they all share one queue:
 
@@ -139,11 +139,11 @@ Only use bright colours with good contrast. A value of -1 will take your profile
 
 ## What is the game objective?
 
-This depends on the current [mode and mutators](gameplay/Modes-and-Mutators) of the game, which you can look up any time in the help menu (default key: **F1**). Click the large icons in the help menu to learn more about the rules of the current game. These help menus provide detailed information and tips, of which most can also be read on the wiki. There is also a [guide](gameplay/) for beginners.
+This depends on the current [mode and mutators](gameplay/modes/) of the game, which you can look up any time under **Documentation** in the main menu (**Game modes**, **Weapons** and **Scoring**). There is also a [guide](gameplay/) for beginners.
 
 ## Why is my player score negative?
 
-Be careful not to shoot your team mates, especially when using explosive weapons. Each team kill subtracts six points. Team kills on [flag carriers](gameplay/Capture-the-Flag) or [bombers](gameplay/Bomber-Ball) even double this penalty. For details, see [Scoring System](gameplay/Scoring-System).
+Be careful not to shoot your team mates, especially when using explosive weapons. Each team kill subtracts six points. Team kills on [flag carriers](gameplay/modes/Capture-the-Flag) or [bombers](gameplay/modes/Bomber-Ball) even double this penalty. For details, see [Scoring System](gameplay/Scoring-System).
 
 ## dm, pzap, gg - what did they just say?
 
@@ -151,7 +151,7 @@ For frequently used abbreviations and player slang, see [glossary](Glossary).
 
 ## What are those symbols near player names?
 
-These are the [privileges](server-how-to/Privileges) or ranks of registered players.
+These are the [privileges](server/Privileges) or ranks of registered players.
 
 ## Why is there a timer when I get killed?
 
@@ -163,7 +163,7 @@ It is easy to hit someone with a shotgun, but the weapon is really only effectiv
 
 ## How did they take away their own flag?
 
-In [capture](gameplay/Capture-the-Flag) games, you can press **F** (per default) to pick up the flag in your own base, so the enemy cannot reach it that easily. The same button can also be used to drop a flag you carry, be it yours or the enemy's.
+In [capture](gameplay/modes/Capture-the-Flag) games, you can press **F** (per default) to pick up the flag in your own base, so the enemy cannot reach it that easily. The same button can also be used to drop a flag you carry, be it yours or the enemy's.
 
 ## Why are there no health pickups?
 

@@ -15,13 +15,12 @@ A blendmap paints a second texture (each texture's **Layer**, or [`vlayer`](../v
 
 Before painting, give the base texture a blend layer:
 
-1. Open the **Textures** Tool panel (`F4`, legacy `Shift+F1`), select the cubes to blend, and click **Variant**.
+1. Click **Textures** on the toolbar or open **Tools** → **Texture panel** (`F4`), select the cubes to blend, and click **Variant**.
 2. Under **Blending**, pick the texture to paint in for **Layer** (see [Blending](Textures#blending)).
-3. Alternatively, run `vlayer <slot>` in the console, or add `texlayer <slot>` to the map's `.cfg` file.
 
 ## Painting
 
-Click the toolbar's **Blendmap paint** button to open the **Blendmap paint** Tool panel, or press `P` to cycle **Paint mode** directly.
+Click **Blendmap paint** on the toolbar or open **Tools** → **Blendmap paint panel** to open the **Blendmap paint** Tool panel, or press `P` to cycle **Paint mode** directly.
 
 - Left click (or hold and drag): paint with the selected brush onto the aimed surface.
 - `Shift` + wheel: step **Scale** by 0.125 while painting.
@@ -49,16 +48,16 @@ Click the toolbar's **Blendmap paint** button to open the **Blendmap paint** Too
 - **Clear all paint**: ask for confirmation and clear all paint on the map (`clearblendmap`).
 - **Invert all paint**: ask for confirmation and invert all paint on the map (`invertblendmap`).
 - **Move paint** (**X**, **Y**, **Z**, **Move**): shift all paint on the map by multiples of 32 (`moveblendmap`).
+- **Export blendmap**: export greyscale images of the map's blendmap into your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) directory.
 
 ### Settings
 
-- **Auto-prepare when painting starts** (`autoshowblendmap`): run `showblendmap` automatically when turning a paint mode on.
+- **Auto-prepare when painting starts** (`autoshowblendmap`): prepare geometry automatically when turning a paint mode on.
 - **Turn painting off when this panel closes** (`disableblendpaintonuiclose`): reset **Paint mode** to **Off** when closing the Blendmap paint Tool panel.
 
-## Custom brushes and exporting
+## Custom brushes
 
-- Place greyscale images in `blendbrush/` inside your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) directory to use them as custom brushes. The resulting blendmap is packed into the map file, so other players do not need your custom brush images.
-- Run `dumpblendtexs` to export greyscale images of the map's blendmap into your user data directory.
+Place greyscale images in `blendbrush/` inside your [user data](../FAQ#where-do-i-find-screenshots-logs-and-other-user-data) directory to use them as custom brushes. The resulting blendmap is packed into the map file, so other players do not need your custom brush images.
 
 ## Keys
 
@@ -67,4 +66,4 @@ Click the toolbar's **Blendmap paint** button to open the **Blendmap paint** Too
 | `P` | Cycle **Paint mode** |
 | `Shift` + left click | Rotate brush a quarter turn (also `Shift` + right click in cursor mode, or right click in mouse look) |
 | `Shift` + wheel | Step brush scale by 0.125 |
-| `F8` | Recalculate geometry, normals, cubemaps and blending (legacy `F4`) |
+| `F8` | Recalculate geometry, normals, cubemaps and blending |

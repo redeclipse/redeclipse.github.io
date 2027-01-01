@@ -10,16 +10,16 @@ redirect_from:
 ---
 * TOC
 {:toc}
-The Entities Tool panel selects, places, links, searches, unifies and edits map entities, and manages entity templates and map model slots. Press `F6` (or the toolbar's **Entities** button) to open it in its dock (see [Tool panels](Interface#tool-panels)). For what each entity type does and its attributes, see [Entities](Entities).
+The **Entities** Tool panel selects, places, links, searches, unifies and edits map entities, and manages entity templates and map model slots. Click **Entities** on the toolbar or open **Tools** → **Entities panel** (`F6`) to open it in its dock (see [Tool panels](Interface#tool-panels)). For what each entity type does and its attributes, see [Entities](Entities).
 
-Keys here are the default bind preset's. Where the legacy preset differs, it is noted as "legacy"; see [Bind presets](Interface#bind-presets).
+Keys here are the default bind preset's; see [Bind presets](Interface#bind-presets) for legacy keys.
 
 ## Options
 
 The **Options** section at the top of the Entities Tool panel controls selection, snapping and drop placement:
 
 - **Snap entities**: toggle entity snapping while dragging ([`entselsnap`](../variables/Editing)).
-- Snap mode dropdown: **Snap to grid** or **Snap to ents** ([`entselsnapmode`](../variables/Editing)). Press `Shift+C` (legacy `Ctrl+Shift+C`) to cycle it. Holding `Shift` while dragging flips snapping temporarily.
+- Snap mode dropdown: **Snap to grid** or **Snap to ents** ([`entselsnapmode`](../variables/Editing)). You can also open **Edit** → **Cycle snap mode** (`Shift+C`). Holding `Shift` while dragging flips snapping temporarily.
 - **Select entities**: allow selecting entities ([`entediting`](../variables/Editing)).
 - **Select bounding boxes**: allow selecting entities by their bounding boxes ([`entselmapmodelbox`](../variables/Editing)).
 - Entity drop dropdown: **Drop on camera**, **Drop on floor**, **Drop on selection** or **Drop on selection floor** ([`entdrop`](../variables/Editing)).
@@ -35,11 +35,11 @@ Expand **More options** for:
 
 - Left click an entity to select it; hold `Shift` to add or remove from the selection. Hovering shows its type and attributes next to the cursor.
 - When multiple entities overlap under the cursor, right click opens a menu listing each with its differing attributes and **Select all**.
-- `N`: select all entities inside the selection box (`entselect insel`).
-- `End`: deselect all entities (`entcancel`).
-- `C` (legacy `Shift+C`): grab and move selected entities; `Alt+C` adds every entity under the cursor. Drag along an axis arrow to move along that axis; `X`, `Y`, `Z` (legacy `Shift+X`, `Shift+Y`, `Shift+Z`) lock a move to that axis.
-- `,` (comma) + wheel: cycle focus between selected entities (`entautoview`).
-- `Delete` or `Backspace`: delete the selected entities.
+- Open **Select** → **Select entities in selection** (`N`) to select all entities inside the selection box.
+- Open **Select** → **Deselect entities** (`End`) to deselect all entities.
+- `C`: grab and move selected entities; `Alt+C` adds every entity under the cursor. Drag along an axis arrow to move along that axis; open **Select** → **Focus axis: X** / **Y** / **Z** (`X`, `Y`, `Z`) to lock a move to that axis.
+- Open **Select** → **Cycle entity focus** (`,` + wheel) to cycle focus between selected entities.
+- Click **Delete** on the toolbar or in the **Entities** Tool panel, open **Edit** → **Delete entities**, or press `Delete` / `Backspace` to delete the selected entities.
 
 The **entities selected** list shows every selected entity by type and index: click to view it, or right click for **Remove from selection** and **Set active**.
 
@@ -68,7 +68,7 @@ With a compatible entity selection, a live viewport preview of the active entity
 - **Position**: X, Y, Z coordinates (or move offset when **Incremental** is on).
 - The entity type's dedicated editor (all 23 types have one: `light`, `lightfx`, `mapmodel`, `envmap`, `particles`, `sound`, `soundenv`, `decal`, `wind`, `rail`, `camera`, `mapui`, `playerstart`, `weapon`, `teleport`, `actor`, `trigger`, `pusher`, `physics`, `worldcol`, `affinity`, `checkpoint` and `route`).
 - Hold `1`–`9` (or `0` for attribute 10) + wheel to step attributes 1–10 directly, or press `.` to edit via [`entset`](../variables/Editing).
-- Common groups shared across types include **Palette** (**Type**, **Id**, **Enforce**), **Variant** (**Map variant** and **FX Level** 1–3; see [Fxlevels](Fxlevels)), **Game mode** / **Game mutators** (with **Normal** / **Inverted**), and **Flags**.
+- Common groups shared across types include **Palette** (**Type**, **Id**, **Enforce**), **Variant** (**Map variant** and **FX Level** 1–3; see [Fxlevels](fx/Levels)), **Game mode** / **Game mutators** (with **Normal** / **Inverted**), and **Flags**.
 
 For what each entity type's attributes mean, see [Entities](Entities).
 
@@ -83,7 +83,7 @@ Click **Unify** with at least two entities selected to copy attributes from the 
 
 ## Search entities
 
-Press `Ctrl+F` (or click **Search**) to select entities matching filter criteria:
+Click **Search** in the **Entities** Tool panel or open **Select** → **Search entities** (`Ctrl+F`) to select entities matching filter criteria:
 
 - **Limit to selection**: search only inside the current selection box.
 - **Selected**: populate filters from the currently selected entity.
@@ -95,7 +95,7 @@ Press `Ctrl+F` (or click **Search**) to select entities matching filter criteria
 
 ## Entity templates
 
-Press `Ctrl+E` (or click **Templates**) to manage reusable entity presets and place them rapidly:
+Click **Templates** in the **Entities** Tool panel or open **Tools** → **Entity templates** (`Ctrl+E`) to manage reusable entity presets and place them rapidly:
 
 - **Templates:** dropdown picks a template collection; icon buttons beside it **Remove list**, **Duplicate list**, **New list** and **Rename list**.
 - Template list: click to select a template, click the cross to remove it, or right click for **Select matching instances**.
@@ -106,22 +106,22 @@ Press `Ctrl+E` (or click **Templates**) to manage reusable entity presets and pl
 
 ## Map model slots
 
-`mapmodel` entities pick from the map model slot list, which includes a **Search:** box and live 3D previews. Right click any map model slot for its menu:
+`mapmodel` entities pick from the map model slot list, which includes a **Search:** box, a **New** button (offline only, to register a model path as a new map model slot) and live 3D previews. Right click any map model slot for its menu:
 
 - **Remove slot** (offline only): remove the slot when no entity uses it; if an entity does, a prompt says what uses it with a button to select those entities.
-- **Cull from here** (offline only): remove unused map model slots from this one to the end of the list (`mapmodelcull`).
+- **Cull from here** (offline only): remove unused map model slots from this one to the end of the list.
 - **Select entities using it**: select every `mapmodel` entity using that slot. Also available online.
 
-**Cull map models** (removes all unused map model slots) and **Remove all map models** (removes every slot when none is in use) are in the **Tools** menu bar menu. Both are offline only and can't be undone. See [Models](Models#mapmodels) for loading models into a map.
+**Add a new map model**, **Cull map models** (removes all unused map model slots) and **Remove all map models** (removes every slot when none is in use) are in the **Tools** menu bar menu. All three are offline only, and culling or removing can't be undone. See [Models](models/#mapmodels) for loading models into a map.
 
 ## Linking entities
 
-Select two or more entities and use:
+Select two or more entities and use **Link** in the **Entities** Tool panel or the **Edit** menu:
 
-- `L`: **Chain-link entities** (`entlink`) in selection order.
-- `Shift+L`: **Star-link entities** (`entlink 1`) from the active entity to the others.
-- **Link** → **Unlink entities** (`entunlink`): remove every link to and from the selected entities, including those with entities that aren't selected.
-- **Linked** (`selentlinks`): select entities linked to the current selection.
+- **Chain-link entities** (`L`): link entities in selection order.
+- **Star-link entities** (`Shift+L`): link from the active entity to the others.
+- **Unlink entities**: remove every link to and from the selected entities, including those with entities that aren't selected.
+- Click **Linked** in the **Entities** Tool panel or open **Select** → **Select linked entities** to select entities linked to the current selection.
 
 Each time you link or unlink is an undo step of its own, and undoing a delete brings back the links the entities had, both to and from them. A link to an entity that has since been deleted isn't restored.
 
@@ -139,11 +139,10 @@ See [Linking Entities](Entities#linking-entities) for which entity types can lin
 | `N` | Select entities in selection box |
 | `End` | Deselect entities |
 | `Delete` / `Backspace` | Delete selected entities |
-| `Shift+C` | Cycle entity snap mode (legacy `Ctrl+Shift+C`) |
+| `Shift+C` | Cycle entity snap mode |
 | `L` | Chain-link selected entities |
 | `Shift+L` | Star-link selected entities |
 | `,` + wheel | Cycle entity focus |
 | `1`–`9`, `0` + wheel | Adjust attributes 1–10 |
-| `.` | Edit entity attributes directly (`entset`) |
 
-The keys of entity actions can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel. The others (`Backspace`, `1`–`9`, `0` and `.`) are set in the console with `editbind`.
+The keys of entity actions can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel.

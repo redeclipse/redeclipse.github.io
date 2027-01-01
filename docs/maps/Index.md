@@ -169,3 +169,7 @@ The maps below belong to the official Red Eclipse map rotation (`version_maplist
         </td>
     </tr>
 </table>
+
+## See Also
+- **[Former Maps](former/)** - Maps removed from the official rotation in earlier releases.
+- **[Editing](../editing/)** - Guides for building and modifying maps in the live editor.

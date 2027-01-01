@@ -11,11 +11,11 @@ redirect_from:
 {:toc}
 ## Placing and Editing Entities
 
-Use the Entities Tool panel (`F6`) to place, select, search, unify, link, snap and edit entities, or manage templates and map model slots; see [Entity Tools](Entity-Tools) for the UI and keys. You can also run `/newent <type> [attributes...]` in the console, for example `/newent light 300 180 180 180`.
+Click **Entities** on the toolbar or open **Tools** → **Entities panel** (`F6`) to place, select, search, unify, link, snap and edit entities, or manage templates and map model slots; see [Entity Tools](Entity-Tools) for the UI and keys. To place an entity, click **New** in the **Entities** Tool panel or open **Edit** → **Add entity** (`Ctrl+N`) and choose its category and type below.
 
 ## Actor
 
-`/newent actor`
+**New** → **Game entities** → **actor**
 
 Actor entities are used to spawn additional enemies in the *onslaught* mutator. If no actor entities are present within a map, they will default to use the `playerstart` entities instead.
 
@@ -23,17 +23,17 @@ An actor entity, can allow you to select specific weapons / personality of the a
 
 ## Affinity
 
-`/newent affinity`
+**New** → **Game entities** → **affinity**
 
 Affinities are entities that set the positional location of flags, capture points, bomber-balls, etc.
 These are usually placed with `modes` and `muts` set to the corresponding bitwise value for specific game modes / mutators.
 
 - **id**: the layout the affinity belongs to, like the id of a player start, weapon or actor. A map can hold up to 16 layouts, numbered 1 to 16, and each match plays one of them, picked at random from those the map uses. Entities with an id of 0 are in every layout.
-- **name**: the number of the `point_N` alias that names a [Defend and Control](../gameplay/Defend-Control) point, so `mapalias point_2 [Lab]` in the map's cfg names every affinity whose name is 2 "Lab".
+- **name**: the number of the `point_N` alias that names a [Defend and Control](../gameplay/modes/Defend-Control) point, so `mapalias point_2 [Lab]` in the map's cfg names every affinity whose name is 2 "Lab".
 
 ## Camera
 
-`/newent camera`
+**New** → **Environment entities** → **camera**
 
 Cameras are the views SpecTV, the broadcast view for spectators and players waiting to respawn, cuts between. A `normal` camera is one SpecTV can use; a `mapshot` camera only sets the view for the map's preview shot.
 
@@ -50,25 +50,25 @@ With nobody to watch, such as on an empty server, SpecTV tours the map with its 
 
 ## Checkpoint
 
-`/newent checkpoint`
+**New** → **Game entities** → **checkpoint**
 
-The `checkpoint` entity is used to track progress in the [Speedrun](../gameplay/Speedrun) game mode. When a player dies during Speedrun, they respawn at the last checkpoint.
+The `checkpoint` entity is used to track progress in the [Speedrun](../gameplay/modes/Speedrun) game mode. When a player dies during Speedrun, they respawn at the last checkpoint.
 
 ## Decal
 
-`/newent decal`
+**New** → **Environment entities** → **decal**
 
 The `decal` entity is used to project a texture onto cube geometry. This allows you to add extra detail, such as stains, logos, graffiti or even animations such as raindrops.
 
 ## Envmap
 
-`/newent envmap`
+**New** → **Environment entities** → **envmap**
 
-Creates an environment map reflecting the geometry around the entity.  The optional radius overrides the maximum distance within which glass or geometry using the  "bumpenv*" shaders will reflect from this environment map. If none is specified, the default is taken from the variable `envmapradius` (which defaults to 128 units), which may also be set in map cfgs. Environment maps are generated on a map load, or can be regenerated whilst editing using the `recalc` command.
+Creates an environment map reflecting the geometry around the entity. The optional radius overrides the maximum distance within which glass or geometry using the "bumpenv*" shaders will reflect from this environment map. If none is specified, the default is taken from **Environment maps** → **Radius** in [Map settings](Map#advanced) ([`envmapradius`](../variables/Editing#map-settings), default 128 units). Environment maps are generated on map load, or regenerated while editing by clicking **Recalculate map** on the toolbar or opening **Tools** → **Recalculate map** (`F8`).
 
 ## Light
 
-`/newent light`
+**New** → **Environment entities** → **light**
 
 The `light` entity is used to add point lights. They can be configured with the following attributes;
 
@@ -86,19 +86,21 @@ The `light` entity is used to add point lights. They can be configured with the 
 | 10 | modes    | Bitmask of game modes where the light appears
 | 11 | muts     | Bitmask of mutators where the light appears
 | 12 | variant  | Determines if the entity appears in both map variants (`0`), normal (`1`), or alternate (`2`)
-| 13 | fxlevel  | Determines if the entity is rendered based on the user's [map effects](Fxlevels) setting
+| 13 | fxlevel  | Determines if the entity is rendered based on the user's [map effects](fx/Levels) setting
 
 ## Lightfx
 
-`/newent lightfx`
+**New** → **Environment entities** → **lightfx**
 
 An entity that can linked to `light` entities, to apply additional effects such as a spotlight. When linked to a light entity, the light entity takes on the additional properties of the `lightfx`. See [Linking Entities](#linking-entities) for more information.
 
 ## Mapmodel
 
-`/newent mapmodel`
+**New** → **Environment entities** → **mapmodel**
 
-A map model, i.e. a polygon mesh rendered as md3/md5/obj/iqm which you collide against, cast shadows etc. Mapmodels are useful for interactive objects that may require an animation, or for placing detail within a map for things that cannot be made within the octree. See [Information for v2](../Information-for-v2#variants) for palette details.
+A map model, i.e. a polygon mesh rendered as md3/md5/obj/iqm which you collide against, cast shadows etc. Mapmodels are useful for interactive objects that may require an animation, or for placing detail within a map for things that cannot be made within the octree. See [Map](Map) for map variant details.
+
+Map models can reach past the edges of the map, or sit entirely outside it, which is useful for scenery such as a distant skyline. There they are drawn and cast shadows into the map as usual, but players and shots don't collide with them, and light doesn't bounce off those that are entirely outside.
 
 Two attributes set the timing of a mapmodel linked to a [trigger](#trigger), such as a door, in milliseconds, where `-1` is none:
 
@@ -127,33 +129,35 @@ Its other flags are in the **Flags** group:
 
 ## Map UI
 
-`/newent mapui`
+**New** → **Environment entities** → **mapui**
 
 Renders an in-world UI surface on the map (or proximity/visor display when triggered), with orientation, radius, scale, flags, blend, and mode/mutator/variant filters.
 
 ## Particles
 
-`/newent particles`
+**New** → **Environment entities** → **particles**
 
 Particles allow you to add fire, rain, lasers, snow, etc.
 
 The `duration` attribute is how many milliseconds particles linked to something like a [trigger](#trigger) or [pusher](#pusher) carry on for once it has set them off or switched them off. `0` uses the trigger's `duration`, or the map's `triggerduration` if there isn't one, and `-1` is none.
 
+The **Tracer** type (`26`) is a clean glowing bar with round ends, for lasers and beams. The **Tracer** section of its editor sets the colour of its core (black for white), how much of its width the core takes up, how soft and how bright its glow is, and how even its width looks from end to end.
+
 ## Physics
 
-`/newent physics`
+**New** → **Game entities** → **physics**
 
 Defines a 3D physics zone controlling movement speed (`0`), gravity (`1`), or coasting (`2`) within its box volume (`width`, `length`, `height`, `falloff`), with optional mode, mutator, and map-variant filtering.
 
 ## Playerstart
 
-`/newent playerstart`
+**New** → **Game entities** → **playerstart**
 
 Players spawn from these entities.
 
 ## Pusher
 
-`/newent pusher`
+**New** → **Game entities** → **pusher**
 
 A pusher entity gives you a push in the direction specified. These can be used for creating jumppads or boosters. The `type` attribute controls how velocity is applied:
 
@@ -169,21 +173,21 @@ Two more attributes set its timing in milliseconds, where `-1` is none:
 
 ## Rail
 
-`/newent rail`
+**New** → **Environment entities** → **rail**
 
 Entities can be linked to a rail, enabling them to move around the map along connected nodes. These are used for moving SpecTV [cameras](#camera), mapmodels, lights, particles, sounds, triggers, and other dynamic objects.
 
 ## Route
 
-`/newent route`
+**New** → **Game entities** → **route**
 
-The `route` entities are used to add possible paths that the player can follow to complete a lap in [Speedrun](../gameplay/Speedrun) mode.
+The `route` entities are used to add possible paths that the player can follow to complete a lap in [Speedrun](../gameplay/modes/Speedrun) mode.
 
-These are easier to place by using `/droproute 1` similar as to how [waypoints](Waypoints) are placed.
+These are easier to place by turning on **Drop route nodes** in the **Route** section of the **Entities** Tool panel, similar to how [waypoints](Waypoints) are placed.
 
 ## Sound
 
-`/newent sound`
+**New** → **Environment entities** → **sound**
 
 Will play a map-specific sound so long as the player is within the radius. By default (size 0), the sound is a point source. Its volume is maximal at the entity's location, and tapers off to 0 at the radius. Radius is always defined as distance from the entity's location. Sound entities can also be linked to other entities, such as mapmodels (allowing you to play a sound when a door is opened).
 
@@ -207,13 +211,13 @@ Tick **Music yields** in a sound entity's flags and the map's music grows quiete
 
 ## Sound Env
 
-`/newent soundenv`
+**New** → **Environment entities** → **soundenv**
 
 Defines a box-shaped acoustic/reverb zone (`type` environment preset index from Environment Settings, `width`, `length`, `height`, and fade parameters) that applies OpenAL EAX reverb effects to sounds heard inside the zone.
 
 ## Teleport
 
-`/newent teleport`
+**New** → **Game entities** → **teleport**
 
 A teleport entity does exactly what you'd expect. Linking two of these together will act as arrival/destination for a teleport mechanism.
 
@@ -221,7 +225,7 @@ The `wait` attribute is how many milliseconds pass before the same player can us
 
 ## Trigger
 
-`/newent trigger`
+**New** → **Game entities** → **trigger**
 
 A trigger is used to create events. For example; A proximity trigger will allow you to open a door automatically when a player enters the radius of the trigger entity. Triggers are mostly useful when linked to other entities.
 
@@ -247,19 +251,19 @@ The `state` changes how it does that:
 
 ## Weapon
 
-`/newent weapon`
+**New** → **Game entities** → **weapon**
 
-The `weapon` entity is used to place [weapon](../gameplay/Weapons-Guide) spawns within a map.
+The `weapon` entity is used to place [weapon](../gameplay/weapons/) spawns within a map.
 
 ## Wind
 
-`/newent wind`
+**New** → **Environment entities** → **wind**
 
 A wind entity allows a [mapmodel](#mapmodel) with wind vertex painting (and optional linked sound entities) to sway dynamically with simulated wind.
 
 ## World Colour
 
-`/newent worldcol`
+**New** → **Game entities** → **worldcol**
 
 Modifies or blends active world, palette, and material colour slots (`type` blend operation, `flags`, `value` strength, `select` bitmask, `modes`, `muts`, `variant`), useful for dynamic lighting/colour transitions or per-variant styling.
 

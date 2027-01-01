@@ -11,30 +11,29 @@ redirect_from:
 {:toc}
 Material volumes mark regions of a map that behave or render differently from ordinary geometry: liquids, fog, glass, invisible barriers, climbable surfaces, hazards and lighting masks. Press `F2` to enter or leave edit mode.
 
-Keys here are the default bind preset's. Where the legacy preset differs, it is noted as "legacy"; see [Bind presets](Interface#bind-presets). Applying a material acts on the selection (see [Selecting](Geometry#selecting)).
+Keys here are the default bind preset's; see [Bind presets](Interface#bind-presets) for legacy keys. Applying a material acts on the selection (see [Selecting](Geometry#selecting)).
 
 ## Applying materials
 
-- `M` (legacy `Ctrl+M`): open the **Set material volume** pie menu under the cursor. Pick a material to apply it to the selection; **Water**, **Lava**, **Fog** and **Glass** open a second pie menu to choose variant `#1` to `#4`.
-- `Ctrl+M` (legacy `M`): toggle the material volume overlay ([`showmat`](../variables/Editing#materials)). Click **Materials** among the [view toggles](Interface#view-toggles) to choose whether **Substances**, **Clips** and **Other** are shown.
-- `F7`: open the **Material volumes** Tool panel in its dock (see [Tool panels](Interface#tool-panels)).
-- Console: [`editmat`](../variables/Editing#materials) `<type> [filtermat] [filterstyle]`, or the shorthand command for each material below.
+- Click **Material volumes** on the toolbar or open **Tools** → **Material volumes panel** (`F7`) to open the **Material volumes** Tool panel in its dock (see [Tool panels](Interface#tool-panels)).
+- Click **Set material volume** at the top of the **Material volumes** Tool panel, open **Edit** → **Set material volume** in the menu bar, or press `M` to open the material pie menu under the cursor. Pick a material to apply it to the selection; **Water**, **Lava**, **Fog** and **Glass** open a second menu to choose variant `#1` to `#4`.
+- Click **Materials** among the [view toggles](Interface#view-toggles) at the bottom left to choose whether **Substances**, **Clips** and **Other** are shown, or open **View** → **Toggle material volume overlay** (`Ctrl+M`) to turn the overlay on and off ([`showmat`](../variables/Editing#materials)).
 
-| Command | Name | Variants | Effect |
-| :--- | :--- | :--- | :--- |
-| `air` | Air | — | Removes any material from the selected volume |
-| `water` | Water | `water`–`water4` | Liquid volume with surface, depth fog, edge foam and waterfall faces |
-| `lava` | Lava | `lava`–`lava4` | Glowing liquid volume that burns actors and players |
-| `volfog` | Fog | `volfog`–`volfog4` | Volumetric fog region |
-| `clip` | Clip | — | Blocks players and actors; projectiles and particles pass through |
-| `death` | Death | — | Instantly kills players and projectiles touching it |
-| `alpha` | Alpha | — | Makes cube geometry inside translucent (configured per texture variant via [`valpha`](../variables/Editing#texture-slots)) |
-| `glass` | Glass | `glass`–`glass4` | Simple refractive glass surface |
-| `noclip` | Noclip | — | Removes collision so players and projectiles pass through solid cubes |
-| `ladder` | Ladder | — | Allows climbing vertical geometry inside the volume |
-| `hurt` | Hurt | — | Periodically damages players touching it, with optional residual effects |
-| `aiclip` | AI-Clip | — | Prevents AI players and the waypoint dropper from entering |
-| `nogi` | No-GI | — | Excludes geometry inside from global illumination calculations |
+| Material | Variants | Effect |
+| :--- | :--- | :--- |
+| **Air** | — | Removes any material from the selected volume |
+| **Water** | 1–4 | Liquid volume with surface, depth fog, edge foam and waterfall faces |
+| **Lava** | 1–4 | Glowing liquid volume that burns actors and players |
+| **Fog** | 1–4 | Volumetric fog region |
+| **Clip** | — | Blocks players and actors; projectiles and particles pass through |
+| **Death** | — | Instantly kills players and projectiles touching it |
+| **Alpha** | — | Makes cube geometry inside translucent (configured per texture variant under **Alpha** in the **Textures** Tool panel) |
+| **Glass** | 1–4 | Simple refractive glass surface |
+| **Noclip** | — | Removes collision so players and projectiles pass through solid cubes |
+| **Ladder** | — | Allows climbing vertical geometry inside the volume |
+| **Hurt** | — | Periodically damages players touching it, with optional residual effects |
+| **AI-Clip** | — | Prevents AI players and the waypoint dropper from entering |
+| **No-GI** | — | Excludes geometry inside from global illumination calculations |
 
 ## The Material volumes Tool panel
 
@@ -118,7 +117,7 @@ Not available online; editing calls `editslot` on the material slot.
 
 These apply to every water variant, in both map variants:
 
-- **Waves**: move the water's surface up and down (`vertwater`). Recalculate the map (`F8`, legacy `F4`) after changing it.
+- **Waves**: move the water's surface up and down (`vertwater`). Click **Recalculate map** on the toolbar or open **Tools** → **Recalculate map** (`F8`) after changing it.
 - **Wave grid**: size of the grid waves are drawn on near the camera, as a power of two; lower is finer and slower (`watersubdiv`).
 - **Caustics scale**: size of the ripples of light under water, `0` for none (`causticscale`).
 - **Caustics contrast**: strength of the ripples of light (`causticcontrast`).
@@ -241,8 +240,8 @@ Values are per [`hurtdamage`](../variables/Editing#materials) / [`hurtresidual`]
 | Key | Action |
 | :--- | :--- |
 | `F7` | Open or close the Material volumes Tool panel |
-| `M` | Set material volume pie menu (legacy `Ctrl+M`) |
-| `Ctrl+M` | Toggle the material volume overlay (legacy `M`) |
-| `KP1`–`KP9` | Apply `air`, `alpha`, `water`, `lava`, `clip`, `noclip`, `aiclip`, `death`, `ladder` directly (`config/setup.cfg`) |
+| `M` | Set material volume pie menu |
+| `Ctrl+M` | Toggle the material volume overlay |
+| `KP1`–`KP9` | Apply Air, Alpha, Water, Lava, Clip, Noclip, AI-Clip, Death, Ladder directly |
 
-The keys of the material actions (`F7`, `M`, `Ctrl+M`) can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel. The keypad shortcuts (`KP1`–`KP9`) are set in the console with `editbind`.
+The keys of the material actions (`F7`, `M`, `Ctrl+M`) can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel.

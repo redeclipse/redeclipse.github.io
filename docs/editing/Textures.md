@@ -9,24 +9,23 @@ redirect_from:
 ---
 * TOC
 {:toc}
-Textures cover the faces of a map's cubes. Each one comes from a texture slot in the map's list, and a variant of a slot changes how it is drawn: its scale, offset, rotation, colour and more. The Textures Tool panel picks, applies and edits them. Press `F2` to enter or leave edit mode, and [`newmap`](../variables/Editing) gives an empty world to try things on.
+Textures cover the faces of a map's cubes. Each one comes from a texture slot in the map's list, and a variant of a slot changes how it is drawn: its scale, offset, rotation, colour and more. The **Textures** Tool panel picks, applies and edits them. Press `F2` to enter or leave edit mode, and use **File** → **Start a new map** in the menu bar for an empty world to try things on.
 
-Keys here are the default bind preset's. Where the legacy preset differs, it is noted as "legacy"; see [Bind presets](Interface#bind-presets). Texturing acts on the selection, so select some cubes first (see [Selecting](Geometry#selecting)).
+Keys here are the default bind preset's; see [Bind presets](Interface#bind-presets) for legacy keys. Texturing acts on the selection, so select some cubes first (see [Selecting](Geometry#selecting)).
 
 ## Applying textures
 
-- `T`: apply the texture picked in the Textures Tool panel to the selected side of the selection. Legacy `Y`, and `T` still works.
-- `Ctrl+T`: apply it to every face of the selected cubes.
-- `Shift+T`: get the texture of the selection, picking it in the Textures Tool panel. Legacy `J`, and `Shift+T` still works.
-- `I` + wheel: apply the map's textures to the selection one after another, starting from the last one used. The Textures Tool panel picks each one as it goes. The same key in both presets.
-- `-`: switch between texturing only the selected side and every face of the selected cubes ([`allfaces`](../variables/Editing)), the panel's **All cube faces**.
-- `F8`: recalculate the map's geometry, normals, cubemaps and blending ([`calclight`](../variables/Editing)), which brings blendmap paint and normal maps up to date after editing. Legacy `F4`.
+- Click **Textures** on the toolbar or open **Tools** → **Texture panel** (`F4`), pick a texture from the list, and click **Apply** (or double-click the texture, open **Edit** → **Apply texture**, or press `T`) to apply it to the selected side.
+- Open **Edit** → **Apply texture on all faces** (`Ctrl+T`) to apply the picked texture to every face of the selected cubes, or turn on **All cube faces** (`-`) in the **Textures** Tool panel.
+- Click **Get** in the **Textures** Tool panel or open **Edit** → **Get texture** (`Shift+T`) to pick the selection's texture.
+- Hold `I` and turn the mouse wheel to step through the map's textures directly on the selection, starting from the last one used.
+- Click **Recalculate map** on the toolbar or open **Tools** → **Recalculate map** (`F8`) to update geometry, normals, cubemaps and blending after editing.
 
 The texture under the selection is the one on the first solid cube in it, on the selected side.
 
 ## The Textures Tool panel
 
-`F4` (legacy `Shift+F1`) opens it in its dock, as does the toolbar's **Textures** button (see [Tool panels](Interface#tool-panels)).
+Click **Textures** on the toolbar or open **Tools** → **Texture panel** (`F4`) to open it in its dock (see [Tool panels](Interface#tool-panels)).
 
 ### Picked texture
 
@@ -203,19 +202,19 @@ The back arrow on its title bar returns to Textures.
 
 ## Blend painting
 
-The toolbar's **Blendmap paint** button opens the Blendmap paint Tool panel, and `P` cycles the paint mode. Painting brings out each texture's blend layer, set in [Blending](#blending). See [Blendmap](Blendmap).
+Click **Blendmap paint** on the toolbar or open **Tools** → **Blendmap paint panel** to open the Blendmap paint Tool panel, or press `P` to cycle the paint mode. Painting brings out each texture's blend layer, set in [Blending](#blending). See [Blendmap](Blendmap).
 
 ## Keys
 
 | Key | Action |
 | :--- | :--- |
-| `F4` | Textures Tool panel (legacy `Shift+F1`) |
-| `T` | Apply the picked texture (legacy `Y`; `T` still works) |
+| `F4` | Textures Tool panel |
+| `T` | Apply the picked texture |
 | `Ctrl+T` | Apply the picked texture to every face of the selected cubes |
-| `Shift+T` | Get the selection's texture (legacy `J`; `Shift+T` still works) |
+| `Shift+T` | Get the selection's texture |
 | `I` + wheel | Apply the map's textures one after another, from the last used |
 | `-` | Texture every face of the selected cubes, or only the selected side |
-| `F8` | Recalculate geometry, normals, cubemaps and blending (legacy `F4`) |
+| `F8` | Recalculate geometry, normals, cubemaps and blending |
 | `P` | Cycle the blend paint mode |
 
 The keys of the texture actions can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel.

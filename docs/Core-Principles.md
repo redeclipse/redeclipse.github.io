@@ -17,7 +17,7 @@ The core principles for how RE2 gameplay is designed. This does not cover the sp
     - Complaining about how you dislike the game is akin to walking into a soup kitchen and yelling at the volunteer cook.
     - "I think the broth is a little salty" is not a problem, but "WTF the last cook was doing a way better job and you've ruined it" is an unacceptable way to confront the people who work on the game.
 
-### Gameplay Principles
+## Gameplay Principles
 
 1. Objects exist only if they have a gameplay reason to exist.
     - Redundant mechanics and arbitrarily applied assets are clutter and distracting.
@@ -65,7 +65,7 @@ The core principles for how RE2 gameplay is designed. This does not cover the sp
     - People have good intuitions about how physics work and these intuitions should be entertained whenever it does not have to defer to the gameplay in order to meet the constraints of the other criteria.
     - Reality is a comfortable blanket, not a straitjacket. Video games are played to not have to deal with the inconvenient minutiae of real life.
 
-### Pragmatic Constraints
+## Pragmatic Constraints
 
 1. Weapons and gameplay are designed for the game as it exists, not as it might be.
     - The game is not owed maps and future assets can't be counted on to exist until they actually exist.

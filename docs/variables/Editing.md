@@ -55,8 +55,16 @@ Editing maps: entities, the map's settings, its lighting and sky, textures and m
 | `lodmodels` | turns on using simpler versions of models when they are small on screen | `boolean` |
 | `lodmodelshadow` | sets how many levels simpler map models are in shadows than they are on screen | `value` |
 | `lodmodelscale` | sets how large models count as on screen when choosing their detail, higher keeps detail further away | `value` |
+| `lodmodelmargin` | sets how much smaller than its switching size a model has to get before it loses detail, as a fraction of that size, so it doesn't flicker between the two | `value` |
+| `lodmodelerror` | sets how many pixels the shape of a model can be out by on screen for a simpler version of it to be used, for the versions measured by `modellodwrite`; higher switches sooner | `pixels` |
 | `mdllod` | sets a simpler version of the model to use beyond this distance at 1080p, and nearer or further at other views | `name distance` |
 | `mdllodpixels` | sets a simpler version of the model to use when it is narrower on screen than this many pixels | `name pixels` |
+| `mdlloderror` | sets a simpler version of the model to use once its shape can't be told apart, going by how far out it is as a fraction of the model's width; `modellodwrite` fills in the error and the checksum, and a size in `mdllodpixels` is used instead where there is one | `name [error checksum]` |
+| `modellodcheck` | prints which simpler versions of a model, or of those in a folder or everywhere, haven't been measured for `mdlloderror` or have changed since, returning how many, or -1 if there are none there | `[folder]` |
+| `modellodwrite` | measures the simpler versions of a model, or of those in a folder or everywhere, where a `mdlloderror` line needs it, and writes their configs to the lods folder in your home folder, to copy over the originals, returning 1 if they could all be measured | `[folder]` |
+| `modellodreport` | measures every simpler version of a model, or of those in a folder or everywhere, and prints the size on screen that gives each next to the one it's used at, without writing anything | `[folder]` |
+| `mdlcullpixels` | sets how many pixels wide scenery has to be on screen to be drawn, 0 for any size | `pixels` |
+| `mdlculldissolve` | sets how much wider than `mdlcullpixels` scenery starts to dissolve, as a fraction of it, 0 to disappear at once | `value` |
 | `modeleditor` | opens the Model Editor, on the given host model when given one | `[model]` |
 | `modeledithost` | sets the Model Editor's host model, kept for next time | `model` |
 | `modeleditattached` | sets the models the Model Editor attaches to its host, as pairs of model and tag, kept for next time | `list` |

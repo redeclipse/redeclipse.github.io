@@ -65,7 +65,7 @@ Movement bindings can be customised under **Settings > Controls > Movement**.
 
 ## Weapons & Parkour
 
-Your [weapons](Weapons-Guide) directly affect your mobility and open up additional movement techniques:
+Your [weapons](weapons/) directly affect your mobility and open up additional movement techniques:
 
 - **Weapon Weight & Speed**: Heavier weapons in your inventory increase your weight (making you fall faster) and reduce your movement speed, while firing, reloading, cooking, or zooming temporarily slows movement and impulse speed. Conversely, melee weapons like the **Energy Sword** and **Jetsaw** give a small speed and impulse boost during their secondary attacks and lunge you forward (`kickpush`).
 - **Weapon Recoil Boosting**: Weapons with strong self-knockback—such as the **Flame Thrower** secondary airblast, **Shotgun**, **Plasma Inductor** secondary, **Rocket Launcher**, and **Frag Grenade**—can be fired opposite your travel direction in mid-air to extend airtime or gain bursts of speed. Crouching on the ground negates weapon recoil pushback.

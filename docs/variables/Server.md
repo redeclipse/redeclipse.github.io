@@ -87,6 +87,7 @@ Running a server: its settings, the privileges needed for each action, moderatio
 | `maxalivethreshold` | when maxalive is on, always allow at least this fraction of connected clients to be alive | `value` |
 | `spawnrotate` | spawn point rotation;<br>0 = let client decide, 1 = sequence, 2 = random | `value` |
 | `spawnprotect` | time in milliseconds after spawning players cannot be damaged | `milliseconds` |
+| `spawnfadetime` | how long a player or enemy takes to appear once they've spawned, or until they attack or take an objective; 0 = at once | `milliseconds` |
 | `duelprotect` | time in milliseconds after spawning players cannot be damaged in duel/survivor matches | `milliseconds` |
 | `instaprotect` | time in milliseconds after spawning players cannot be damaged in instagib matches | `milliseconds` |
 | `protectbreakshoot` | determines if firing a weapon breaks spawn protection | `value` |

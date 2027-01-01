@@ -9,7 +9,7 @@ redirect_from:
 ---
 * TOC
 {:toc}
-The Map settings Tool panel configures map metadata, player count, team swapping, the shown map variant, asset packs, advanced lighting/geometry settings and map file actions. Press `Shift+F5` (or click the map button in the centre of the toolbar) to open it in the centre (see [Tool panels](Interface#tool-panels)).
+The **Map settings** Tool panel configures map metadata, player count, team swapping, the shown map variant, asset packs, advanced lighting/geometry settings and map file actions. Click the map button in the centre of the toolbar or open **File** → **Map settings** (`Shift+F5`) to open it in the centre (see [Tool panels](Interface#tool-panels)).
 
 Saving, **Save as** and **New map** are also in the toolbar and the **File** menu bar menu.
 
@@ -28,7 +28,7 @@ Below the map preview thumbnail:
 
 - **Number of players**: recommended player count (`numplayers`).
 - **Maximum players**: most players the map is meant for, `0` for three times the number of players ([`maxplayers`](../variables/Gameplay)).
-- **Team auto-swap**: swap teams at half time — **Don't swap** (`0`), **Swap on CTF/DAC/BB** (`1`, affinity modes) or **Swap on all team modes** (`2`, modes with team spawns; `3` forces swapping in the console) (`mapbalance`).
+- **Team auto-swap**: swap teams at half time — **Don't swap** (`0`), **Swap on CTF/DAC/BB** (`1`, affinity modes), **Swap on all team modes** (`2`, modes with team spawns) or **Force swap** (`3`, all modes) (`mapbalance`).
 - **Route names**, **Route colours**: a name and a hex colour for each speedrun route, in order ([`routenames`, `routecolours`](../variables/Editing#map-settings)).
 
 ## Obituaries
@@ -51,8 +51,9 @@ Click **Redraw minimap** to see changes to these.
 ## Map variant
 
 - **Shown map variant**: switch between **Default** and **Alternate** ([`forcemapvariant`](../variables/General#maps)).
+- **Copy Default to Alternate** / **Copy Alternate to Default**: copy all variant settings from one variant to the other, asking for confirmation first.
 
-Many environment, material and deathplane variables have a matching `alt` variant, and entities can filter by variant. See [World settings](../variables/Editing#world-settings) for copying values between variants with `copyvariantvars`.
+Many environment, material and deathplane variables have a matching `alt` variant, and entities can filter by variant.
 
 ## Asset pack
 
@@ -60,7 +61,7 @@ Many environment, material and deathplane variables have a matching `alt` varian
 
 ## Advanced
 
-Expand **Advanced** for these. Changes to **Normal smoothing**, **Environment maps**, **Max. grid merge size** and **Min. face clip size** show once the map is recalculated (`F8`, legacy `F4`):
+Expand **Advanced** for these. Changes to **Normal smoothing**, **Environment maps**, **Max. grid merge size** and **Min. face clip size** show once you click **Recalculate map** on the toolbar or open **Tools** → **Recalculate map** (`F8`):
 
 - **Normal smoothing**: **Angle** (`lerpangle`), **Subdivision** (`lerpsubdiv`) and **Min. grid** (`lerpsubdivsize`).
 - **Environment maps**: **Radius** of `envmap` entities that don't set their own (`envmapradius`) and **Shape** of the area each covers, **Sphere** or **Box** (`envmapbb`).
@@ -76,21 +77,21 @@ Expand **Advanced** for these. Changes to **Normal smoothing**, **Environment ma
 
 ## Save as
 
-Open **Save as** from the toolbar, **File** menu, or `Ctrl+Shift+S` (legacy `Shift+F8`).
+Click **Save as** on the toolbar or open **File** → **Save as** (`Ctrl+Shift+S`).
 
-- **File name**: name to save the map under (`savemap`).
+- **File name**: name to save the map under.
 - **Save**: save the map under that name (disabled while empty).
 
 ## New map
 
-Open **New map** from **Start a new map** in Map settings or the **File** menu.
+Click **Start a new map** in **Map settings** or open **File** → **Start a new map** in the menu bar.
 
 - **Size**: dropdown for the new map size (`gridpower` 10–14).
-- **Create**: create the empty map ([`newmap`](../variables/Editing#map-settings)) and close the Tool panel.
+- **Create**: create the empty map and close the Tool panel.
 
 ## Saving and revisions
 
-- `Ctrl+S` (legacy `F8`): save the map ([`savemap`](../variables/Editing#map-settings)) and increment [`maprevision`](../variables/Editing#map-values), shown on the toolbar's map button (`r<N>`).
+- Click **Save** on the toolbar or open **File** → **Save** (`Ctrl+S`) to save the map and increment [`maprevision`](../variables/Editing#map-values), shown on the toolbar's map button (`r<N>`).
 - Saving writes geometry, entities, blendmap and world settings to the `.mpz` file, and slots (textures, decals, mapmodels, map sounds, sound environments) to the map's `.cfg` file.
 - For limits and behaviour when editing together on a server, see [Editing online](Geometry#editing-online).
 
@@ -99,7 +100,7 @@ Open **New map** from **Start a new map** in Map settings or the **File** menu.
 | Key | Action |
 | :--- | :--- |
 | `Shift+F5` | Open or close Map settings |
-| `Ctrl+S` | Save map (legacy `F8`; `Ctrl+S` still works) |
-| `Ctrl+Shift+S` | Save as (legacy `Shift+F8`; `Ctrl+Shift+S` still works) |
+| `Ctrl+S` | Save map |
+| `Ctrl+Shift+S` | Save as |
 
 The keys of map actions can be changed in the [Editor bindings](Interface#editor-bindings) Tool panel.

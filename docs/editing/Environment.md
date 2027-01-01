@@ -9,7 +9,7 @@ redirect_from:
 ---
 * TOC
 {:toc}
-The Environment Tool panel configures the sky, clouds, atmosphere, fog, sunlight, global illumination, heat haze, wind, grass animation, map sounds, sound environments and weather. Press `F5` (or the toolbar's **Environment** button) to open it in its dock (see [Tool panels](Interface#tool-panels)).
+The **Environment** Tool panel configures the sky, clouds, atmosphere, fog, sunlight, global illumination, heat haze, wind, grass animation, map sounds, sound environments and weather. Click **Environment** on the toolbar or open **Tools** → **Environment panel** (`F5`) to open it in its dock (see [Tool panels](Interface#tool-panels)).
 
 Most tabs display a table with **Default** and **Alternate** columns so both map variants ([`forcemapvariant`](../variables/General#maps)) can have different settings. **Templates** in the top right opens the template wizard (**Temperate**, **Hot**, **Low fog**, **Foggy**, **Overcast**, **Before storm**, **Sandstorm**) with **Mode** (**Day** / **Night**), **Time**, **Clouds**, **Apply as:** **Default** or **Alternate**, and **Close**.
 

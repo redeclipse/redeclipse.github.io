@@ -153,12 +153,13 @@ Settings for each mode, and the aliases that pick a mode and its mutators.
 | `janitorprizefloat` | flying height multiplier for a janitor with a prize | `value` |
 | `janitorfullfloat` | flying height multiplier for a full janitor | `value` |
 | `janitorbalance` | number of janitors is the players and bots in the match times this | `value` |
-| `janitorjunktime` | fraction of their lifetime after which shell casings and vanities become junk | `value` |
+| `janitorjunktime` | fraction of their lifetime after which bodies, shell casings and vanities become junk | `value` |
 | `janitorjunkitems` | fraction of their lifetime after which dropped items become junk | `value` |
 | `janitorjunkdebris` | fraction of their lifetime after which giblets and debris become junk | `value` |
 | `janitorjunkmessy` | scale all junk delays by this much in messy modes | `value` |
 | `janitorsuckdist` | distance within which janitors suck up junk | `distance` |
 | `janitorsuckspeed` | speed at which janitors suck up junk | `value` |
+| `janitorbodytime` | time a janitor has to be within janitorsuckdist of a body, and see it, to take it | `milliseconds` |
 | `janitorreject` | distance at which janitors reject junk | `distance` |
 | `janitorvanities` | list of vanity items for janitors | `list` |
 

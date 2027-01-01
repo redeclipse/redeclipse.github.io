@@ -30,10 +30,10 @@ Edit mode starts in cursor mode: the mouse moves a cursor for the toolbar and To
 The menu bar across the top of the screen holds every editor action by name, with its key beside it. It is hidden until it is needed: rest the cursor on the top edge of the screen in cursor mode, or press and release `Alt` on its own. It slides in, stays while a menu is open, and slides away again when the cursor leaves it, or on another lone `Alt`. While it shows, the toolbar and docks move down under it.
 
 - **File**: start a new map, save, save as, download the map, reload it, Map settings, enlarge and shrink the map, and the main menu.
-- **Edit**: undo, redo, copy, paste, delete, flip, rotate 90°; apply, get and replace textures; set a material volume; add, delete, link, unlink and unify entities, and the entity snap mode.
+- **Edit**: undo, redo, copy, paste, save prefab, load prefab, delete, flip, rotate 90°; apply, get and replace textures; set a material volume; add, delete, link, unlink and unify entities, and the entity snap mode.
 - **Select**: focus an axis; select the entities in the selection or the linked ones, deselect, search and cycle entities.
-- **View**: cursor mode, the outline and grid views, fullbright, no textures, the material overlay and physics layers, and collapsing either dock.
-- **Tools**: every Tool panel, the waypoint actions, recalculating the map, culling textures, culling decals, removing all decals, culling map models, removing all map models, new texture slots and decals, Editor settings, Editor bindings and action search.
+- **View**: cursor mode, the outline and grid views, fullbright, no textures, the material overlay and physics layers, showing or hiding the minimap, and collapsing either dock.
+- **Tools**: every Tool panel, the waypoint actions (including saving waypoints), recalculating the map, culling textures, culling decals, removing all decals, adding, culling and removing map models, new texture slots and decals, Editor settings, Editor bindings and action search.
 - **Help**: help for the Tool panel under the cursor (`F1`), each editing page, and action search.
 
 Click a menu's name to open it; with one open, move along the bar to open the others.
@@ -142,7 +142,7 @@ To have it done for you, set **Minimap redraw delay** in [Editor settings](#edit
 
 ## Action search
 
-`F3` opens **Search** in the centre. Every editor action has a name, and many Tool panel settings are listed too.
+Click **Search action** on the toolbar or open **Tools** → **Search action** (`F3`) to open **Search** in the centre. Every editor action has a name, and many Tool panel settings are listed too.
 
 - Type part of a name and the results show as you type. Up to 20 results are shown.
 - An action result shows its key in blue and its category: AI, Editor, Entities, Environment, Map, Materials, Physics, Shapes or Textures. A wheel icon and a `+` mean hold the key and turn the mouse wheel.
@@ -173,7 +173,7 @@ The Image editor opens from an image field's right click menu (**Edit image**).
 
 ## Help
 
-- `F1`, the toolbar's **Help** button, or **Help** in the Help menu: open the documentation page of the Tool panel under the cursor, at its heading. With no Tool panel under the cursor, or one whose page isn't written yet, it opens these editing pages.
+- Click **Help** on the toolbar, open **Help** → **Help** in the menu bar, or press `F1`: open the documentation page of the Tool panel under the cursor, at its heading. With no Tool panel under the cursor, or one whose page isn't written yet, it opens these editing pages.
 - The **?** on a Tool panel's title bar, and on a section heading, open its page the same way. They only show when the page exists.
 - The Help menu lists each editing page, and the Map Editor, under Dev Tools in the main menu, has a **Documentation** button.
 
@@ -192,6 +192,7 @@ Open it with the toolbar's Editor settings button, or the Tools menu.
 - **Undo size (MB)**: memory kept for undo ([`undomegs`](../variables/Editing)).
 - **Lock non-multiplayer functionality**: when editing online, turn off the edits other players can't receive, such as adding texture slots, map sounds and waypoints, and refuse an undo too big to send to them rather than undoing it only on your map.
 - **Offset selection grid**: draw the selection grid slightly off the surfaces.
+- **Show paste preview**: draw a translucent preview of copied geometry before pasting ([`pastepreview`](../variables/Editing)).
 - **Default auto-apply during texture edit**: turn on auto-apply while editing a texture variant.
 - **Free value scrolling**: the wheel steps values without `Shift`. It can get in the way of scrolling a Tool panel.
 

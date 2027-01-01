@@ -7,6 +7,8 @@ permalink: /docs/Install-Guide
 redirect_from:
   - /docs/Install_Guide/
   - /wiki/Install_Guide/
+  - /docs/AppImages/
+  - /wiki/AppImages/
 ---
 * TOC
 {:toc}
@@ -19,11 +21,21 @@ If you get a permission denied error during install, right click the installer a
 
 ## GNU/Linux or BSD
 ### AppImage
-- [Download the stable AppImage](/download/appimage)
-- After download, give the AppImage executable permissions through your file manager or using the terminal command `chmod +x redeclipse-*.AppImage`
-- You can then run Red Eclipse by double-clicking the AppImage or executing it from a terminal.
+The Red Eclipse project provides [AppImage](https://appimage.org) builds that work on most recent Linux distributions as an easy, dependency-free way to install and run the game:
 
-[More information and options](AppImages).
+- [Stable version](/appimage/stable) (`redeclipse-stable-x86_64.AppImage`, server: `redeclipse-server-stable-x86_64.AppImage`)
+- [Development version](/appimage/master) (`redeclipse-master-x86_64.AppImage`, server: `redeclipse-server-master-x86_64.AppImage`)
+
+To run an AppImage:
+- Download the AppImage.
+- Give it executable permissions through your file manager or using `chmod +x redeclipse-*.AppImage`.
+- Run Red Eclipse by double-clicking the AppImage or executing it from a terminal.
+
+#### AppImage Environment Variables
+You can set the following environment variables to configure the AppImage's behaviour:
+- `REDECLIPSE_APPIMAGE_NO_UPDATE` — prevents automatic updating.
+- `REDECLIPSE_APPIMAGE_NOTERM` — prevents automatic updating from opening a terminal to display progress.
+- `REDECLIPSE_APPIMAGE_TERM` — sets the terminal program used to display update progress.
 
 ### Standard Package
 - Install Red Eclipse's dependencies.
