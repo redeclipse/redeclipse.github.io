@@ -17,7 +17,7 @@ body {
     font-smoothing: subpixel-antialiased;
     -webkit-font-smoothing: subpixel-antialiased;
 }
-/* The background of every page, dimmed so text stands out. A layer of its own, a fifth taller than the window: site.js slides it up slowly as the page scrolls */
+/* The background of every page, dimmed so text stands out. A layer of its own, a fifth taller than the window: site.js slides it up slowly as the page scrolls. The image is only as big as it takes to fill the window (it is 2666x1500), and fades out at its bottom edge into the plain colour below it. Its characters are centred rather than the image itself, as far as it still reaches both sides: their middle is 43.7% of the way across it */
 body::before {
     content: "";
     position: fixed;
@@ -26,7 +26,13 @@ body::before {
     left: 0;
     height: 120vh;
     z-index: -1;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(/bits/bgtop.jpg) center / cover no-repeat;
+    --height: max(100vh, 56.27vw);
+    --width: calc(var(--height) * 2666 / 1500);
+    background-color: rgb(12, 0, 0);
+    background-image: linear-gradient(rgba(12, 0, 0, 0) calc(var(--height) * 0.7), rgb(12, 0, 0) var(--height)), linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(/bits/bgtop.jpg);
+    background-position: 0 0, 0 0, min(0px, max(100vw - var(--width), 50vw - var(--width) * 0.437)) min(0px, (120vh - var(--height)) / 2);
+    background-size: auto, auto, auto var(--height);
+    background-repeat: no-repeat;
     pointer-events: none;
 }
 a, a:link, a:visited {
