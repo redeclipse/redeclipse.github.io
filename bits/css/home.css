@@ -133,7 +133,7 @@ h4 {
 .hero-buttons {
     max-width: 442px;
     padding: 0 clamp(5px, 20vw - 59px, 16px);
-    margin: 0 auto;
+    margin: 30px auto;
 }
 @media (min-width: 992px) {
     .hero-buttons {
