@@ -527,6 +527,11 @@ h4 {
 .row.texte > [class*="col-"]:first-child p:first-child {
     margin-top: 0 !important;
 }
+/* Dark enough for the links to stand out from the artwork behind them */
+.content-text {
+    background-color: rgba(0, 0, 0, 0.6);
+    padding-top: 15px;
+}
 .content-box {
     background-color: rgba(0, 0, 0, 0.6);
     padding: 15px;
