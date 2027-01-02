@@ -103,6 +103,18 @@ h4 {
 .navbar-static-top {
     margin-bottom: 0 !important;
 }
+/* The logo is bigger here than on the other pages, whose content should start near the top */
+@media (min-width: 992px) {
+    .navbar.navbar-static-top {
+        padding: 12px 0;
+    }
+    .navbar-header .navbar-brand img {
+        height: 110px;
+    }
+    .navbar > .container > #navbar {
+        margin-top: 8px;
+    }
+}
 .pagecontent {
     margin-top: 0 !important;
     padding-top: 0 !important;

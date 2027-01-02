@@ -222,7 +222,7 @@ a:hover, a:active, a:focus {
 }
 @media (min-width: 992px) {
     .navbar {
-        padding: 12px 0;
+        padding: 8px 0;
     }
     .navbar-header {
         float: none;
@@ -231,10 +231,10 @@ a:hover, a:active, a:focus {
         margin-left: 0;
     }
     .navbar-brand img {
-        height: 110px;
+        height: 60px;
     }
     #navbar {
-        margin-top: 8px;
+        margin-top: 4px;
     }
     .navbar-nav {
         display: flex;
