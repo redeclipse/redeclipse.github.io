@@ -29,7 +29,6 @@
     color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--account-accent);
-    border-radius: 4px;
 }
 #account button:hover, #account button:focus, .servers-chat button:hover, .servers-chat button:focus, .servers-mod button:hover, .servers-mod button:focus {
     background-color: rgba(160, 0, 0, 0.6);
@@ -44,7 +43,6 @@
     color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--account-input);
-    border-radius: 4px;
     min-width: 0;
 }
 #account input:focus, #account select:focus, #account textarea:focus {
@@ -147,7 +145,6 @@
     padding: 16px 20px;
     background-color: var(--account-surface);
     border: 1px solid var(--account-line);
-    border-radius: 6px;
 }
 .account-panel-full {
     grid-column: 1 / -1;
@@ -307,7 +304,6 @@
 .account-picker {
     display: inline-flex;
     border: 1px solid var(--account-input);
-    border-radius: 4px;
     overflow: hidden;
 }
 #account .account-picker button.account-pick {
@@ -318,7 +314,6 @@
     color: var(--account-muted);
     background-color: rgba(0, 0, 0, 0.4);
     border: 0;
-    border-radius: 0;
 }
 #account .account-picker button.account-pick + button.account-pick {
     border-left: 1px solid var(--account-input);
@@ -457,7 +452,6 @@
     padding: 20px 24px;
     background-color: var(--account-surface);
     border: 1px solid var(--account-line);
-    border-radius: 6px;
 }
 .account-card-wide {
     max-width: 760px;
@@ -583,7 +577,6 @@
 }
 .account-notice {
     padding: 6px 12px;
-    border-radius: 4px;
     border: 1px solid rgb(120, 80, 80);
     background-color: rgba(0, 0, 0, 0.6);
 }
@@ -710,7 +703,6 @@
     white-space: nowrap;
     margin-left: 6px;
     padding: 0 6px;
-    border-radius: 3px;
     font-size: 85%;
     background-color: rgba(255, 64, 64, 0.3);
 }
@@ -776,7 +768,6 @@
     color: var(--account-muted);
     font-size: 90%;
     border: 1px dashed var(--account-line);
-    border-radius: 4px;
 }
 .account-captcha.account-captcha-on {
     padding: 0;
@@ -826,7 +817,6 @@
     gap: 8px;
     padding: 12px 16px;
     border: 1px solid var(--account-line);
-    border-radius: 4px;
 }
 #account .account-way h3 {
     margin: 0;
@@ -850,7 +840,6 @@
     word-wrap: normal;
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--account-input);
-    border-radius: 4px;
 }
 .account-cfg {
     width: 100%;
@@ -878,7 +867,6 @@
     color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--account-accent);
-    border-radius: 4px;
     text-decoration: none;
 }
 #account a.account-button:hover, #account a.account-button:focus {

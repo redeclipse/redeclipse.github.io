@@ -7,16 +7,25 @@ redirect_from:
 ---
 <div class="hero">
     <div class="hero-background">
-        <img src="/bits/large.png" class="img-responsive hero-logo" alt="{{ site.title }}">
-        <div class="hero-button">
-            <a href="/steam" class="btn btn-primary btn-hero-steam">
-                <p class="download">{% include icon.html name="steam" %} FREE DOWNLOAD</p>
-                <p class="version">v{{ site.data.game.version }} ({{ site.data.game.release }})</p>
+        <h2 class="headline"><b class="glitch" data-text="A free">A free</b></h2>
+        <h1 class="main-headline"><b class="glitch" data-text="arena shooter">arena shooter</b></h1>
+        <div class="hero-buttons">
+            <a href="/steam" class="btn btn-primary btn-hero btn-hero-steam">
+                {% include icon.html name="steam" class="btn-hero-icon" %}
+                <div class="btn-hero-text">
+                    <p class="download">FREE DOWNLOAD</p>
+                    <p class="version">v{{ site.data.game.version }} ({{ site.data.game.release }})</p>
+                </div>
+            </a>
+            <a href="/discord" class="btn btn-primary btn-hero btn-hero-discord">
+                {% include icon.html name="discord" class="btn-hero-icon" %}
+                <div class="btn-hero-text">
+                    <p class="download">JOIN THE COMMUNITY</p>
+                    <p class="version">Chat with other players on Discord</p>
+                </div>
             </a>
         </div>
         <p class="version hero-nosteam"><a href="/download">Install {{ site.title }} without Steam</a></p>
-        <h2 class="headline"><b>A free</b></h2>
-        <h1 class="main-headline"><b>arena shooter</b></h1>
         <div class="feature-box">
             <h3>Accessible to everyone</h3>
             <h3>Available for Windows, Linux, BSD and macOS</h3>
@@ -24,12 +33,6 @@ redirect_from:
             <h3>A huge amount of mutators and game altering variables</h3>
             <h3>Create maps with other players, in real-time coop</h3>
             <h3>Over {{ site.time | date: "%Y" | minus: 2009 }} years of active development</h3>
-        </div>
-        <div class="hero-button">
-            <a href="/discord" class="btn btn-primary btn-hero-discord">
-                <p class="download">{% include icon.html name="discord" %} JOIN THE COMMUNITY</p>
-                <p class="version">Chat with other players on Discord</p>
-            </a>
         </div>
     </div>
 </div>

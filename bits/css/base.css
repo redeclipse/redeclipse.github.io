@@ -50,6 +50,7 @@ button, input, select, textarea {
     font: inherit;
     line-height: inherit;
     color: inherit;
+    border-radius: 0;
 }
 button {
     overflow: visible;
@@ -119,15 +120,11 @@ dd {
 code, kbd, pre, samp {
     font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
 }
-code {
-    border-radius: 4px;
-}
 kbd {
     padding: 2px 4px;
     font-size: 90%;
     color: rgb(255, 255, 255);
     background-color: rgb(51, 51, 51);
-    border-radius: 3px;
 }
 pre {
     display: block;
@@ -144,7 +141,6 @@ pre code {
     color: inherit;
     white-space: pre-wrap;
     background-color: transparent;
-    border-radius: 0;
 }
 table {
     background-color: transparent;
@@ -241,7 +237,6 @@ th {
     cursor: pointer;
     user-select: none;
     border: 1px solid transparent;
-    border-radius: 4px;
 }
 .btn:hover, .btn:focus {
     text-decoration: none;
@@ -295,7 +290,6 @@ th {
     margin: 8px 15px 8px 0;
     background-color: transparent;
     border: 1px solid rgb(51, 51, 51);
-    border-radius: 4px;
 }
 .navbar-toggle:hover, .navbar-toggle:focus {
     background-color: rgb(51, 51, 51);
@@ -306,7 +300,6 @@ th {
     width: 22px;
     height: 2px;
     background-color: rgb(255, 255, 255);
-    border-radius: 1px;
 }
 .navbar-toggle .icon-bar + .icon-bar {
     margin-top: 4px;
