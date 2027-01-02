@@ -1,11 +1,6 @@
 @charset "utf-8";
 body {
     background-color: #340201;
-    background-image: url(/bits/background.png);
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-position: top center;
-    background-size: cover;
     color: rgb(230, 230, 230);
     font-size: 16px;
     font-weight: 400;
@@ -22,6 +17,18 @@ body {
     font-smoothing: subpixel-antialiased;
     -webkit-font-smoothing: subpixel-antialiased;
 }
+/* The background of every page, dimmed so text stands out. It stays put while the page scrolls; a layer of its own, as iOS doesn't support background-attachment: fixed */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(/bits/bgtop.jpg) center / cover no-repeat;
+    pointer-events: none;
+}
 a, a:link, a:visited {
     color: rgb(255, 128, 128);
     text-decoration: none;
@@ -31,11 +38,8 @@ a:hover, a:active, a:focus {
     text-decoration: underline;
 }
 #navbar {
-    width: 960px;
-    float: right;
-    margin-top: 20px;
-    vertical-align: middle;
-    text-align: right;
+    font-family: Orbitron, sans-serif;
+    text-align: center;
 }
 #navbar-sm {
     width: 800px;
@@ -44,17 +48,13 @@ a:hover, a:active, a:focus {
     vertical-align: middle;
     text-align: right;
 }
-.navbar-right {
-    margin-right: -12px;
-}
 .navbar-inverse {
-    background-color: rgba(0, 0, 0, 0.3);
     border: none;
 }
 .navbar-nav > li {
     padding: 0;
     margin: 0;
-    text-align: right;
+    text-align: center;
 }
 .navbar-nav > li > a {
     padding: 2px 4px 2px 4px;
@@ -62,28 +62,28 @@ a:hover, a:active, a:focus {
     font-size: 16px;
     transition: all 0.15s linear 0s;
     -webkit-transition: all 0.15s linear 0s;
-    text-align: right;
+    text-align: center;
 }
 .navbar-nav > li > a > div, .navbar-nav > li > a > svg {
     display: inline;
     padding: 0px 0px 0px 2px;
     margin: 0;
     vertical-align: baseline;
-    text-align: right;
+    text-align: center;
 }
 .navbar-nav > li > a > svg {
     vertical-align: -0.125em;
 }
 .navbar-inverse .navbar-nav > li > a, .navbar-inverse .navbar-nav > li > a:link, .navbar-inverse .navbar-nav > li > a:visited {
-    color: rgb(255, 178, 178);
-    font-weight: 600;
-    text-align: right;
+    color: rgb(255, 255, 255);
+    font-weight: 700;
+    text-align: center;
     text-shadow: -1px -1px 4px rgb(255, 0, 0);
 }
 .navbar-inverse .navbar-nav > li > a:hover, .navbar-nav > li > a:active {
     color: rgb(255, 255, 255);
     background-color: rgba(0, 0, 0, 0.1);
-    text-shadow: -1px -1px 5px rgb(255, 0, 0);
+    text-shadow: 0 0 8px rgb(255, 0, 0), 0 0 16px rgb(255, 0, 0);
     -moz-box-shadow: inset 0px 0px 40px 0px rgba(0, 0, 0, 0.7);
     -webkit-box-shadow: inset 0px 0px 40px 0px rgba(0, 0, 0.7);
     -o-box-shadow: inset 0px 0px 40px 0px rgba(0, 0, 0, 0.7);
@@ -96,8 +96,6 @@ a:hover, a:active, a:focus {
 @media screen and (max-width: 1200px) {
     #navbar {
         font-size: 24px;
-        width: 100%;
-        margin: 0;
     }
     .navbar-nav > li > a {
         padding: 4px 4px 8px 4px;
@@ -110,9 +108,9 @@ a:hover, a:active, a:focus {
     padding: 2px 4px 2px 4px;
     font: inherit;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 20px;
-    color: rgb(255, 178, 178);
+    color: rgb(255, 255, 255);
     text-shadow: -1px -1px 4px rgb(255, 0, 0);
     background: none;
     border: 0;
@@ -121,7 +119,7 @@ a:hover, a:active, a:focus {
 }
 .navbar-inverse .navbar-nav > li > .navmorebutton:hover, .navmore.open > .navmorebutton {
     color: rgb(255, 255, 255);
-    text-shadow: -1px -1px 5px rgb(255, 0, 0);
+    text-shadow: 0 0 8px rgb(255, 0, 0), 0 0 16px rgb(255, 0, 0);
 }
 .navmorebutton > div, .navmorebutton > svg {
     display: inline;
@@ -141,7 +139,6 @@ a:hover, a:active, a:focus {
     text-align: left;
     background-color: rgba(16, 0, 0, 0.97);
     border: 1px solid rgb(120, 0, 0);
-    border-radius: 4px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
 }
 .navmore:hover > .navmenu, .navmore:focus-within > .navmenu, .navmore.open > .navmenu {
@@ -151,8 +148,8 @@ a:hover, a:active, a:focus {
     display: block;
     padding: 6px 14px;
     white-space: nowrap;
-    font-weight: 600;
-    color: rgb(255, 178, 178);
+    font-weight: 700;
+    color: rgb(255, 255, 255);
     text-shadow: -1px -1px 4px rgb(255, 0, 0);
 }
 .navmenu a:hover, .navmenu a:focus {
@@ -184,7 +181,7 @@ a:hover, a:active, a:focus {
         position: static;
         min-width: 0;
         padding: 0;
-        text-align: right;
+        text-align: center;
         background: none;
         border: 0;
         box-shadow: none;
@@ -195,15 +192,53 @@ a:hover, a:active, a:focus {
         line-height: 20px;
     }
 }
+/* The logo is centred on the page, with the menu centred below it; folded, the menu's button sits at the right of the logo */
+.navbar-header {
+    position: relative;
+    text-align: center;
+}
 .navbar-toggle {
-    margin-top: 23px;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    transform: translateY(-50%);
 }
 .navbar-brand {
+    float: none;
+    display: inline-block;
     height: auto;
     padding: 0;
 }
 .navbar-brand img {
-    height: 60px;
+    height: min(72px, 19vw);
+}
+@media (min-width: 992px) {
+    .navbar {
+        padding: 12px 0;
+    }
+    .navbar-header {
+        float: none;
+    }
+    .navbar > .container .navbar-brand {
+        margin-left: 0;
+    }
+    .navbar-brand img {
+        height: 110px;
+    }
+    #navbar {
+        margin-top: 8px;
+    }
+    .navbar-nav {
+        display: flex;
+        justify-content: center;
+        float: none;
+        margin: 0;
+    }
+    .navbar-nav > li > a, .navbar-inverse .navbar-nav > li > .navmorebutton {
+        font-size: 18px;
+    }
 }
 .navbar-brand:hover, .navbar-brand:active {
     text-shadow: -1px -1px 5px rgb(255, 0, 0);

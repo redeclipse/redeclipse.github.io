@@ -83,28 +83,13 @@ h4 {
     padding: 0;
     margin: 0;
 }
-.btn {
-    border-radius: 40px;
-}
 .texte {
     padding: 16px;
     font-size: 14px;
-    background-image: -moz-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%), url(/bits/base1b.jpg);; /* FF3.6+ */
-    background-image: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(0, 0, 0, 0)), color-stop(100%, rgba(0, 0, 0, 0.4))), url(/bits/base1b.jpg);; /* Chrome, Safari4+ */
-    background-image: -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%), url(/bits/base1b.jpg);; /* Chrome10+, Safari5.1+ */
-    background-image: -o-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%), url(/bits/base1b.jpg);; /* Opera 11.10+ */
-    background-image: -ms-linear-gradient(top, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%), url(/bits/base1b.jpg);; /* IE10+ */
-    background-image:  linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%), url(/bits/base1b.jpg); /* W3C */
-    -moz-box-shadow: inset 0px 2px 0px 0px rgba(255, 255, 255, 0.1), inset 0px 0px 70px 0px rgba(0, 0, 0, 1);
-    -webkit-box-shadow: inset 0px 2px 0px 0px rgba(255, 255, 255, 0.1), inset 0px 0px 70px 0px rgba(0, 0, 0, 1);
-    -o-box-shadow: inset 0px 2px 0px 0px rgba(255, 255, 255, 0.1), inset 0px 0px 70px 0px rgba(0, 0, 0, 1);
-    box-shadow: inset 0px 2px 0px 0px rgba(255, 255, 255, 0.1), inset 0px 0px 70px 0px rgba(0, 0, 0, 1);
 }
 .support {
     padding: 12px 12px 0px 12px;
     text-align: center;
-    background-color: rgba(0, 0, 0, 0.6);
-    border-radius: 4px;
 }
 .affiliate {
     padding: 2px 2px 0px 2px;
@@ -122,40 +107,32 @@ h4 {
     margin-top: 0 !important;
     padding-top: 0 !important;
 }
+/* No panel behind the whole page here, so the background shows through the hero */
+.container.pagecontent {
+    background-color: transparent;
+}
 .hero {
     text-align: center;
 }
 .hero-background {
-    position: relative;
-    padding: 0 10px 20px 10px;
+    padding: 32px 10px 20px 10px;
 }
-/* The whole image across the top, dimmed so the text in front of it stands out, fading out at the bottom */
-.hero-background::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    aspect-ratio: 2666 / 1500;
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/bits/bgtop.jpg') center / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    pointer-events: none;
+/* Lined up with the trailer and screenshots below: one above the other, then side by side once those are */
+.hero-buttons {
+    padding: 0 5px;
 }
-.hero-background > * {
-    position: relative;
-}
-.hero-logo {
-    max-width: 46%;
-    height: auto;
-    display: block;
-    margin: auto;
-}
-.hero-button {
-    padding: 5px;
+@media (min-width: 992px) {
+    .hero-buttons {
+        display: flex;
+        gap: 30px;
+    }
+    .hero-buttons .btn-hero {
+        flex: 1 1 0;
+    }
 }
 .hero-nosteam {
     margin: 0;
+    padding-top: 12px;
     font-size: 12px;
 }
 .hero-nosteam a {
@@ -167,10 +144,19 @@ h4 {
     animation: pulse-red-text 2s infinite ease-in-out;
 }
 .hero h2.headline {
+    padding-top: clamp(12px, 2.5vw, 32px);
+    padding-bottom: 12px;
     text-shadow: none !important;
-    margin-top: 16px;
+}
+/* Both lines are spaced alike; the space before each makes up for the one after its last letter, so they are centred */
+.hero h2.headline b {
+    padding-left: 0.5em;
+    font-size: clamp(16px, 5vw, 20px);
+    letter-spacing: 0.5em;
 }
 .hero h1.main-headline {
+    padding-left: 0.5em;
+    padding-bottom: clamp(16px, 2.5vw, 32px);
     text-align: center;
     font-size: min(2.8em, 8.5vw);
     font-weight: bold;
@@ -179,26 +165,26 @@ h4 {
 }
 @keyframes pulse-glow {
     0%, 100% {
-        box-shadow: 0 0 14px rgba(255, 0, 0, 0.5), 0 0 34px rgba(255, 0, 0, 0.3), 0 0 50px rgba(255, 0, 0, 0.2);
+        box-shadow: 0 0 14px rgba(var(--glow), 0.5), 0 0 34px rgba(var(--glow), 0.3), 0 0 50px rgba(var(--glow), 0.2);
     }
     50% {
-        box-shadow: 0 0 28px rgba(255, 0, 0, 0.8), 0 0 48px rgba(255, 0, 0, 0.6), 0 0 70px rgba(255, 0, 0, 0.4);
+        box-shadow: 0 0 28px rgba(var(--glow), 0.8), 0 0 48px rgba(var(--glow), 0.6), 0 0 70px rgba(var(--glow), 0.4);
     }
 }
 @keyframes pulse-glow-small {
     0%, 100% {
-        box-shadow: 0 0 18px rgba(255, 0, 0, 0.4), 0 0 28px rgba(255, 0, 0, 0.2);
+        box-shadow: 0 0 18px rgba(var(--glow), 0.4), 0 0 28px rgba(var(--glow), 0.2);
     }
     50% {
-        box-shadow: 0 0 28px rgba(255, 0, 0, 0.7), 0 0 38px rgba(255, 0, 0, 0.5);
+        box-shadow: 0 0 28px rgba(var(--glow), 0.7), 0 0 38px rgba(var(--glow), 0.5);
     }
 }
 @keyframes pulse-btn-color {
     0%, 100% {
-        text-shadow: 0 0 4px #fff, 0 0 10px red, 0 0 20px red;
+        text-shadow: 0 0 4px #fff, 0 0 10px rgb(var(--glow)), 0 0 20px rgb(var(--glow));
     }
     50% {
-        text-shadow: 0 0 8px #fff, 0 0 14px red, 0 0 28px red;
+        text-shadow: 0 0 8px #fff, 0 0 14px rgb(var(--glow)), 0 0 28px rgb(var(--glow));
     }
 }
 @keyframes pulse-red-text {
@@ -211,57 +197,77 @@ h4 {
         text-shadow: 0 0 21px red, 0 0 42px red;
     }
 }
-.btn-hero-steam {
-    border-color: red;
-    border-radius: 9999px;
+/* The two big buttons share their look and effects, each in its own colour */
+.btn-hero {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: var(--button);
+    border-color: rgb(var(--glow));
     font-size: clamp(13px, 2vw, 19px);
-    padding: 0.6em 1.4em;
+    padding: 0.6em 1em;
+    text-shadow: -1px -1px 5px rgb(var(--glow));
     transition: background-color 0.3s ease, border-color 0.3s ease;
     animation: pulse-glow-small 2s infinite ease-in-out;
 }
-.btn-hero-steam:hover, .btn-hero-steam:active {
-    background-color: red;
-    border-color: red;
+.btn-hero:hover, .btn-hero:active {
+    background-color: rgb(var(--glow));
+    border-color: rgb(var(--glow));
+    text-shadow: -1px -1px 5px rgb(var(--glow));
     animation: pulse-glow 2s infinite ease-in-out;
 }
-.btn-hero-steam p {
-    margin: 0;
-}
-.btn-hero-steam p.download, .btn-hero-steam p.version {
-    background: transparent;
-    border-radius: 0.5em;
+/* The icons share a column of their own, so they line up from one button to the next, with a faint line after it */
+.btn-hero .btn-hero-icon {
     color: #fff;
-    display: block;
-    padding: 0.05em 0.4em;
-    margin-bottom: 0.18em;
-    transition: none;
+    flex: none;
+    width: 1.25em;
+    font-size: 1.9em;
+    margin-right: 0.4em;
 }
-.btn-hero-steam:hover p.download, .btn-hero-steam:active p.download, .btn-hero-steam:hover p.version, .btn-hero-steam:active p.version {
-    animation: pulse-btn-color 2s infinite ease-in-out;
+.btn-hero-text {
+    flex: 1;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+/* With room to spare, as much space after the text as the icon takes before it, so the text is centred on the button */
+@media (min-width: 1200px) {
+    .btn-hero-text {
+        padding-right: 3.135em;
+    }
 }
 .btn-hero-steam p.download {
+    letter-spacing: 0.06em;
+}
+.btn-hero-steam {
+    --glow: 255, 0, 0;
+    --button: rgb(180, 0, 0);
+}
+.btn-hero-discord {
+    --glow: 88, 101, 242;
+    --button: rgb(71, 82, 196);
+}
+.btn-hero p.download, .btn-hero p.version {
+    background: transparent;
+    color: #fff;
+    display: block;
+    padding: 0.05em 0;
+    margin: 0 0 0.18em;
+    transition: none;
+}
+.btn-hero:hover p.download, .btn-hero:active p.download, .btn-hero:hover p.version, .btn-hero:active p.version {
+    animation: pulse-btn-color 2s infinite ease-in-out;
+}
+.btn-hero p.download {
     font-size: 1.3em;
     font-weight: bold;
     margin-bottom: 0;
 }
-.btn-hero-steam p.version {
+.btn-hero p.version {
     font-size: max(0.58em, 11px);
 }
-.btn-hero-discord {
-    background-color: #7289da;
-    border-color: #7289da;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-.btn-hero-discord p.version {
-    font-size: 0.9em;
-}
 .feature-box {
-    background-color: rgba(0, 0, 0, 0.5);
-    border-radius: 9999px;
     padding: 16px 20px;
     margin: 12px auto;
     max-width: 520px;
-    box-shadow: 0 0 3px red, 0 0 7px red, 0 0 14px red;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -269,15 +275,19 @@ h4 {
 .feature-box h3 {
     color: #fff;
     margin-top: 0;
-    margin-bottom: 0.45em;
+    margin-bottom: 0.6em;
     text-shadow: 0 0 10px rgba(255, 0, 0, 0.9), 0 0 20px rgba(255, 0, 0, 0.7), 0 0 30px rgba(255, 0, 0, 0.5);
     font-size: clamp(13px, 2vw, 16px);
     line-height: 1.25;
     width: 100%;
+    padding-top: 0.6em;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
     text-align: center;
 }
 .feature-box h3:last-of-type {
     margin-bottom: 0;
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
 }
 .home-media {
     margin-bottom: 20px;
@@ -423,8 +433,7 @@ h4 {
     margin-top: 0 !important;
 }
 .content-box {
-    background-color: rgba(0, 0, 0, 0.3);
-    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
     padding: 15px;
     margin-top: 20px;
     box-shadow: 0 0 10.4px rgba(255, 0, 0, 0.39);
