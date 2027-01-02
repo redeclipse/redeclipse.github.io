@@ -17,14 +17,14 @@ body {
     font-smoothing: subpixel-antialiased;
     -webkit-font-smoothing: subpixel-antialiased;
 }
-/* The background of every page, dimmed so text stands out. It stays put while the page scrolls; a layer of its own, as iOS doesn't support background-attachment: fixed */
+/* The background of every page, dimmed so text stands out. A layer of its own, a fifth taller than the window: site.js slides it up slowly as the page scrolls */
 body::before {
     content: "";
     position: fixed;
     top: 0;
     right: 0;
-    bottom: 0;
     left: 0;
+    height: 120vh;
     z-index: -1;
     background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url(/bits/bgtop.jpg) center / cover no-repeat;
     pointer-events: none;
