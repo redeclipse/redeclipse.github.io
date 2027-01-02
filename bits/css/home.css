@@ -129,14 +129,17 @@ h4 {
 .hero-background {
     padding: 32px 10px 20px 10px;
 }
-/* Lined up with the trailer and screenshots below: one above the other, then side by side once those are */
+/* Narrower than the trailer and screenshots below, but side by side from the same width as those */
 .hero-buttons {
-    padding: 0 5px;
+    max-width: 442px;
+    padding: 0 clamp(5px, 20vw - 59px, 16px);
+    margin: 0 auto;
 }
 @media (min-width: 992px) {
     .hero-buttons {
         display: flex;
-        gap: 30px;
+        gap: 24px;
+        max-width: 876px;
     }
     .hero-buttons .btn-hero {
         flex: 1 1 0;
@@ -294,18 +297,11 @@ h4 {
     width: 100%;
     background-color: var(--button);
     border-color: rgb(var(--glow));
-    font-size: clamp(13px, 2vw, 19px);
+    font-size: clamp(13px, 2vw, 16px);
     padding: 0.6em clamp(13px, 16vw - 38px, 2em);
     text-shadow: -1px -1px 5px rgb(var(--glow));
     transition: background-color 0.3s ease, border-color 0.3s ease;
     animation: pulse-glow-small 2s infinite ease-in-out;
-}
-/* The buttons are at their narrowest here for the size of their text */
-@media (min-width: 992px) and (max-width: 1199px) {
-    .btn-hero {
-        padding-right: 1.4em;
-        padding-left: 1.4em;
-    }
 }
 .btn-hero:hover, .btn-hero:active {
     background-color: rgb(var(--glow));
@@ -324,12 +320,6 @@ h4 {
 .btn-hero-text {
     flex: 1;
     border-left: 1px solid rgba(255, 255, 255, 0.25);
-}
-/* With room to spare, as much space after the text as the icon takes before it, so the text is centred on the button */
-@media (min-width: 1200px) {
-    .btn-hero-text {
-        padding-right: 3.135em;
-    }
 }
 .btn-hero-steam p.download {
     letter-spacing: 0.06em;
