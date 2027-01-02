@@ -163,6 +163,89 @@ h4 {
     margin-bottom: 0.25em;
     text-shadow: none !important;
 }
+/* The heading glitches in short bursts: slices of a red and a black copy jump sideways over the white text, which keeps a thin red and black edge in between */
+.glitch {
+    position: relative;
+    display: block;
+    text-shadow: 0.03em 0 rgb(255, 0, 0), -0.03em 0 rgb(0, 0, 0);
+    animation: glitch-shake 4s infinite steps(1);
+}
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: inherit;
+    opacity: 0;
+    text-shadow: none;
+    pointer-events: none;
+}
+.glitch::before {
+    color: rgb(255, 0, 0);
+    animation: glitch-red 4s infinite steps(1);
+}
+.glitch::after {
+    color: rgb(0, 0, 0);
+    animation: glitch-black 4s infinite steps(1);
+}
+@keyframes glitch-shake {
+    0%, 42%, 46%, 88%, 92%, 96%, 100% {
+        transform: none;
+    }
+    40%, 90% {
+        transform: translateX(-0.04em) skewX(-4deg);
+    }
+    44%, 94% {
+        transform: translateX(0.05em) skewX(3deg);
+    }
+}
+@keyframes glitch-red {
+    0%, 48%, 98%, 100% {
+        opacity: 0;
+    }
+    40%, 88% {
+        opacity: 1;
+        clip-path: inset(12% 0 62% 0);
+        transform: translateX(-0.14em);
+    }
+    42%, 92% {
+        opacity: 1;
+        clip-path: inset(58% 0 18% 0);
+        transform: translateX(0.18em);
+    }
+    45%, 95% {
+        opacity: 1;
+        clip-path: inset(34% 0 44% 0);
+        transform: translateX(-0.1em);
+    }
+}
+@keyframes glitch-black {
+    0%, 47%, 97%, 100% {
+        opacity: 0;
+    }
+    40%, 89% {
+        opacity: 1;
+        clip-path: inset(64% 0 14% 0);
+        transform: translateX(0.12em);
+    }
+    43%, 91% {
+        opacity: 1;
+        clip-path: inset(22% 0 60% 0);
+        transform: translateX(-0.16em);
+    }
+    45%, 94% {
+        opacity: 1;
+        clip-path: inset(48% 0 34% 0);
+        transform: translateX(0.1em);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .glitch, .glitch::before, .glitch::after {
+        animation: none;
+    }
+}
 @keyframes pulse-glow {
     0%, 100% {
         box-shadow: 0 0 14px rgba(var(--glow), 0.5), 0 0 34px rgba(var(--glow), 0.3), 0 0 50px rgba(var(--glow), 0.2);
