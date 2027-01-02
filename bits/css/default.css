@@ -157,7 +157,7 @@ header ul a {
     height: 34px;
 }
 header ul a:hover, header ul a:focus {
-    color: rgb(255, 128, 128);
+    color: rgb(255, 165, 165);
     font-weight: 600;
 }
 header ul a:active {

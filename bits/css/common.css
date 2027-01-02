@@ -36,7 +36,7 @@ body::before {
     pointer-events: none;
 }
 a, a:link, a:visited {
-    color: rgb(255, 128, 128);
+    color: rgb(255, 165, 165);
     text-decoration: none;
 }
 a:hover, a:active, a:focus {
@@ -274,7 +274,7 @@ a:hover, a:active, a:focus {
 }
 .footer a, .footer a:link, .footer a:visited {
     font-weight: 600;
-    color: rgb(255, 96, 96);
+    color: rgb(255, 140, 140);
 }
 .footer a:hover, .footer a:active {
     color: rgb(255, 240, 240);
